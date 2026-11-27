@@ -236,3 +236,35 @@ Fuente: mapa anotado sobre una vista satelital de Google Maps (`fuentes/mapa_cam
 - **OXXO UPQ** (tienda de alimentos), junto al Edificio B.
 - **Estacionamientos:** uno al norte, junto al Edificio C, y otro al suroeste, junto a LT1.
 - **Paradas de autobús:** en la carretera, frente a la entrada principal.
+
+## 12. Servicio social [listo]
+Fuentes: `fuentes/infografia_servicio_social.pdf` y el manual del módulo de servicio social para alumnos (interno, no se sube).
+- **Cuándo:** cuando tienes **más del 70 % de créditos aprobados**, el SII muestra un aviso y habilita el botón **Servicio Social** en el panel principal.
+- **Dónde:** solo en organizaciones **públicas, centros de investigación o sociales** registradas en la bolsa de trabajo de la UPQ. Si la organización no aparece, acude a **Vinculación**.
+- **Registro en el SII:** dos opciones, un **proyecto nuevo** o uno de la **lista de la bolsa de trabajo** (con su clave y las fechas de inicio y fin).
+
+**Pasos:**
+1. Imprimir el formato **F040 "Solicitud / Registro de Servicio Social"**, conseguir las firmas, entregarlo en Vinculación y **subirlo al SII** (en PDF).
+2. Vinculación valida y cambia el estatus de *Registrado* a *Autorizado*.
+3. Recoger la **carta de presentación** en Vinculación y entregarla en la dependencia.
+4. Llenar en el SII los **3 reportes bimestrales**. Cada uno se imprime, se firma y se sube antes de poder llenar el siguiente.
+5. Pedir la **carta de término** a la dependencia, entregarla en Vinculación y subirla al SII (en el SII aparece como "carta de liberación").
+6. Vinculación da el visto bueno y el servicio queda **liberado** en el SII.
+
+- Documentos que se suben al SII (todos en PDF): registro, reportes bimestrales 1 a 3 y carta de liberación.
+- [falta] **Falta:** el número de horas (3 bimestres ≈ 6 meses; ¿480 horas?).
+
+## 13. Seguro facultativo [listo]
+Fuente: `fuentes/infografia_seguro_facultativo.pdf`.
+- **Qué es:** el servicio médico del IMSS para estudiantes de nivel superior.
+- **Quién tiene derecho:** todo alumno inscrito en la UPQ que **no** tenga seguro como asegurado o beneficiario de padres, cónyuge o trabajo.
+
+**Pasos:**
+1. **Verificar tu vigencia** en el portal del IMSS (https://serviciosdigitales.imss.gob.mx/gestionAsegurados-web-externo/vigencia) con tu NSS, CURP y correo personal, y descargar la **constancia de vigencia**. Si dice "inconsistencias en datos", acude a la subdelegación del IMSS.
+2. ¿Te aseguró la UPQ?
+   - **Sí:** envía la constancia a **seguro.facultativo@upq.edu.mx** y ve a tu clínica más cercana a sacar tu carnet de citas.
+   - **No:** pide en la **ventanilla de Servicios Estudiantiles** el alta del seguro facultativo, con la constancia de vigencia.
+
+- **Si ya tienes seguro, pero no por la UPQ:** hay que tramitar la baja de esa afiliación. Si es de otra institución educativa, ahí la pides. Luego tramitas el alta en Servicios Estudiantiles, con una constancia de vigencia que diga que no estás asegurado.
+- Si decides seguir con el seguro de tus padres, cónyuge o trabajo, debes firmar un formato en Servicios Estudiantiles.
+- El seguro vigente es **requisito para las estancias y estadías** (sección 6.2).
