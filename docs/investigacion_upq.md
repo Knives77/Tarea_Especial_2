@@ -146,12 +146,40 @@ Fuentes: `fuentes/manual_sistema_integral_alumnos.pdf` y revisión del portal po
 - Cada materia tiene 3 parciales (P1–P3) y evaluaciones finales (PF1–PF3).
 - **Cuatrimestres:** septiembre–diciembre, enero–abril y mayo–agosto.
 
-### 5.3 Becas ⚠️
-- Se solicitan en el Sistema Integral, con convocatoria cada cuatrimestre. La de enero–abril 2027 ya está abierta.
-- Tipos observados en el portal:
-  - **Exención de pago por vulnerabilidad:** un porcentaje de descuento sobre la reinscripción; se puede renovar.
-  - **Beca por proyecto:** la otorga la dirección del programa educativo.
-- La página de Servicios Estudiantiles menciona además **Cardenal Azul** y **Excelencia Académica** (fecha desconocida).
+### 5.3 Becas [listo] (convocatorias enero–abril 2027, publicadas el 17-nov-2026)
+Fuente: `fuentes/convocatorias_becas_ene-abr_2027.pdf` (Dirección de Servicios Estudiantiles).
+- Se solicitan en el **SII → Panel principal**, dentro del periodo de cada convocatoria. Fuera de fecha no se aceptan.
+- **Solo se puede tener una beca por cuatrimestre.**
+- **Resultados de las tres:** el **17 de diciembre de 2026**, por correo y en las redes sociales de la UPQ.
+- **Base:** "Lineamientos para el Otorgamiento de Becas y Exención de Pago de la UPQ".
+
+| Beca | En qué consiste | Periodo de solicitud | Requisitos clave |
+|---|---|---|---|
+| **Beca por proyecto** | Apoyo de **$2,500 al mes** del 7 de enero al 23 de abril de 2027, a cambio de **20 h por semana (4 h diarias)** colaborando en un área de la UPQ | 17 al **30 de noviembre** de 2026 | Estar inscrito (sep–dic 2026), **promedio general ≥ 8.0**, sin faltas en proyectos anteriores ni al reglamento |
+| **Exención por vulnerabilidad** | Un % de descuento sobre la reinscripción, para quien demuestre una situación vulnerable | 17 de noviembre al **4 de diciembre** de 2026 | Estar inscrito, no tener otro beneficio de la UPQ, entrevista con Orientación Educativa si se requiere y sin faltas al reglamento |
+| **Exención por excelencia académica** | Un % de descuento sobre la reinscripción | 17 de noviembre al **11 de diciembre** de 2026 | Estar inscrito, **promedio general ≥ 9.5** y **ninguna materia reprobada** en el historial |
+
+**Beca por proyecto, detalles:**
+- **Áreas:**
+  - Comunicación y Difusión
+  - Laboratorios y Talleres Pesados (vespertino, de 2 a 6 pm; 2 becas)
+  - Orientación Educativa
+  - Coordinación Académica (vespertino)
+  - Contabilidad
+  - Recursos Materiales y Servicios Generales
+  - Dirección de TIC's
+  - Las direcciones de cada carrera
+  - Dirección de Programas Mixtos (sábado de 8 am a 4 pm, más 2 días entre semana en la mañana)
+- El Comité de Becas elige según el presupuesto.
+- Si te la dan, firmas una **carta compromiso y un acuerdo de confidencialidad** en Servicios Estudiantiles.
+- Hay una evaluación mensual y se envían por correo a **becas.institucionales@upq.edu.mx** el "Reporte de Actividades Mensual" y el "Reporte Final de Actividades".
+
+**Exenciones (vulnerabilidad y excelencia), detalles:**
+- El Comité de Becas decide el porcentaje. En la de vulnerabilidad se basa en la encuesta socioeconómica y la entrevista; si hay entrevista, llega un correo con la fecha y un enlace para subir comprobantes de ingresos.
+- Si te la dan, el **1 de enero de 2027** consultas en el SII el porcentaje autorizado, que se aplica al pago de reinscripción de enero–abril 2027.
+- Cumplir los requisitos **no garantiza** la beca: depende del presupuesto.
+
+En el calendario escolar, la solicitud de becas institucionales inicia el 17-nov-2026, el 16-mar-2027 y el 12-jul-2027 (sección 11).
 
 ## 6. Modelo educativo, estadías y carrera
 - El modelo es cuatrimestral (3 cuatrimestres al año), con salida intermedia como TSU. ✅
@@ -268,3 +296,19 @@ Fuente: `fuentes/infografia_seguro_facultativo.pdf`.
 - **Si ya tienes seguro, pero no por la UPQ:** hay que tramitar la baja de esa afiliación. Si es de otra institución educativa, ahí la pides. Luego tramitas el alta en Servicios Estudiantiles, con una constancia de vigencia que diga que no estás asegurado.
 - Si decides seguir con el seguro de tus padres, cónyuge o trabajo, debes firmar un formato en Servicios Estudiantiles.
 - El seguro vigente es **requisito para las estancias y estadías** (sección 6.2).
+
+## 15. Movilidad académica nacional [listo]
+Fuente: `fuentes/convocatoria_movilidad_nacional_ene-abr_2027.pdf` (13-nov-2026, Oficina de Movilidad Académica).
+- **Qué es:** cursar el cuatrimestre enero–abril 2027 en **otra Universidad Politécnica del país**, de forma presencial. Es solo **nacional**, no internacional.
+- **Requisitos:** estatus **regular** y **promedio mínimo de 8.0**.
+- **Periodo de solicitud:** del **13 al 27 de noviembre de 2026** (ya cerró).
+
+**Pasos:**
+1. Registrar la solicitud en el enlace de la convocatoria.
+2. Elegir tu carrera actual y la Universidad Politécnica destino. Si no aparece, pide que la agreguen en **movilidad@upq.edu.mx**.
+3. Guardar la solicitud.
+4. Esperar en tu **correo institucional** los requisitos de la universidad destino.
+
+- El estatus se consulta en el **SII → módulo de Movilidad Académica**.
+- La postulación se **suspende** si repruebas alguna materia en el cuatrimestre en curso.
+- **Informes:** Oficina de Movilidad Académica, en la **Dirección de Vinculación**.
