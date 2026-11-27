@@ -140,6 +140,22 @@ Fuentes: `fuentes/manual_sistema_integral_alumnos.pdf` y revisión del portal po
 - **"Servicios bibliotecarios":** Lineamientos de la Biblioteca UPQ, Biblioteca Digital ECEST, Base de datos **EBSCOHost** y Catálogo en línea.
 - **Convocatorias abiertas (nov-2026):** Becas enero–abril 2027, y Movilidad académica nacional / intercambio estudiantil enero–abril 2027 (cursar un cuatrimestre en otra universidad).
 
+**Más detalles del manual del SII actualizado** (manual interno del portal; no se sube al repo, ver la nota en `pendientes.md`):
+- **Ingreso:** desde upq.mx, ícono "Sistema Integral" → **ALUMNOS**, o directo en https://sistemaintegral.upq.edu.mx/alumnos.php/. La contraseña se renueva aproximadamente cada mes.
+- **Pagos:** Pagos → Pagos en proceso → elegir el servicio → **Enviar solicitud**, y el sistema genera el pago. Formas de pago:
+  - tarjeta de crédito o débito Visa/Mastercard (se refleja al instante)
+  - cheque electrónico Bancomer
+  - ficha para pagar en ventanilla del banco
+  Si un pago no aparece en "Pagos realizados", hay que llevar el comprobante a ventanilla.
+- **Materias no acreditadas:** si acumulas **5 o más**, ya no puedes llevar carga normal; tienes que cursar primero las no acreditadas, con apoyo de tu tutor, el director del programa y Orientación Educativa.
+- **Alta y baja de materias:** en las fechas del calendario, desde el panel principal → "Solicitudes de Alta / o Bajas" → "Solicitar asignatura". La solicitud la autoriza el **director del programa**. Si es 2da o 3ra oportunidad (recursamiento), al autorizarse se genera la referencia de pago en "Pagos en proceso".
+- **Taller cocurricular:** solo aparece a quienes están en un equipo representativo (horario y subgrupo).
+- **Bolsa de trabajo / Currículum UPQ:** el CV se llena con preguntas guía, se puede imprimir o subir un archivo de **máximo 5 MB**, y lo pueden ver las empresas asociadas.
+- **Seguimiento médico:** información médica básica del alumno; conviene tenerla actualizada por emergencias.
+- **Estancias y estadías** (botón del panel): ahí se registra el proyecto y se consulta la tabla de competencias necesarias para liberar la estancia.
+- **Servicio social** (botón del panel): se habilita cuando tienes las materias requeridas; se consulta en Trayectoria escolar → Información general → Servicio social.
+- Para otras dudas del sistema: **Servicios Escolares**.
+
 ### 5.2 Evaluación y calificaciones ✅
 - **Calificación mínima aprobatoria (competente): 7.0**
 - **NP** = No presentó (equivale a 0.0) · **NC** = No competente
@@ -206,9 +222,58 @@ Son **10 cuatrimestres en 3 ciclos de formación**. La **estadía de TSU** es el
 | 3° | 9 | Internet de las Cosas, Evaluación de Proyectos de Tecnología, Ciencia de Datos, Tecnologías Disruptivas, Optativa III, Proyecto Integrador III, Inglés VIII |
 | 3° | 10 | **Estadía de Ingeniería** en TI e Innovación Digital |
 
+### 6.2 Estancias y estadías: proceso vigente [listo]
+Fuentes: `fuentes/agenda_estancias_estadias.pdf`, `fuentes/requisitos_estancia_II.png` (convocatoria en el SII) y el manual del módulo para alumnos (interno, no se sube).
+
+**Requisitos (convocatoria de Estancia II en el SII):**
+1. Tener **vigente el seguro facultativo** (Servicios Estudiantiles lo valida) y tu **número de IMSS registrado** en el SII. Si no lo está, acude a Servicios Escolares.
+2. Ser alumno de la UPQ y estar inscrito.
+3. Haber aprobado el **100 % de las materias del 1er y 2do ciclo de formación, incluido inglés**.
+4. Haber cursado y aprobado la **Estancia I**.
+5. Haber asistido al **taller de estancias y estadías** antes del periodo de registro.
+6. Hacer el **pre-registro desde el SII**.
+
+**Cómo conseguir proyecto:**
+1. Elegir uno de la **bolsa de trabajo** del SII ("Proyectos disponibles", con su clave) o revisar el **catálogo de empresas**.
+2. O conseguir empresa por tu cuenta. Si no está en el catálogo, primero hay que registrarla en el **Departamento de Vinculación**. La aceptación de empresas tarda **24 a 48 horas hábiles**.
+
+**Agenda del proceso:**
+
+| # | Quién | Qué | Cuándo |
+|---|---|---|---|
+| 1 | Alumno | Pre-registro en el SII | Semana 10, hasta una semana después de reinscripciones |
+| 1b | Alumno | Registro del proyecto | Semana 10, hasta la primera semana de altas y bajas |
+| 2 | Alumno | Imprimir el formato **F037** (registro de proyecto) y entregarlo firmado, en original y copia, al responsable de estancias de su programa | Semanas de altas y bajas (solo con estatus PRE-APROBADO) |
+| 3 | Responsable de estancias | Autorizar el proyecto | Semanas de altas y bajas |
+| 4 | Vinculación | Entregar la **carta de presentación** | Primeras 4 semanas del cuatrimestre |
+| 5 | Responsable de estancias | Asignar el **asesor UPQ** | Primeras 3 semanas (solo con estatus AUTORIZADO) |
+| 6 | Alumno y asesor UPQ | Llenar el **F028** (definición del proyecto, con sus etapas) | Primeras 6 semanas |
+| 7 | Alumno | Subir los **avances 1 y 2** del reporte final | Durante el 1er y 2do parcial |
+| 8 | Asesor UPQ | Descargar el **F029** (evaluación) y verificar que el asesor externo reciba la encuesta | Desde la semana 10 |
+| 9 | Alumno y asesor UPQ | Contestar la encuesta | Desde la semana 10 |
+| 10 | Asesor UPQ | Subir el reporte final, el F029 y la **carta de liberación** | De la semana 10 al último día de captura de finales |
+| 11 | Responsable de estancias | Dar el Vo.Bo. de la documentación | Del 3er parcial a la captura de finales |
+| 12 | Asesor UPQ | Capturar la calificación (solo con Vo.Bo. y encuestas contestadas) | Captura de finales |
+
+- **Documentos que deben quedar cargados al final:** F028, F029, reporte final (PDF), carta de liberación (la elabora la empresa), F037 y avances.
+- **Estatus del proceso:**
+  - **Solicitud:** pre-registro correcto.
+  - **Pre-aprobado:** proyecto autorizado; falta que inicie el cuatrimestre.
+  - **Autorizado**.
+  - **Corregir información:** hay que modificar la redacción.
+  - **Rechazado:** proyecto o empresa no viables; hay que registrar uno nuevo.
+  - **Cancelado:** no cumples requisitos.
+  - **Aprobado / Reprobado:** proceso concluido.
+- Los documentos de preferencia se firman con **tinta azul**.
+
 ## 7. Lengua extranjera y Centro de Idiomas
 - ✅ Inglés I–VIII en el plan de estudios. El Sistema Integral lleva el registro del "Nivel Inglés" de cada alumno.
-- ✅ **CAAL:** se reserva desde la pestaña LE del Sistema Integral (sala, fecha, horario y lugar; hay sanciones). Esa pestaña también tiene **Intensivos**.
+- [listo] **CAAL (Centro de Auto Aprendizaje de Lenguas):** da acceso a las áreas de la **Coordinación de Lenguas Extranjeras**. Desde la pestaña LE del SII:
+  - **Reservations → Make a Reservation:** sesiones en salas de asesoría y tutoría según tu nivel. Máximo **3 sesiones por día**; si no hay cupo, el sistema te pide cambiar de opción. Los sábados hay que respetar el horario de atención.
+  - **Cancelar:** botón rojo al final de cada reservación. Úsalo si no vas a ir: con **3 faltas** el sistema pone una **sanción automática** y ya no puedes reservar ni asistir al CAAL.
+  - **CAAL Record:** tus asistencias, faltas y cancelaciones.
+  - **Materials:** materiales que puedes descargar.
+  - La pestaña también tiene **Intensivos**.
 - ✅ Hay apoyo de hablantes nativos de inglés mediante programas internacionales (upq.mx, Lengua Extranjera).
 - ⚠️ El catálogo 2021 menciona un "Examen diagnóstico Cambridge".
 
@@ -238,7 +303,11 @@ Fuente: convocatoria publicada en Instagram el 20-nov-2026 (`fuentes/convocatori
 
 ## 9. Vida universitaria ⚠️
 - Representativos: **Cultura Física, Deporte y Recreación** y **Difusión Cultural y Artística (DICART)**.
-- **Orientación educativa:** citas desde el Sistema Integral; organiza pláticas (por ejemplo, sobre sexualidad, en nov-2026).
+- **Orientación educativa (OE)** [listo] (manual del SII):
+  - **Solicitar una cita:** SII → Orientación educativa → **Solicitar atención**, escribes el motivo y guardas. OE te agenda.
+  - Solo puedes tener **una solicitud abierta** a la vez. Puedes **cancelarla** mientras OE no la haya agendado.
+  - **Estatus:** PROGRAMADA (OE abrió la sesión) → EN SESIÓN (asistencia confirmada). Si OE cancela, te avisa por correo y reprograma. Al cerrar la sesión puedes dejar un comentario.
+  - OE también hace las entrevistas de la beca por vulnerabilidad y organiza pláticas (por ejemplo, sobre sexualidad, en nov-2026).
 - **Eventos recientes** (Instagram, nov-2026): participación en el NASA Space Apps Challenge 2026, Coloquio de Posgrado UPQ 2026 y visitas de bachilleratos a laboratorios de cómputo y de manufactura.
 
 ## 10. Mapa del campus ✅
@@ -264,6 +333,33 @@ Fuente: mapa anotado sobre una vista satelital de Google Maps (`fuentes/mapa_cam
 - **OXXO UPQ** (tienda de alimentos), junto al Edificio B.
 - **Estacionamientos:** uno al norte, junto al Edificio C, y otro al suroeste, junto a LT1.
 - **Paradas de autobús:** en la carretera, frente a la entrada principal.
+
+## 11. Calendario escolar septiembre 2026 – agosto 2027 [listo]
+Fuente: `fuentes/calendario_escolar_sep2026-ago2027.pdf` (oficial; también está en el SII).
+[verificar] El calendario marca las fechas con colores y símbolos. Esta tabla es una **lectura visual**; confirmen contra el PDF antes de escribir respuestas con fechas exactas.
+
+| Evento | Sep–Dic 2026 | Ene–Abr 2027 | May–Ago 2027 |
+|---|---|---|---|
+| Reinscripción ordinaria | (agosto) | 3 al 10 de enero | 24 al 28 de abril |
+| Reinscripción extemporánea | 1 al 3 de septiembre | 11 al 13 de enero | 3 y 4 de mayo |
+| Alta y baja de asignaturas | 1 al 11 de septiembre | 4 al 15 de enero | 3 al 18 de mayo |
+| **Inicio de cuatrimestre** | **7 de septiembre** (y nuevo ingreso) | **7 de enero** | **3 de mayo** |
+| Cambio de modalidad | 7 al 9 de septiembre | 7, 8 y 11 de enero | 4 al 6 de mayo |
+| Límite de pago de recursamiento | 10 de septiembre | 14 de enero | 13 de mayo |
+| Límite de pago de ETC | 25 de septiembre | 28 de enero | 28 de mayo |
+| Último día de baja temporal | 2 de octubre | 4 de febrero | 28 de mayo |
+| 1er parcial (evaluación y captura) | 5 al 11 de octubre | 2 al 7 de febrero | 1 al 6 de junio |
+| 2do parcial | 9 al 15 de noviembre | 8 al 14 de marzo | 5 al 11 de julio |
+| Inicia solicitud de becas institucionales | 17 de noviembre | 16 de marzo | 12 de julio |
+| Último día de baja voluntaria | 4 de diciembre | 9 de abril | 30 de julio |
+| 3er parcial | 7 al 13 de diciembre | 12 al 18 de abril | 2 al 8 de agosto |
+| Captura de calificación final y actas | 14 al 16 de diciembre | 19 al 22 de abril | 9 al 13 de agosto |
+| **Fin de cuatrimestre** | **16 de diciembre** | **23 de abril** | **13 de agosto** |
+| **Vacaciones** | 21 de diciembre al 5 de enero | 29 de marzo al 3 de abril | 16 al 20 de agosto |
+
+- **Días no laborables:** 16 de septiembre; 1, 2 y 16 de noviembre; 12 y 25 de diciembre; 1 de enero; 1 de febrero; 15, 25 y 26 de marzo; 1, 5 y 15 de mayo. El **10 de mayo** es no laborable para madres trabajadoras.
+- La reinscripción para sep–dic 2027 es del **23 al 29 de agosto de 2027**.
+- **ETC** = Evaluación a Título de Competencia (ver catálogo de cuotas).
 
 ## 12. Servicio social [listo]
 Fuentes: `fuentes/infografia_servicio_social.pdf` y el manual del módulo de servicio social para alumnos (interno, no se sube).
@@ -296,6 +392,20 @@ Fuente: `fuentes/infografia_seguro_facultativo.pdf`.
 - **Si ya tienes seguro, pero no por la UPQ:** hay que tramitar la baja de esa afiliación. Si es de otra institución educativa, ahí la pides. Luego tramitas el alta en Servicios Estudiantiles, con una constancia de vigencia que diga que no estás asegurado.
 - Si decides seguir con el seguro de tus padres, cónyuge o trabajo, debes firmar un formato en Servicios Estudiantiles.
 - El seguro vigente es **requisito para las estancias y estadías** (sección 6.2).
+
+## 14. Biblioteca [listo]
+Fuente: `fuentes/lineamientos_biblioteca.pdf`. La biblioteca está en el edificio D (sección 10).
+- **Horario:** lunes a viernes de **7:00 a 20:40** y sábados de **9:00 a 14:00**. Cierra los días festivos del calendario escolar.
+- **Préstamo a domicilio:** solo alumnos, docentes y administrativos, con **credencial actualizada (refrendada)**. Son **hasta 3 libros por 3 días**, con **1 renovación** por el mismo plazo si nadie más los pidió.
+- **Préstamo interno:** máximo 3 obras a la vez en la sala de lectura.
+- **Préstamo momentáneo:** hasta 2 horas dentro de la UPQ, dejando la credencial.
+- **Ejemplares "uno" (etiqueta negra):** se prestan minutos antes del cierre y se devuelven a primera hora del día siguiente (también en fin de semana).
+- **Solo en sala** (salvo 2 horas para una clase): diccionarios, enciclopedias, revistas, mapas y material audiovisual. Las tesis no se fotocopian; tampoco libros completos.
+- Es **estantería abierta**, con catálogo automatizado.
+- **Multa:** 0.1746 salarios mínimos por libro por día de retraso (el catálogo 2021 dice 0.19 UMA ≈ $22). Si es menos de $50 se paga en la caja de la UPQ; si es más, en el banco con la referencia del SII. Hay que entregar el comprobante para volver a tener préstamo.
+- **Si pierdes o dañas un libro:** lo repones por uno idéntico y te suspenden el servicio 15 días; si reincides, se suspende definitivamente.
+- [verificar] **Si no pagas la multa o no repones el material, no te puedes reinscribir.**
+- **Recursos digitales** (en el SII): Biblioteca Digital ECEST, EBSCOHost y catálogo en línea.
 
 ## 15. Movilidad académica nacional [listo]
 Fuente: `fuentes/convocatoria_movilidad_nacional_ene-abr_2027.pdf` (13-nov-2026, Oficina de Movilidad Académica).
