@@ -10,7 +10,7 @@ Resumen de lo que hay que saber explicar el 1 y 2 de diciembre. Cada quien domin
 4. "donde esta el salon A201": responde "Edificio A, segundo piso" y muestra el mapa del campus.
 5. "donde queda la biblioteca": responde la ubicación (Edificio D), no el horario. "horario de la biblioteca" sí responde el horario.
 6. "receta de pozole": cae en el fallback. Señalar en la barra lateral que la confianza es baja (menos de 0.37).
-7. "cuantas cafeterias hay": el bot no inventa; dice que en el mapa solo está el OXXO junto al Edificio B.
+7. "cuantas cafeterias hay": responde las dos (OXXO entre B y la Biblioteca, y la de A y LT1). "donde esta la enfermeria": dice que no la tiene confirmada en lugar de inventar.
 8. Mover el umbral a 0.95 y preguntar algo ambiguo ("hay apoyos?") para mostrar que el bot se vuelve más estricto. Regresarlo al valor calibrado.
 9. Abrir `notebooks/modelo_upq.ipynb` en la sección de comparación de modelos y en la de matrices de confusión.
 
