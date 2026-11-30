@@ -335,7 +335,9 @@ Fuente: mapa anotado sobre una vista satelital de Google Maps (`fuentes/mapa_cam
 [verificar] No sabemos qué significan "LT", "CIDEA" y "CAPTA" (¿Laboratorio-Taller?); está en `pendientes.md`.
 
 **Otros puntos:**
-- **OXXO UPQ** (tienda de alimentos), junto al Edificio B.
+- **Cafeterías (2)** [listo] (confirmado por el equipo en el campus):
+  - **OXXO UPQ** (tienda de alimentos), entre el Edificio B y la Biblioteca (Edificio D).
+  - Otra cafetería entre el Edificio A y LT1.
 - **Estacionamientos:** uno al norte, junto al Edificio C, y otro al suroeste, junto a LT1.
 - **Paradas de autobús:** en la carretera, frente a la entrada principal.
 

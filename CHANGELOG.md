@@ -12,6 +12,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - `app.py`: si el bot no está seguro, ofrece botones con los dos temas más probables.
 
 #### Corregido
+- `src/ubicaciones.py` y `docs/investigacion_upq.md`: el campus tiene dos cafeterías, el OXXO entre el Edificio B y la Biblioteca, y otra entre el Edificio A y LT1.
 - `app.py`: los precios con `$` se mostraban sin el signo porque Streamlit los interpretaba como fórmulas.
 - `app.py`: "¿dónde queda la biblioteca?" o "¿dónde está el Centro de Idiomas?" ahora responden la ubicación y no el horario o los cursos.
 
