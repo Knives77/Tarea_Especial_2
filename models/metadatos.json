@@ -1,0 +1,34 @@
+{
+  "modelo": "Regresión logística",
+  "parametros": {
+    "C": 10
+  },
+  "f1_macro_cv": 0.8921735407449696,
+  "f1_macro_prueba": 0.8756569384388934,
+  "exactitud_prueba": 0.875,
+  "umbral": 0.37,
+  "intenciones": [
+    "admision",
+    "agradecimiento",
+    "becas",
+    "biblioteca",
+    "calendario_escolar",
+    "costos_cuotas",
+    "despedida",
+    "documentos_constancias",
+    "estadias_practicas",
+    "evaluacion_calificaciones",
+    "idiomas_ingles",
+    "mapa_instalaciones",
+    "movilidad_academica",
+    "oferta_educativa",
+    "posgrado",
+    "reinscripcion",
+    "saludo",
+    "seguro_facultativo",
+    "servicio_social",
+    "sistema_integral",
+    "titulacion"
+  ],
+  "ejemplos": 798
+}
