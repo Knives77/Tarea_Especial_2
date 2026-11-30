@@ -81,7 +81,7 @@ LUGARES = (
     ),
     Lugar(
         "Estacionamientos",
-        (r"estacionamiento", r"\bestacion(a|o|ar)\b", r"\bcarro", r"\bcoche"),
+        (r"estacionamiento", r"\bestacion(a|o|ar)\b"),
         "Hay dos estacionamientos: uno al norte, junto al Edificio C, y otro al suroeste, junto a LT1.",
     ),
     Lugar(

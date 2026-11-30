@@ -24,7 +24,7 @@ RUTA_CORPUS = RAIZ / "data" / "corpus_upq.csv"
 RUTA_MAPA = RAIZ / "docs" / "fuentes" / "mapa_campus_upq.png"
 
 FALLBACK = (
-    "No estoy seguro de haber entendido tu pregunta. ¿Puedes escribirla de otra forma? "
+    "No estoy seguro de haber entendido tu pregunta, o no es un tema de la UPQ. ¿Puedes escribirla de otra forma? "
     "Puedo ayudarte con becas, reinscripción, calendario, servicio social, estadías, "
     "admisión, carreras, inglés, biblioteca, trámites del Sistema Integral y más."
 )
@@ -51,9 +51,11 @@ NOMBRES = {
     "servicio_social": "Servicio social",
     "sistema_integral": "Sistema Integral",
     "titulacion": "Titulación",
+    "fuera_de_dominio": "Fuera de tema",
 }
 
 CONVERSACIONALES = {"saludo", "despedida", "agradecimiento"}
+CLASE_RECHAZO = "fuera_de_dominio"
 CONFIANZA_MINIMA_SUGERENCIA = 0.15
 
 SUGERENCIAS = [
@@ -89,7 +91,8 @@ def responder(pregunta: str, umbral: float) -> dict:
     vectorizador, modelo, _ = cargar_modelo()
     ranking = clasificar(pregunta, vectorizador, modelo)
     intencion, confianza = ranking[0]
-    entendida = confianza >= umbral
+    # Fallback si el modelo la manda a la clase de rechazo o si no está seguro.
+    entendida = intencion != CLASE_RECHAZO and confianza >= umbral
     texto = cargar_respuestas()[intencion] if entendida else FALLBACK
     lugar = None
 
@@ -103,18 +106,19 @@ def responder(pregunta: str, umbral: float) -> dict:
     if encontrado and (
         (entendida and intencion == "mapa_instalaciones")
         or es_pregunta_de_lugar(pregunta)
-        or (not entendida and encontrado[0] != "Sin dato")
+        or (not entendida and intencion != CLASE_RECHAZO and encontrado[0] != "Sin dato")
     ):
         lugar, texto = encontrado
         intencion, entendida = "mapa_instalaciones", True
     # Si no hay seguridad, se ofrecen los temas más probables en lugar de adivinar.
     cercanas = [] if entendida else [
-        i for i, p in ranking[:3] if p >= CONFIANZA_MINIMA_SUGERENCIA and i not in CONVERSACIONALES
+        i for i, p in ranking[:3]
+        if p >= CONFIANZA_MINIMA_SUGERENCIA and i not in CONVERSACIONALES and i != CLASE_RECHAZO
     ][:2]
     return {
         "rol": "assistant",
         "texto": texto,
-        "intencion": intencion if entendida else None,
+        "intencion": intencion if entendida or intencion == CLASE_RECHAZO else None,
         "lugar": lugar,
         "confianza": confianza,
         "ranking": ranking[:3],
