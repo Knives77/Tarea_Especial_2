@@ -3,7 +3,7 @@
 Sistema de preguntas frecuentes sobre información oficial de la **Universidad Politécnica de Querétaro**.
 Usa TF-IDF y modelos supervisados de scikit-learn, con una interfaz de chat en Streamlit. Todo corre localmente, sin APIs externas.
 
-> 🚧 En construcción: Tarea Especial 2, FIA.
+> En construcción: Tarea Especial 2, FIA.
 
 ## Equipo
 | Integrante | GitHub |
