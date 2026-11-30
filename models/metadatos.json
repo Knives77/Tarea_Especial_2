@@ -1,12 +1,12 @@
 {
   "modelo": "Regresión logística",
   "parametros": {
-    "C": 10
+    "C": 100
   },
-  "f1_macro_cv": 0.8921735407449696,
-  "f1_macro_prueba": 0.8756569384388934,
-  "exactitud_prueba": 0.875,
-  "umbral": 0.37,
+  "f1_macro_cv": 0.8406918020960481,
+  "f1_macro_prueba": 0.8935229647414522,
+  "exactitud_prueba": 0.8571428571428571,
+  "umbral": 0.3,
   "intenciones": [
     "admision",
     "agradecimiento",
@@ -30,5 +30,6 @@
     "sistema_integral",
     "titulacion"
   ],
-  "ejemplos": 798
+  "clase_rechazo": "fuera_de_dominio",
+  "ejemplos": 980
 }
