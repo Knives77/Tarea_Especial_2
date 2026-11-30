@@ -5,6 +5,21 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Sin publicar]
 
+### 2026-11-30: Modelo, app y documentación
+
+#### Agregado
+- `src/preprocesamiento.py`: normalización del texto (minúsculas, sin acentos ni signos, letras repetidas, abreviaturas) y palabras vacías.
+- `src/modelos.py`: TF-IDF de palabras y de caracteres, los cuatro modelos candidatos y la calibración del umbral de fallback.
+- `src/entrenar.py`: compara los modelos con `GridSearchCV` (5 particiones, F1 macro), calibra el umbral y guarda `models/vectorizador.pkl`, `models/modelo.pkl` y `models/metadatos.json`.
+- `notebooks/modelo_upq.ipynb`: exploración, preprocesamiento, comparación de modelos, matrices de confusión, análisis de errores, términos por intención y umbral de fallback.
+- `data/corpus_upq.csv`: corpus final de 798 preguntas.
+- `reports/`: gráficas y tabla de comparación de modelos.
+- `app.py`: chat en Streamlit con historial, sugerencias, confianza por intención, umbral ajustable y mapa del campus.
+- `docs/defensa.md`: guía para la revisión presencial.
+
+#### Cambiado
+- `README.md`: resultados, instalación paso a paso, ejecución y funcionamiento del sistema.
+
 ### 2026-11-30: Corpus completo
 
 #### Agregado
