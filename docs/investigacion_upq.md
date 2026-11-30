@@ -9,7 +9,7 @@
 >
 > **Privacidad:** no se registran datos personales de alumnos ni de docentes.
 
-Última actualización: 25-nov-2026. Todas las fuentes descargables están en [`fuentes/`](fuentes/).
+Última actualización: 29-nov-2026 (se agregó lo que reunió el equipo: calendario, becas, movilidad, servicio social, seguro facultativo, biblioteca, estancias y manual del SII actualizado). Todas las fuentes descargables están en [`fuentes/`](fuentes/).
 
 ## Estado por tema
 
@@ -22,13 +22,18 @@
 | 4 | Costos y documentos | [listo] / [verificar] | `costos_cuotas`, `documentos_constancias` |
 | 5 | Sistema Integral | [listo] | `sistema_integral` |
 | 5.2 | Evaluación y calificaciones | [listo] | `evaluacion_calificaciones` |
-| 5.3 | Becas | [verificar] falta la convocatoria | `becas` |
-| 6 | Modelo educativo, estadías y carrera TI | [listo] / [verificar] | `estadias_practicas`, `carrera_ti` |
-| 7 | Lengua extranjera y Centro de Idiomas | [listo] / [verificar] | `idiomas_ingles` |
+| 5.3 | Becas | [listo] | `becas` |
+| 6 | Estancias, estadías y carrera TI | [listo] | `estadias_practicas`, `carrera_ti` |
+| 7 | Lengua extranjera, CAAL y Centro de Idiomas | [listo] / [verificar] falta el nivel de egreso | `idiomas_ingles` |
 | 8 | Transporte | [falta] | `transporte` |
-| 9 | Vida universitaria | [verificar] | `cultura_deporte`, `orientacion_tutorias` |
+| 9 | Vida universitaria y orientación educativa | [listo] / [verificar] | `orientacion_tutorias`, `cultura_deporte` |
 | 10 | Mapa del campus | [listo] | `mapa_instalaciones` |
-| — | Servicio social, titulación, seguro, biblioteca, calendario, Office 365 | [falta] | ver `pendientes.md` |
+| 11 | Calendario escolar 2026–2027 | [listo] | `calendario_escolar`, `reinscripcion` |
+| 12 | Servicio social | [listo] (falta el número de horas) | `servicio_social` |
+| 13 | Seguro facultativo | [listo] | `seguro_facultativo` |
+| 14 | Biblioteca | [listo] | `biblioteca` |
+| 15 | Movilidad académica | [listo] | `movilidad_academica` |
+| — | Titulación, Office 365, transporte | [falta] | ver `pendientes.md` |
 
 ---
 

@@ -5,6 +5,26 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Sin publicar]
 
+### 2026-11-29: Reparto del corpus
+
+#### Cambiado
+- `docs/pendientes.md`: resumen actualizado (16 de 19 temas listos) y reparto de las 18 intenciones del corpus entre Vany, Moni y José Luis, con sus pendientes de investigación.
+- Documentación sin emojis; los estados se marcan como `[listo]`, `[verificar]` y `[falta]`.
+
+### 2026-11-27: Investigación del equipo
+
+#### Agregado
+- `docs/investigacion_upq.md`: nuevas secciones con la información que reunió el equipo:
+  - Calendario escolar septiembre 2026 – agosto 2027 (§11).
+  - Servicio social: requisitos, registro F040, reportes bimestrales y liberación (§12).
+  - Seguro facultativo: quién tiene derecho y cómo darse de alta (§13).
+  - Lineamientos de biblioteca: horario, préstamos y multas (§14).
+  - Movilidad académica nacional enero–abril 2027 (§15).
+  - Estancias y estadías: requisitos, agenda del proceso, formatos y estatus (§6.2).
+  - Becas enero–abril 2027: beca por proyecto, exención por vulnerabilidad y por excelencia (§5.3).
+  - Detalles del Sistema Integral: pagos, alta y baja de materias, CAAL y orientación educativa.
+- `docs/fuentes/`: calendario escolar, convocatorias de becas y de movilidad, infografías de servicio social y seguro facultativo, lineamientos de biblioteca, agenda de estancias y requisitos de Estancia II.
+
 ### 2026-11-25: Paso 1, investigación y estructura inicial
 
 #### Agregado

@@ -1,156 +1,113 @@
-# Pendientes de investigación
+# Pendientes y reparto de trabajo
 
-> Lo que **ya encontramos** está en [`investigacion_upq.md`](investigacion_upq.md). Aquí solo va **lo que falta**.
-> Cuando consigan algo: pongan `[x]` aquí, pasen el dato a `investigacion_upq.md` con su fuente y suban el PDF o la foto a [`fuentes/`](fuentes/).
+> Lo que **ya encontramos** está en [`investigacion_upq.md`](investigacion_upq.md). Aquí va **lo que falta** y **quién lo hace**.
+> Cuando consigan algo: pongan `[x]`, pasen el dato a `investigacion_upq.md` con su fuente y suban el PDF o la foto a [`fuentes/`](fuentes/).
+
+Última actualización: 29-nov-2026.
 
 ## RESUMEN (léanlo primero)
 
-**Ya tenemos ([listo]):** oferta educativa, admisión licenciatura y posgrado, costos de documentos, Sistema Integral, reglas de evaluación, mapa curricular de TI, Centro de Idiomas y mapa del campus.
+**Avance de la investigación: 16 de 19 temas listos**
 
-**Prioridad ALTA** (sin esto no se pueden escribir intenciones importantes):
+Ya tenemos: oferta educativa, admisión, posgrado, costos de documentos, Sistema Integral, evaluación, **becas**, **estancias y estadías**, **CAAL**, Centro de Idiomas, mapa del campus, **calendario escolar**, **servicio social**, **seguro facultativo**, **biblioteca** y **movilidad**.
 
-| # | Qué | Dónde | Para la intención |
-|---|---|---|---|
-| 1 | PDFs de **servicio social**, **estancias y estadías** y **seguro facultativo** | Sistema Integral → Información importante | `servicio_social`, `estadias_practicas`, `seguro_facultativo` |
-| 2 | **Calendario escolar** y **catálogo de cuotas 2026** (PDF) | Sistema Integral → Información importante | `calendario_escolar`, `costos_cuotas` |
-| 3 | **Convocatoria de becas enero–abril 2027** | Sistema Integral → Panel principal | `becas` |
-| 4 | **Niveles de inglés** y **qué es el CAAL** | upq.mx → Formación Integral → Lengua Extranjera | `idiomas_ingles` |
-| 5 | **Titulación**: requisitos, opciones y costo | Servicios Escolares (en persona) | `titulacion` |
-| 6 | Historias destacadas **"Inscripción"** y **"Reinscripción"** | Instagram @soyupq (app) | `reinscripcion` |
+**Faltan solo 3 cosas importantes:**
+1. **Titulación:** requisitos, opciones y costo. → Moni
+2. **Nivel de inglés para egresar y qué es el CAAL** (página pública). → José Luis
+3. **Horas de servicio social** y **catálogo de cuotas 2026**. → Moni
 
-**Prioridad MEDIA:** lineamientos de biblioteca, transporte, Office 365, horarios de ventanillas y convocatoria de movilidad.
-**Prioridad BAJA (extras):** bolsa de trabajo, seguimiento médico, significado de LT/CIDEA/CAPTA y vida universitaria.
+**Lo que sigue ahora:** que **cada quien escriba su parte del corpus** (tabla de abajo). La investigación ya alcanza para las 18 intenciones.
 
 **Reglas:**
 - No suban capturas con datos personales (nombre, matrícula, NSS, foto, calificaciones, becas o nombres de docentes). Los PDFs institucionales sí.
 - En el Sistema Integral solo **abrir y descargar**. Nunca presionen "Enviar", "Solicitar", "Reservar" ni "Presentar encuesta".
 - Solo información de la UPQ: nada municipal, estatal, federal ni de otras universidades.
+- Los manuales internos del SII (SII actualizado, Estancias y Servicio Social) **no se suben al repo** porque sus capturas podrían mostrar datos de algún alumno. Ya se usaron como fuente.
 
 ---
 
-## 1. Sistema Integral (con cuenta de alumno)
-**PDFs de "Información importante":**
-- [ ] Calendario escolar
-- [ ] Catálogo de cuotas 2026
-- [ ] Trámite de seguro facultativo
-- [ ] Servicio social
-- [ ] Estancias y estadías
-- [ ] Movilidad académica
-- [ ] Lineamientos de la Biblioteca UPQ
+## REPARTO DEL CORPUS (6 intenciones por persona)
 
-**Convocatorias del panel principal:**
-- [ ] Becas enero–abril 2027 ("Consultar convocatoria")
-- [ ] Movilidad académica nacional enero–abril 2027 ("Ver convocatoria")
+Cada quien escribe **su propio archivo** `data/corpus/<nombre>.csv`, en **su rama** (`vany/corpus`, `moni/corpus`, `joseluis/corpus`).
 
-**Pestañas** (solo mirar y tomar nota):
-- [ ] Trayectoria escolar → Información general
-- [ ] Desempeño escolar → final de la boleta → Catálogo de tipos de evaluación
-- [ ] Pagos → Solicitar servicio: solo ver la lista de servicios y costos.
-- [ ] LE → Intensivos y Materials
-- [ ] Bolsa de trabajo → Ofertas de empleo (qué tipo de ofertas hay)
-- [ ] Orientación educativa → Solicitar atención: solo ver las opciones y cerrar.
-- [ ] Seguimiento médico: qué servicio es.
-- [ ] Biblioteca Digital ECEST y EBSCOHost: qué son y con qué usuario se entra.
+**Formato:** columnas `texto,intencion,respuesta`.
+- **Mínimo 20 preguntas distintas por intención** (más es mejor; 25–30 ideal).
+- Varíen las preguntas: formales e informales, con y sin acentos, cortas y largas, con faltas de ortografía típicas ("q", "xq", "becaa"), en primera persona y en tercera.
+- La **respuesta oficial** es la misma para todas las filas de una intención: 2 a 4 oraciones, con el dato clave y un contacto o enlace.
 
-## 2. Página upq.mx (en navegador, copiar el texto)
-- [ ] `/ServiciosEstudiantiles/`: becas, transporte (rutas y "Sorteo Transporte"), seguro facultativo y los PDFs que tenga.
-- [ ] `/FormacionIntegral/LenguaExtranjera/`: "Niveles de Inglés" y "¿Qué es el CAAL?".
-- [ ] `/Institucion/Directorio/`: correos y extensiones de las áreas, sin nombres de personas.
-- [ ] `/Institucion/Instalaciones/` y **Tour Cardenal**: qué edificios y espacios lista.
-- [ ] Página de la carrera de TI en `/carreras`: objetivo, perfil de egreso y campo laboral.
+### Vany: trámites del Sistema Integral, becas y calendario
+| Intención | De qué trata | Dónde está la información |
+|---|---|---|
+| `becas` | Beca por proyecto, exención por vulnerabilidad y por excelencia: requisitos, fechas y monto | investigación §5.3 |
+| `movilidad_academica` | Intercambio nacional: requisitos (8.0, regular), cómo aplicar y contacto | §15 |
+| `sistema_integral` | Qué es el SII, cómo entrar, contraseña olvidada, qué se consulta | §5, §5.1 |
+| `documentos_constancias` | Constancia ($97), kárdex, historial y boleta ($129): cómo pedirlos | §4.1 |
+| `calendario_escolar` | Inicio y fin de cuatrimestres, vacaciones, parciales, días no laborables | §11 |
+| `reinscripcion` | Fechas de reinscripción ordinaria y extemporánea, alta y baja de materias, cómo pagar | §11, §4.2, §5.1 |
 
-## 3. Instagram @soyupq (y Facebook UPQoficial)
-Las publicaciones casi no traen texto; la información está **en las imágenes** y en **PDFs de Drive** enlazados en el pie de foto.
+**Pendientes de investigación de Vany:**
+- [ ] Ver en la app de Instagram (@soyupq) las historias destacadas **"Inscripción"** y **"Reinscripción"** y copiar el texto (pasos, costos, fechas).
+- [ ] **Confirmar las fechas del calendario** (§11) contra el PDF `fuentes/calendario_escolar_sep2026-ago2027.pdf`. La tabla es una lectura visual de colores y puede tener algún error.
 
-**Qué hacer:**
-- [ ] Abrir las historias destacadas **"Inscripción"** y **"Reinscripción"** y copiar el texto de cada historia (fechas, pasos, costos, requisitos).
-- [ ] Revisar las publicaciones de **agosto a noviembre de 2026** y buscar:
-  - [ ] Convocatorias de **becas**: tipos, porcentajes, requisitos y fechas.
-  - [ ] **Reinscripción enero–abril 2027**: fechas y forma de pago.
-  - [ ] **Calendario**: vacaciones, días inhábiles y fin de cuatrimestre.
-  - [ ] **Transporte / Sorteo Transporte**: rutas y horarios.
-  - [ ] **Servicio social, estancias y estadías**: pláticas informativas, fechas y requisitos.
-  - [ ] **Titulación / ceremonias de graduación**.
-  - [ ] **Movilidad académica**: convocatoria y requisitos.
-  - [ ] **Bolsa de trabajo / ferias de empleo**.
-  - [ ] **Biblioteca, CAAL e inglés**: horarios y avisos.
-  - [ ] **Servicios de salud** (enfermería, psicología, campañas) y **orientación educativa**.
-  - [ ] **Talleres culturales y deportivos** (DICART, representativos): cómo inscribirse.
-  - [ ] **Admisión 2027**: si ya hay fechas.
-- [ ] Si un post enlaza un **PDF de Drive**, descárgalo y guárdalo en `docs/fuentes/` con un nombre claro (por ejemplo, `convocatoria_becas_ene-abr_2027.pdf`).
-- [ ] Si la información solo está en la imagen, cópiala a `investigacion_upq.md` y anota el **enlace del post** como fuente.
+### Moni: servicio social, estadías y trámites de egreso
+| Intención | De qué trata | Dónde está la información |
+|---|---|---|
+| `servicio_social` | Cuándo (70 % de créditos), dónde, pasos F040, reportes bimestrales y liberación | §12 |
+| `estadias_practicas` | Requisitos, cómo conseguir empresa, formatos F037/F028/F029 y agenda | §6, §6.2 |
+| `seguro_facultativo` | Qué es, quién tiene derecho, cómo verificar vigencia y darse de alta | §13 |
+| `titulacion` | Requisitos para titularse, opciones y costo del título | §4.2 (costo) + **pendiente** |
+| `costos_cuotas` | Inscripción y reinscripción, pagos en parcialidades, recursamiento, título | §4.2 |
+| `evaluacion_calificaciones` | Calificación mínima 7.0, NP y NC, parciales, 5+ materias no acreditadas | §5.2, §5.1 |
 
-**No copiar:** fotos de personas, nombres de alumnos o docentes, ni publicaciones de otras cuentas.
+**Pendientes de investigación de Moni:**
+- [ ] **Titulación:** requisitos (¿estadía, servicio social, inglés?), opciones, costo y tiempo. Preguntar en Servicios Escolares o buscar en el SII.
+- [ ] **Horas de servicio social:** ¿480? (está en el SII o en Vinculación).
+- [ ] **Catálogo de cuotas 2026** (PDF del SII → Información importante). Con eso se confirma la tabla §4.2.
+- [ ] **Catálogo de tipos de evaluación** (SII → Desempeño escolar → final de la boleta): ordinario, extraordinario, etc.
 
-## 4. En persona (Servicios Escolares / Servicios Estudiantiles / Vinculación)
-- [ ] Horario de atención de **ventanillas y caja**
-- [ ] **Reinscripción enero–abril 2027**: fechas y opciones de pago (contado, 2 o 4 pagos).
-- [ ] **Becas**: tipos, porcentaje, requisitos y fechas.
-- [ ] **Seguro facultativo**: cómo da de alta la UPQ a sus alumnos y qué área lo atiende.
-- [ ] **Servicio social**: horas, desde qué cuatrimestre, dónde se registra y área responsable.
-- [ ] **Estancias y estadías**: en qué cuatrimestres, cuántas horas y cómo se busca empresa.
-- [ ] **Titulación**: requisitos, opciones, costo y tiempo.
-- [ ] **Biblioteca**: horario, préstamo (días o libros) y multas.
-- [ ] **Transporte**: rutas, horarios, costo y trámite.
-- [ ] **Credencial / TAG**: cómo se repone.
-- [ ] Horarios de **cafetería, enfermería y psicología**.
-- [ ] **Admisión 2027**: ¿ya hay fechas?
+### José Luis: oferta, admisión, idiomas y campus
+| Intención | De qué trata | Dónde está la información |
+|---|---|---|
+| `oferta_educativa` | Las 7 carreras con su TSU, modalidades y turnos | §2 |
+| `admision` | Proceso de admisión: costo, documentos, etapas y fechas | §3 |
+| `posgrado` | Las 3 maestrías: admisión, costos, fechas y contacto | §2.1 |
+| `idiomas_ingles` | Inglés I–VIII, CAAL (reservas y sanciones), Centro de Idiomas | §7, §7.1 |
+| `biblioteca` | Horario, préstamos, multas y recursos digitales | §14 |
+| `mapa_instalaciones` | Edificios, cómo leer los salones y dónde está cada cosa | §10, §1 |
 
-## 5. Lengua extranjera
-- [ ] **Nivel requerido para egresar**: ¿Inglés VIII? ¿Qué nivel MCER (B1/B2) equivale?
-- [ ] **Examen de ubicación / reubicación**: quién lo presenta, cuándo y costo vigente.
-- [ ] ¿Se puede **liberar inglés** con TOEFL, Cambridge u otra certificación?
-- [ ] **Qué pasa si repruebas inglés**: ¿recursamiento, intensivo o extraordinario?
-- [ ] **CAAL**: qué es, en qué edificio está, horario, horas requeridas, cómo se reserva y qué son las sanciones.
-- [ ] **Intensivos**: para qué sirven, cuándo hay y costo.
-- [ ] **Centro de Idiomas**: ¿todavía hay alemán y francés? ¿Hay modalidad en línea?
-- [ ] Programa de **hablantes nativos**: qué actividades hay.
+**Pendientes de investigación de José Luis:**
+- [ ] upq.mx → Formación Integral → **Lengua Extranjera** (en navegador): copiar "Niveles de Inglés" y "¿Qué es el CAAL?".
+- [ ] **Nivel de inglés para egresar:** ¿Inglés VIII? ¿Qué nivel MCER? ¿Se libera con TOEFL o Cambridge?
+- [ ] **Mapa:** qué significan LT, CIDEA y CAPTA; qué hay en LT1 y en el 1er piso de la biblioteca; en qué edificio están Servicios Escolares, Servicios Estudiantiles, Vinculación, CAAL, Orientación Educativa y la cafetería.
 
-## 6. Cuenta institucional / Office 365
-- [ ] ¿Qué correo recibe el alumno (`@upq.edu.mx`) y cuándo se entrega?
-- [ ] ¿Qué incluye la licencia de Microsoft 365 (Word, Excel, Teams, OneDrive, almacenamiento)?
-- [ ] ¿Cómo se activa la cuenta o se recupera la contraseña y qué área da soporte?
-- [ ] ¿Sirve para otras cosas (Teams en clases, licencias de software, etc.)?
-
-## 7. Mapa del campus (complementos)
-- [ ] ¿Qué significan **LT**, **CIDEA** y **CAPTA**?
-- [ ] ¿Qué hay en el **1er piso de la Biblioteca** (Edificio D) y en **LT1**?
-- [ ] **En qué edificio está cada servicio**: Servicios Escolares, Caja, Servicios Estudiantiles / Becas, Vinculación, CAAL, Orientación educativa / Psicología, Enfermería, Cafetería, Rectoría y la coordinación de TI.
-- [ ] ¿Hay **auditorio, canchas o gimnasio**? ¿Dónde están?
-
-## 8. Nuestra carrera (TI e Innovación Digital)
-- [ ] Objetivo, perfil de egreso y campo laboral (página oficial)
-- [ ] Correo de la coordinación (solo el correo del área)
-- [ ] Laboratorios o salas que usa la carrera
-
----
-
-## Intenciones candidatas
-Cuando terminemos de investigar, elegimos las **15 con información más sólida**.
-
-| Intención | Estado de la info |
+### Extras (si sobra tiempo; quien termine primero las toma)
+| Intención | Estado de la información |
 |---|---|
-| `oferta_educativa` | [listo] |
-| `admision` | [listo] |
-| `posgrado` | [listo] |
-| `documentos_constancias` | [listo] |
-| `sistema_integral` | [listo] |
-| `evaluacion_calificaciones` | [listo] |
-| `carrera_ti` | [listo] |
-| `idiomas_ingles` | [listo] / falta el CAAL y los niveles |
-| `mapa_instalaciones` | [listo] |
-| `ubicacion_contacto` | [listo] |
-| `costos_cuotas` | [verificar] falta confirmar con el catálogo 2026 |
-| `becas` | [verificar] falta la convocatoria |
-| `estadias_practicas` | [verificar] falta el PDF |
-| `orientacion_tutorias` | [verificar] |
-| `bolsa_trabajo` | [verificar] |
-| `servicio_social` | [falta] |
-| `titulacion` | [falta] |
-| `calendario_escolar` | [falta] |
-| `reinscripcion` | [falta] |
-| `seguro_facultativo` | [falta] |
-| `transporte` | [falta] |
-| `biblioteca` | [falta] (solo tenemos multas y bases de datos) |
-| `movilidad_academica` | [falta] falta la convocatoria |
-| `correo_office365` | [falta] |
+| `carrera_ti` | [listo] mapa curricular completo (§6.1) |
+| `ubicacion_contacto` | [listo] dirección, teléfono, correos y redes (§1) |
+| `orientacion_tutorias` | [listo] cómo pedir cita con OE y tutores (§9) |
+| `bolsa_trabajo` | [listo] CV en el SII, ofertas y proyectos (§5.1) |
+| `transporte` | [falta] falta todo |
+| `correo_office365` | [falta] falta todo |
+
+---
+
+## Ya resuelto (histórico)
+- [x] Calendario escolar 2026–2027 (equipo, 27-nov)
+- [x] Convocatorias de becas enero–abril 2027 (equipo, 27-nov)
+- [x] Convocatoria de movilidad nacional enero–abril 2027 (equipo, 27-nov)
+- [x] Servicio social: infografía y manual (equipo, 27-nov)
+- [x] Seguro facultativo: infografía (equipo, 27-nov)
+- [x] Estancias y estadías: agenda, manual y requisitos de Estancia II (equipo, 27-nov)
+- [x] Lineamientos de biblioteca (equipo, 27-nov)
+- [x] Manual del SII actualizado, con el CAAL, Orientación Educativa, alta y baja y pagos (equipo, 27-nov)
+- [x] Costos de documentos, secciones del SII y mapa curricular (25-nov)
+- [x] Convocatorias de Centro de Idiomas y posgrado (Instagram, 25-nov)
+- [x] Mapa del campus (25-nov)
+
+## Baja prioridad (solo si da tiempo)
+- [ ] Transporte de la UPQ: rutas, horarios, costo y qué es el "Sorteo Transporte".
+- [ ] Office 365: dominio del correo, qué incluye y quién da soporte.
+- [ ] Horario de ventanillas de Servicios Escolares y Caja.
+- [ ] Admisión 2027: ¿ya hay fechas?
+- [ ] Más publicaciones de Instagram (ago–nov 2026): talleres culturales y deportivos, ferias de empleo, campañas de salud.
