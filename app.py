@@ -41,6 +41,7 @@ NOMBRES = {
     "estadias_practicas": "Estancias y estadías",
     "evaluacion_calificaciones": "Evaluación y calificaciones",
     "idiomas_ingles": "Inglés y CAAL",
+    "informacion_general": "Información general",
     "mapa_instalaciones": "Mapa e instalaciones",
     "movilidad_academica": "Movilidad académica",
     "oferta_educativa": "Oferta educativa",
