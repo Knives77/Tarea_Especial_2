@@ -3,9 +3,9 @@
 > Lo que **ya encontramos** está en [`investigacion_upq.md`](investigacion_upq.md). Aquí solo va **lo que falta**.
 > Cuando consigan algo: pongan `[x]` aquí, pasen el dato a `investigacion_upq.md` con su fuente y suban el PDF o la foto a [`fuentes/`](fuentes/).
 
-## 📌 RESUMEN (léanlo primero)
+## RESUMEN (léanlo primero)
 
-**Ya tenemos (✅):** oferta educativa, admisión licenciatura y posgrado, costos de documentos, Sistema Integral, reglas de evaluación, mapa curricular de TI, Centro de Idiomas y mapa del campus.
+**Ya tenemos ([listo]):** oferta educativa, admisión licenciatura y posgrado, costos de documentos, Sistema Integral, reglas de evaluación, mapa curricular de TI, Centro de Idiomas y mapa del campus.
 
 **Prioridad ALTA** (sin esto no se pueden escribir intenciones importantes):
 
@@ -22,21 +22,21 @@
 **Prioridad BAJA (extras):** bolsa de trabajo, seguimiento médico, significado de LT/CIDEA/CAPTA y vida universitaria.
 
 **Reglas:**
-- 🔒 No suban capturas con datos personales (nombre, matrícula, NSS, foto, calificaciones, becas o nombres de docentes). Los PDFs institucionales sí.
-- 🖱️ En el Sistema Integral solo **abrir y descargar**. Nunca presionen "Enviar", "Solicitar", "Reservar" ni "Presentar encuesta".
-- 🏫 Solo información de la UPQ: nada municipal, estatal, federal ni de otras universidades.
+- No suban capturas con datos personales (nombre, matrícula, NSS, foto, calificaciones, becas o nombres de docentes). Los PDFs institucionales sí.
+- En el Sistema Integral solo **abrir y descargar**. Nunca presionen "Enviar", "Solicitar", "Reservar" ni "Presentar encuesta".
+- Solo información de la UPQ: nada municipal, estatal, federal ni de otras universidades.
 
 ---
 
 ## 1. Sistema Integral (con cuenta de alumno)
 **PDFs de "Información importante":**
-- [ ] 📅 Calendario escolar
-- [ ] 💲 Catálogo de cuotas 2026
-- [ ] 🏥 Trámite de seguro facultativo
-- [ ] 🤝 Servicio social
-- [ ] 🏢 Estancias y estadías
-- [ ] ✈️ Movilidad académica
-- [ ] 📚 Lineamientos de la Biblioteca UPQ
+- [ ] Calendario escolar
+- [ ] Catálogo de cuotas 2026
+- [ ] Trámite de seguro facultativo
+- [ ] Servicio social
+- [ ] Estancias y estadías
+- [ ] Movilidad académica
+- [ ] Lineamientos de la Biblioteca UPQ
 
 **Convocatorias del panel principal:**
 - [ ] Becas enero–abril 2027 ("Consultar convocatoria")
@@ -130,27 +130,27 @@ Cuando terminemos de investigar, elegimos las **15 con información más sólida
 
 | Intención | Estado de la info |
 |---|---|
-| `oferta_educativa` | ✅ |
-| `admision` | ✅ |
-| `posgrado` | ✅ |
-| `documentos_constancias` | ✅ |
-| `sistema_integral` | ✅ |
-| `evaluacion_calificaciones` | ✅ |
-| `carrera_ti` | ✅ |
-| `idiomas_ingles` | ✅ / falta el CAAL y los niveles |
-| `mapa_instalaciones` | ✅ |
-| `ubicacion_contacto` | ✅ |
-| `costos_cuotas` | ⚠️ falta confirmar con el catálogo 2026 |
-| `becas` | ⚠️ falta la convocatoria |
-| `estadias_practicas` | ⚠️ falta el PDF |
-| `orientacion_tutorias` | ⚠️ |
-| `bolsa_trabajo` | ⚠️ |
-| `servicio_social` | ❌ |
-| `titulacion` | ❌ |
-| `calendario_escolar` | ❌ |
-| `reinscripcion` | ❌ |
-| `seguro_facultativo` | ❌ |
-| `transporte` | ❌ |
-| `biblioteca` | ❌ (solo tenemos multas y bases de datos) |
-| `movilidad_academica` | ❌ falta la convocatoria |
-| `correo_office365` | ❌ |
+| `oferta_educativa` | [listo] |
+| `admision` | [listo] |
+| `posgrado` | [listo] |
+| `documentos_constancias` | [listo] |
+| `sistema_integral` | [listo] |
+| `evaluacion_calificaciones` | [listo] |
+| `carrera_ti` | [listo] |
+| `idiomas_ingles` | [listo] / falta el CAAL y los niveles |
+| `mapa_instalaciones` | [listo] |
+| `ubicacion_contacto` | [listo] |
+| `costos_cuotas` | [verificar] falta confirmar con el catálogo 2026 |
+| `becas` | [verificar] falta la convocatoria |
+| `estadias_practicas` | [verificar] falta el PDF |
+| `orientacion_tutorias` | [verificar] |
+| `bolsa_trabajo` | [verificar] |
+| `servicio_social` | [falta] |
+| `titulacion` | [falta] |
+| `calendario_escolar` | [falta] |
+| `reinscripcion` | [falta] |
+| `seguro_facultativo` | [falta] |
+| `transporte` | [falta] |
+| `biblioteca` | [falta] (solo tenemos multas y bases de datos) |
+| `movilidad_academica` | [falta] falta la convocatoria |
+| `correo_office365` | [falta] |

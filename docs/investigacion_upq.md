@@ -3,7 +3,7 @@
 > Base para escribir las **respuestas oficiales** del corpus (`data/corpus_upq.csv`).
 > Aquí **solo van datos encontrados**. Lo que falta investigar está en [`pendientes.md`](pendientes.md).
 >
-> **Marcas:** ✅ confirmado con fuente oficial reciente · ⚠️ dato viejo o secundario (verificar) · ❌ falta
+> **Marcas:** [listo] confirmado con fuente oficial reciente · [verificar] dato viejo o secundario (verificar) · [falta] falta
 >
 > **Alcance:** solo información de la UPQ (sus servicios, trámites y programas). No se incluyen programas municipales, estatales, federales ni de otras universidades.
 >
@@ -15,24 +15,24 @@
 
 | # | Tema | Estado | Intención del corpus |
 |---|---|---|---|
-| 1 | Datos generales y contacto | ✅ | `ubicacion_contacto` |
-| 2 | Oferta educativa (licenciatura) | ✅ | `oferta_educativa` |
-| 2.1 | Posgrado | ✅ | `posgrado` |
-| 3 | Admisión licenciatura | ✅ (2026) | `admision` |
-| 4 | Costos y documentos | ✅ / ⚠️ | `costos_cuotas`, `documentos_constancias` |
-| 5 | Sistema Integral | ✅ | `sistema_integral` |
-| 5.2 | Evaluación y calificaciones | ✅ | `evaluacion_calificaciones` |
-| 5.3 | Becas | ⚠️ falta la convocatoria | `becas` |
-| 6 | Modelo educativo, estadías y carrera TI | ✅ / ⚠️ | `estadias_practicas`, `carrera_ti` |
-| 7 | Lengua extranjera y Centro de Idiomas | ✅ / ⚠️ | `idiomas_ingles` |
-| 8 | Transporte | ❌ | `transporte` |
-| 9 | Vida universitaria | ⚠️ | `cultura_deporte`, `orientacion_tutorias` |
-| 10 | Mapa del campus | ✅ | `mapa_instalaciones` |
-| — | Servicio social, titulación, seguro, biblioteca, calendario, Office 365 | ❌ | ver `pendientes.md` |
+| 1 | Datos generales y contacto | [listo] | `ubicacion_contacto` |
+| 2 | Oferta educativa (licenciatura) | [listo] | `oferta_educativa` |
+| 2.1 | Posgrado | [listo] | `posgrado` |
+| 3 | Admisión licenciatura | [listo] (2026) | `admision` |
+| 4 | Costos y documentos | [listo] / [verificar] | `costos_cuotas`, `documentos_constancias` |
+| 5 | Sistema Integral | [listo] | `sistema_integral` |
+| 5.2 | Evaluación y calificaciones | [listo] | `evaluacion_calificaciones` |
+| 5.3 | Becas | [verificar] falta la convocatoria | `becas` |
+| 6 | Modelo educativo, estadías y carrera TI | [listo] / [verificar] | `estadias_practicas`, `carrera_ti` |
+| 7 | Lengua extranjera y Centro de Idiomas | [listo] / [verificar] | `idiomas_ingles` |
+| 8 | Transporte | [falta] | `transporte` |
+| 9 | Vida universitaria | [verificar] | `cultura_deporte`, `orientacion_tutorias` |
+| 10 | Mapa del campus | [listo] | `mapa_instalaciones` |
+| — | Servicio social, titulación, seguro, biblioteca, calendario, Office 365 | [falta] | ver `pendientes.md` |
 
 ---
 
-## 1. Datos generales y contacto ✅
+## 1. Datos generales y contacto [listo]
 - **Dirección:** Carretera Estatal 420 S/N, El Marqués, Querétaro, C.P. 76240 (pie de página de upq.mx).
 - **Teléfono:** 442 101 9000 · **Correo:** comunicacion@upq.mx
 - **Redes:** Facebook `UPQoficial`, X/Twitter `UPQoficial`, Instagram `soyupq`, LinkedIn `school/upq`.
@@ -40,23 +40,23 @@
 - **Identidad:** "Cardenal" (hay "Tour Cardenal" y "Beca Cardenal Azul"). Las mascotas institucionales son **Polo y Poli** (Instagram @soyupq).
 - **Nota técnica:** `www.upq.mx` carga su contenido con JavaScript, así que muchas secciones solo se pueden leer abriéndolas en el navegador.
 
-## 2. Oferta educativa ✅
+## 2. Oferta educativa [listo]
 Fuente: convocatoria de admisión del 20-ene-2026 (`fuentes/convocatoria_admision_licenciatura_2026.pdf`).
 
 | Programa (licenciatura) | TSU intermedio | Presencial | Mixta |
 |---|---|---|---|
-| Lic. en Comercio Internacional y Aduanas | TSU en Procesos Logísticos | ✔ | ✔ |
-| Lic. en Administración | TSU en Gestión del Capital Humano | ✔ | ✔ |
-| Ing. Mecatrónica | TSU en Automatización | ✔ | ✔ |
-| Ing. en Tecnología Automotriz | TSU en Tecnología Automotriz | ✔ | — |
-| Ing. en Manufactura Avanzada | TSU en Procesos de Fabricación | ✔ | ✔ |
-| Ing. en Tecnologías de la Información e Innovación Digital | TSU en Desarrollo de Software Multiplataforma | ✔ | ✔ |
-| Ing. de Datos e Inteligencia Artificial | TSU en Ingeniería en Datos e IA | ✔ | — |
+| Lic. en Comercio Internacional y Aduanas | TSU en Procesos Logísticos | Sí | Sí |
+| Lic. en Administración | TSU en Gestión del Capital Humano | Sí | Sí |
+| Ing. Mecatrónica | TSU en Automatización | Sí | Sí |
+| Ing. en Tecnología Automotriz | TSU en Tecnología Automotriz | Sí | — |
+| Ing. en Manufactura Avanzada | TSU en Procesos de Fabricación | Sí | Sí |
+| Ing. en Tecnologías de la Información e Innovación Digital | TSU en Desarrollo de Software Multiplataforma | Sí | Sí |
+| Ing. de Datos e Inteligencia Artificial | TSU en Ingeniería en Datos e IA | Sí | — |
 
 - **Presencial:** el primer año es en turno matutino de 07:00 a 13:40 (a veces con actividades co-curriculares por la tarde). Desde el segundo año, las clases son vespertinas.
 - **Mixta:** clases presenciales los sábados y actividades en plataforma durante la semana.
 
-### 2.1 Posgrado ✅
+### 2.1 Posgrado [listo]
 Fuente: convocatoria del 05-oct-2026 (`fuentes/convocatoria_posgrado_ene-abr_2027.pdf`).
 - **Maestrías:** Ingeniería Administrativa, Alta Dirección de las Organizaciones y Sistemas Productivos y Tecnología Avanzada 4.0. Duran **2 años**.
 - **2do proceso de admisión, enero–abril 2027:** registro del **5 de octubre al 30 de noviembre de 2026**, con pre-registro en https://sistemaintegral.upq.edu.mx/admisionesmaestria.php/
@@ -66,7 +66,7 @@ Fuente: convocatoria del 05-oct-2026 (`fuentes/convocatoria_posgrado_ene-abr_202
 - **Inscripción:** 137.20 UMA para público general, 123.48 para empresas con convenio, 116.62 para egresados y 82.32 para docentes y trabajadores UPQ.
 - **Contacto:** posgrado@upq.edu.mx · 442 101 9000 ext. 302 y 330.
 
-## 3. Admisión licenciatura ✅ (proceso 2026; el de 2027 aún no se publica)
+## 3. Admisión licenciatura [listo] (proceso 2026; el de 2027 aún no se publica)
 Fuente: `fuentes/convocatoria_admision_licenciatura_2026.pdf`
 - **Pasos:** pre-registro en línea y luego pago con tarjeta en el sistema o con referencia bancaria.
 - **Costo:** 15.93 UMA (≈ **$1,869** en 2026). Incluye curso introductorio, examen de habilidades del pensamiento y examen de conocimientos.
@@ -81,7 +81,7 @@ Fuente: `fuentes/convocatoria_admision_licenciatura_2026.pdf`
 - **Notas:** no hay reembolsos, no se puede cambiar la carrera elegida y no se puede tener adeudo de materias de bachillerato.
 
 ## 4. Costos y documentos
-### 4.1 Documentos escolares ✅ (verificado en el Sistema Integral, 25-nov-2026)
+### 4.1 Documentos escolares [listo] (verificado en el Sistema Integral, 25-nov-2026)
 | Documento | Costo 2026 |
 |---|---|
 | Constancia de estudios | **$97.00** |
@@ -95,7 +95,7 @@ Fuente: `fuentes/convocatoria_admision_licenciatura_2026.pdf`
 - La fecha de emisión es la fecha en que se validó el pago.
 - **Factura (CFDI):** no puede ser anterior al mes en curso. Hay que pedirla al menos 3 días hábiles antes de que termine el mes.
 
-### 4.2 Catálogo de cuotas ⚠️ (catálogo oficial 2021, en UMA)
+### 4.2 Catálogo de cuotas [verificar] (catálogo oficial 2021, en UMA)
 Fuente: `fuentes/catalogo_ingresos_propios_2021.pdf` (Sombra de Arteaga). Los pesos usan la **UMA 2026 = $117.31**, confirmada con la convocatoria del Centro de Idiomas. Los montos de la tabla 4.1 coinciden con esta conversión.
 
 | Concepto | UMA | ≈ Pesos 2026 |
@@ -114,7 +114,7 @@ Fuente: `fuentes/catalogo_ingresos_propios_2021.pdf` (Sombra de Arteaga). Los pe
 | Multa por día de retraso en biblioteca | 0.19 | $22 |
 | Casillero (por cuatrimestre) | 1.00 | $117 |
 
-## 5. Sistema Integral (portal del alumno) ✅
+## 5. Sistema Integral (portal del alumno) [listo]
 Fuentes: `fuentes/manual_sistema_integral_alumnos.pdf` y revisión del portal por el equipo (25-nov-2026).
 - **Portal:** https://sistemaintegral.upq.edu.mx. El usuario es la **matrícula**.
 - **Si olvidas la contraseña:** usa "¿Olvidaste tu contraseña?" y te llega un código al correo registrado. Revisa SPAM; si no llega, acude a Servicios Escolares.
@@ -156,7 +156,7 @@ Fuentes: `fuentes/manual_sistema_integral_alumnos.pdf` y revisión del portal po
 - **Servicio social** (botón del panel): se habilita cuando tienes las materias requeridas; se consulta en Trayectoria escolar → Información general → Servicio social.
 - Para otras dudas del sistema: **Servicios Escolares**.
 
-### 5.2 Evaluación y calificaciones ✅
+### 5.2 Evaluación y calificaciones [listo]
 - **Calificación mínima aprobatoria (competente): 7.0**
 - **NP** = No presentó (equivale a 0.0) · **NC** = No competente
 - Cada materia tiene 3 parciales (P1–P3) y evaluaciones finales (PF1–PF3).
@@ -198,15 +198,15 @@ Fuente: `fuentes/convocatorias_becas_ene-abr_2027.pdf` (Dirección de Servicios 
 En el calendario escolar, la solicitud de becas institucionales inicia el 17-nov-2026, el 16-mar-2027 y el 12-jul-2027 (sección 11).
 
 ## 6. Modelo educativo, estadías y carrera
-- El modelo es cuatrimestral (3 cuatrimestres al año), con salida intermedia como TSU. ✅
-- ⚠️ Estancias y estadías, según el manual del módulo de asesores ([PDF de 2015](https://admomestanciasyestadias.wordpress.com/wp-content/uploads/2015/05/manual-modulo-asesor-upq.pdf)):
+- El modelo es cuatrimestral (3 cuatrimestres al año), con salida intermedia como TSU. [listo]
+- [verificar] Estancias y estadías, según el manual del módulo de asesores ([PDF de 2015](https://admomestanciasyestadias.wordpress.com/wp-content/uploads/2015/05/manual-modulo-asesor-upq.pdf)):
   - Cada alumno tiene un **asesor UPQ** y un **asesor externo** de la empresa.
   - El proyecto se define con el formato **F028 "Definición del proyecto"** (hasta el 1er parcial) y se evalúa con el **F029 "Evaluación del proyecto"** (3er parcial). Ambos los firman el alumno y los dos asesores.
   - Los avances del reporte final se suben en el 1er y 2do parcial.
   - La calificación depende de que el asesor externo conteste una encuesta de satisfacción y de que el responsable de estancias y estadías apruebe la documentación.
-- Cada grupo tiene un **tutor** asignado. Los correos institucionales tienen el formato `nombre.apellido@upq.edu.mx`. ✅
+- Cada grupo tiene un **tutor** asignado. Los correos institucionales tienen el formato `nombre.apellido@upq.edu.mx`. [listo]
 
-### 6.1 Mapa curricular: Ing. en Tecnologías de la Información e Innovación Digital ✅
+### 6.1 Mapa curricular: Ing. en Tecnologías de la Información e Innovación Digital [listo]
 Son **10 cuatrimestres en 3 ciclos de formación**. La **estadía de TSU** es el 6to cuatrimestre y la **estadía de Ingeniería** el 10mo. Hay **inglés** en cada cuatrimestre lectivo (Inglés I–VIII).
 
 | Ciclo | Cuatri | Materias |
@@ -267,17 +267,17 @@ Fuentes: `fuentes/agenda_estancias_estadias.pdf`, `fuentes/requisitos_estancia_I
 - Los documentos de preferencia se firman con **tinta azul**.
 
 ## 7. Lengua extranjera y Centro de Idiomas
-- ✅ Inglés I–VIII en el plan de estudios. El Sistema Integral lleva el registro del "Nivel Inglés" de cada alumno.
+- [listo] Inglés I–VIII en el plan de estudios. El Sistema Integral lleva el registro del "Nivel Inglés" de cada alumno.
 - [listo] **CAAL (Centro de Auto Aprendizaje de Lenguas):** da acceso a las áreas de la **Coordinación de Lenguas Extranjeras**. Desde la pestaña LE del SII:
   - **Reservations → Make a Reservation:** sesiones en salas de asesoría y tutoría según tu nivel. Máximo **3 sesiones por día**; si no hay cupo, el sistema te pide cambiar de opción. Los sábados hay que respetar el horario de atención.
   - **Cancelar:** botón rojo al final de cada reservación. Úsalo si no vas a ir: con **3 faltas** el sistema pone una **sanción automática** y ya no puedes reservar ni asistir al CAAL.
   - **CAAL Record:** tus asistencias, faltas y cancelaciones.
   - **Materials:** materiales que puedes descargar.
   - La pestaña también tiene **Intensivos**.
-- ✅ Hay apoyo de hablantes nativos de inglés mediante programas internacionales (upq.mx, Lengua Extranjera).
-- ⚠️ El catálogo 2021 menciona un "Examen diagnóstico Cambridge".
+- [listo] Hay apoyo de hablantes nativos de inglés mediante programas internacionales (upq.mx, Lengua Extranjera).
+- [verificar] El catálogo 2021 menciona un "Examen diagnóstico Cambridge".
 
-### 7.1 Centro de Idiomas: curso de inglés enero–abril 2027 ✅
+### 7.1 Centro de Idiomas: curso de inglés enero–abril 2027 [listo]
 Fuente: convocatoria publicada en Instagram el 20-nov-2026 (`fuentes/convocatoria_centro_idiomas_ene-abr_2027.pdf`).
 - **Convocatoria abierta** del 9 de noviembre de 2026 al 9 de enero de 2027. Registro: https://forms.gle/9ciQebAV5QL6zms67
 - **Modalidad:** presencial sabatina, de **08:00 a 13:00**, en la **planta alta del Edificio A**.
@@ -294,14 +294,14 @@ Fuente: convocatoria publicada en Instagram el 20-nov-2026 (`fuentes/convocatori
 
 - **Condiciones:** ser mayor de 15 años; no hay reembolsos; las facturas se piden antes del día 24 de cada mes; hay que pagar a tiempo para tener acceso a las sesiones.
 - **Contacto:** centro.idiomas@upq.edu.mx · (442) 101 9000 ext. 403 · WhatsApp 446 129 7911.
-- ⚠️ Una nota vieja dice que también había alemán, francés y modalidad en línea (lunes, miércoles y viernes de 18:00 a 20:00).
+- [verificar] Una nota vieja dice que también había alemán, francés y modalidad en línea (lunes, miércoles y viernes de 18:00 a 20:00).
 
-## 8. Transporte ❌
+## 8. Transporte [falta]
 - La página de Servicios Estudiantiles tiene las secciones "Transporte (Consulta las rutas disponibles)" y "Sorteo Transporte".
 - La credencial (TAG) de estudiante también sirve para el transporte; reponerla cuesta 1.77 UMA (≈ $208).
 - Según el mapa del campus, hay **paradas de autobús** junto a la entrada principal, en la carretera (ver sección 10).
 
-## 9. Vida universitaria ⚠️
+## 9. Vida universitaria [verificar]
 - Representativos: **Cultura Física, Deporte y Recreación** y **Difusión Cultural y Artística (DICART)**.
 - **Orientación educativa (OE)** [listo] (manual del SII):
   - **Solicitar una cita:** SII → Orientación educativa → **Solicitar atención**, escribes el motivo y guardas. OE te agenda.
@@ -310,7 +310,7 @@ Fuente: convocatoria publicada en Instagram el 20-nov-2026 (`fuentes/convocatori
   - OE también hace las entrevistas de la beca por vulnerabilidad y organiza pláticas (por ejemplo, sobre sexualidad, en nov-2026).
 - **Eventos recientes** (Instagram, nov-2026): participación en el NASA Space Apps Challenge 2026, Coloquio de Posgrado UPQ 2026 y visitas de bachilleratos a laboratorios de cómputo y de manufactura.
 
-## 10. Mapa del campus ✅
+## 10. Mapa del campus [listo]
 Fuente: mapa anotado sobre una vista satelital de Google Maps (`fuentes/mapa_campus_upq.png`).
 
 ![Mapa del campus UPQ](fuentes/mapa_campus_upq.png)
@@ -322,12 +322,12 @@ Fuente: mapa anotado sobre una vista satelital de Google Maps (`fuentes/mapa_cam
 | **Edificio A** | A101… (1er piso), A201… (2do piso) | Junto a la entrada principal. El **Centro de Idiomas** está en la planta alta. |
 | **Edificio B** | B101… (1er piso), B201… (2do piso) | Al centro y oriente del campus, junto al OXXO. |
 | **Edificio C** | C101… (1er piso), C201… (2do piso) | Al norte, junto a un estacionamiento. |
-| **Biblioteca (Edificio D)** | D201… (2do piso) | Los salones D están en el 2do piso. ⚠️ Suponemos que la biblioteca está en el 1er piso (confirmar). |
+| **Biblioteca (Edificio D)** | D201… (2do piso) | Los salones D están en el 2do piso. [verificar] Suponemos que la biblioteca está en el 1er piso (confirmar). |
 | **LT2 – CIDEA** | E101… (1er piso) | En el catálogo de cuotas, CIDEA aparece con cubículos de oficina. |
 | **LT3 – CAPTA** | F101… (1er piso), F201… (2do piso) | — |
 | **LT1 UPQ** | — | Edificio circular al suroeste. |
 
-⚠️ No sabemos qué significan "LT", "CIDEA" y "CAPTA" (¿Laboratorio-Taller?); está en `pendientes.md`.
+[verificar] No sabemos qué significan "LT", "CIDEA" y "CAPTA" (¿Laboratorio-Taller?); está en `pendientes.md`.
 
 **Otros puntos:**
 - **OXXO UPQ** (tienda de alimentos), junto al Edificio B.
