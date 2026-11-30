@@ -1,12 +1,12 @@
 {
-  "modelo": "Regresión logística",
+  "modelo": "SVM lineal (calibrada)",
   "parametros": {
-    "C": 100
+    "estimator__C": 1
   },
-  "f1_macro_cv": 0.8406918020960481,
-  "f1_macro_prueba": 0.8935229647414522,
-  "exactitud_prueba": 0.8571428571428571,
-  "umbral": 0.3,
+  "f1_macro_cv": 0.8428807318646891,
+  "f1_macro_prueba": 0.8314453692162672,
+  "exactitud_prueba": 0.7843137254901961,
+  "umbral": 0.23,
   "intenciones": [
     "admision",
     "agradecimiento",
@@ -19,6 +19,7 @@
     "estadias_practicas",
     "evaluacion_calificaciones",
     "idiomas_ingles",
+    "informacion_general",
     "mapa_instalaciones",
     "movilidad_academica",
     "oferta_educativa",
@@ -31,5 +32,5 @@
     "titulacion"
   ],
   "clase_rechazo": "fuera_de_dominio",
-  "ejemplos": 980
+  "ejemplos": 1017
 }
