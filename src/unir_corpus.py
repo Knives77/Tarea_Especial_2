@@ -110,7 +110,8 @@ def main() -> int:
 
     df = df.sort_values(["intencion", "texto"]).drop(columns="origen")
     df.to_csv(args.salida, index=False, encoding="utf-8")
-    print(f"\nCorpus escrito en {args.salida.relative_to(RAIZ)}")
+    salida = args.salida.resolve()
+    print(f"\nCorpus escrito en {salida.relative_to(RAIZ) if salida.is_relative_to(RAIZ) else salida}")
     return 1 if errores else 0
 
 
