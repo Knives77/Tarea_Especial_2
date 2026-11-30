@@ -3,7 +3,7 @@
 > Lo que **ya encontramos** está en [`investigacion_upq.md`](investigacion_upq.md). Aquí va **lo que falta** y **quién lo hace**.
 > Cuando consigan algo: pongan `[x]`, pasen el dato a `investigacion_upq.md` con su fuente y suban el PDF o la foto a [`fuentes/`](fuentes/).
 
-Última actualización: 29-nov-2026.
+Última actualización: 30-nov-2026.
 
 ## RESUMEN (léanlo primero)
 
@@ -16,7 +16,9 @@ Ya tenemos: oferta educativa, admisión, posgrado, costos de documentos, Sistema
 2. **Nivel de inglés para egresar y qué es el CAAL** (página pública). → José Luis
 3. **Horas de servicio social** y **catálogo de cuotas 2026**. → Moni
 
-**Lo que sigue ahora:** que **cada quien complete su archivo del corpus** (tabla de abajo). Son **21 intenciones**: 18 de temas de la UPQ y 3 conversacionales (saludo, despedida y agradecimiento).
+**Corpus: [listo]** 21 intenciones (18 de temas de la UPQ y 3 conversacionales) con 38 preguntas cada una, **798 en total**. `python src/unir_corpus.py --minimo 25` pasa sin errores.
+
+**Lo que sigue ahora:** preprocesamiento, entrenamiento y comparación de modelos en el notebook, y después la app en Streamlit. Si alguien confirma un dato pendiente (titulación, horas de servicio social, calendario), corrige la respuesta en su CSV y vuelve a correr el script.
 
 **Cómo completar tu archivo** (`data/corpus/<nombre>.csv`, ya existe en tu rama):
 1. Ya trae, por cada intención, la **respuesta oficial redactada** y 3 preguntas de ejemplo. Revisa que la respuesta sea correcta.
