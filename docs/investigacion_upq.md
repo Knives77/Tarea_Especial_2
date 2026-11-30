@@ -38,6 +38,7 @@
 ---
 
 ## 1. Datos generales y contacto [listo]
+- **Tipo:** universidad pública del estado de Querétaro, del subsistema de Universidades Politécnicas. Modelo cuatrimestral con salida intermedia como TSU (sección 6).
 - **Dirección:** Carretera Estatal 420 S/N, El Marqués, Querétaro, C.P. 76240 (pie de página de upq.mx).
 - **Teléfono:** 442 101 9000 · **Correo:** comunicacion@upq.mx
 - **Redes:** Facebook `UPQoficial`, X/Twitter `UPQoficial`, Instagram `soyupq`, LinkedIn `school/upq`.

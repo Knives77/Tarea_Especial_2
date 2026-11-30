@@ -5,6 +5,16 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Sin publicar]
 
+### 2026-11-30: Información general de la UPQ
+
+#### Agregado
+- Intención `informacion_general` (38 preguntas): qué es la UPQ, si es pública, contacto, redes sociales, mascotas e identidad. Antes, "¿qué es la UPQ?" se respondía con el mapa.
+
+#### Cambiado
+- `data/corpus/moni.csv`: "es pública o privada la UPQ" pasa a `informacion_general`.
+- Modelo reentrenado con 22 intenciones: gana la SVM lineal calibrada (F1 macro 0.843 en validación cruzada, empatada con la regresión logística), umbral 0.23, 86 % de preguntas de la UPQ respondidas bien y 76 % de preguntas ajenas rechazadas.
+- `README.md`, `docs/defensa.md` y el notebook actualizados con los resultados nuevos.
+
 ### 2026-11-30: Clase de rechazo
 
 #### Agregado
