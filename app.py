@@ -16,6 +16,7 @@ import streamlit as st
 # El vectorizador guardado usa src.preprocesamiento.normalizar; importarlo
 # garantiza que joblib lo encuentre al cargar el .pkl.
 import src.preprocesamiento  # noqa: F401
+from src.ubicaciones import es_pregunta_de_lugar, responder_ubicacion
 
 RAIZ = Path(__file__).resolve().parent
 DIR_MODELOS = RAIZ / "models"
@@ -52,6 +53,9 @@ NOMBRES = {
     "titulacion": "Titulación",
 }
 
+CONVERSACIONALES = {"saludo", "despedida", "agradecimiento"}
+CONFIANZA_MINIMA_SUGERENCIA = 0.15
+
 SUGERENCIAS = [
     "¿Qué becas hay?",
     "¿Cuándo es la reinscripción?",
@@ -86,30 +90,79 @@ def responder(pregunta: str, umbral: float) -> dict:
     ranking = clasificar(pregunta, vectorizador, modelo)
     intencion, confianza = ranking[0]
     entendida = confianza >= umbral
+    texto = cargar_respuestas()[intencion] if entendida else FALLBACK
+    lugar = None
+
+    # Preguntas de ubicación: el modelo reconoce la intención y las reglas de
+    # src/ubicaciones.py identifican el lugar para dar una respuesta concreta. Se usa si:
+    # - el modelo eligió mapa_instalaciones,
+    # - la pregunta es de "dónde" aunque el tema sea otro ("¿dónde queda la biblioteca?"), o
+    # - el modelo dudó pero mapa_instalaciones estaba entre sus 3 opciones.
+    candidatas = [i for i, _ in ranking[:3]]
+    if (
+        intencion == "mapa_instalaciones"
+        or es_pregunta_de_lugar(pregunta)
+        or (not entendida and "mapa_instalaciones" in candidatas)
+    ):
+        encontrado = responder_ubicacion(pregunta)
+        if encontrado:
+            lugar, texto = encontrado
+            intencion, entendida = "mapa_instalaciones", True
+    # Si no hay seguridad, se ofrecen los temas más probables en lugar de adivinar.
+    cercanas = [] if entendida else [
+        i for i, p in ranking[:3] if p >= CONFIANZA_MINIMA_SUGERENCIA and i not in CONVERSACIONALES
+    ][:2]
     return {
         "rol": "assistant",
-        "texto": cargar_respuestas()[intencion] if entendida else FALLBACK,
+        "texto": texto,
         "intencion": intencion if entendida else None,
+        "lugar": lugar,
         "confianza": confianza,
         "ranking": ranking[:3],
         "mapa": entendida and intencion == "mapa_instalaciones",
+        "cercanas": cercanas,
     }
 
 
-def mostrar_mensaje(mensaje: dict) -> None:
+def elegir_tema(intencion: str) -> None:
+    """Responde con el tema que el usuario eligió desde las sugerencias del fallback."""
+    st.session_state.historial[-1]["cercanas"] = []
+    st.session_state.historial.append({
+        "rol": "assistant",
+        "texto": cargar_respuestas()[intencion],
+        "intencion": intencion,
+        "confianza": None,
+        "mapa": intencion == "mapa_instalaciones",
+    })
+
+
+def mostrar_mensaje(mensaje: dict, indice: int) -> None:
     with st.chat_message("user" if mensaje["rol"] == "user" else "assistant"):
-        st.markdown(mensaje["texto"])
+        # Streamlit interpreta el texto entre dos "$" como fórmula; se escapan los precios.
+        st.markdown(mensaje["texto"].replace("$", "\\$"))
         if mensaje.get("mapa") and RUTA_MAPA.exists():
             st.image(str(RUTA_MAPA), caption="Mapa del campus de la UPQ")
-        if mensaje["rol"] == "assistant" and "ranking" in mensaje:
+        if mensaje.get("cercanas"):
+            st.markdown("¿Quizá preguntabas por alguno de estos temas?")
+            columnas = st.columns(len(mensaje["cercanas"]))
+            for col, intencion in zip(columnas, mensaje["cercanas"]):
+                col.button(NOMBRES[intencion], key=f"tema-{indice}-{intencion}",
+                           on_click=elegir_tema, args=(intencion,), use_container_width=True)
+        if mensaje["rol"] == "assistant" and "intencion" in mensaje:
             etiqueta = NOMBRES.get(mensaje["intencion"], "Sin intención (fallback)")
-            st.caption(f"Intención: {etiqueta} · confianza {mensaje['confianza']:.0%}")
+            if mensaje["confianza"] is None:
+                st.caption(f"Intención: {etiqueta} · elegida por el usuario")
+            else:
+                detalle = f" · lugar: {mensaje['lugar']}" if mensaje.get("lugar") else ""
+                st.caption(f"Intención: {etiqueta}{detalle} · confianza {mensaje['confianza']:.0%}")
 
 
 def enviar(pregunta: str) -> None:
     pregunta = pregunta.strip()
     if not pregunta:
         return
+    if st.session_state.historial:
+        st.session_state.historial[-1]["cercanas"] = []
     st.session_state.historial.append({"rol": "user", "texto": pregunta})
     st.session_state.historial.append(responder(pregunta, st.session_state.umbral))
 
@@ -168,8 +221,8 @@ if not st.session_state.historial:
                 enviar(sugerencia)
                 st.rerun()
 
-for mensaje in st.session_state.historial:
-    mostrar_mensaje(mensaje)
+for indice, mensaje in enumerate(st.session_state.historial):
+    mostrar_mensaje(mensaje, indice)
 
 if pregunta := st.chat_input("Escribe tu pregunta..."):
     enviar(pregunta)
