@@ -19,6 +19,10 @@ from src.preprocesamiento import normalizar, tokenizar
 
 SEMILLA = 42
 
+# Clase de rechazo: preguntas ajenas a la UPQ, incluidas las que usan palabras de
+# nuestras intenciones en otro contexto ("carreras de caballos", "mapa de Europa").
+CLASE_RECHAZO = "fuera_de_dominio"
+
 
 def crear_vectorizador() -> FeatureUnion:
     """TF-IDF combinado de palabras y de caracteres.
@@ -78,6 +82,7 @@ def calibrar_umbral(
     confianza_dentro: np.ndarray,
     acierto_dentro: np.ndarray,
     confianza_fuera: np.ndarray,
+    fuera_rechazada_por_clase: np.ndarray | None = None,
     candidatos: np.ndarray | None = None,
 ) -> tuple[float, dict]:
     """Elige el umbral de confianza que mejor separa preguntas válidas de ajenas.
@@ -85,7 +90,9 @@ def calibrar_umbral(
     Para cada umbral candidato se mide:
 
     - ``respondidas_bien``: fracción de preguntas de la UPQ que el bot responde y acierta.
-    - ``rechazadas_fuera``: fracción de preguntas ajenas que manda al fallback.
+    - ``rechazadas_fuera``: fracción de preguntas ajenas que manda al fallback, ya sea
+      porque el modelo las clasificó en la clase de rechazo o porque su confianza
+      quedó bajo el umbral.
 
     Se elige el umbral que maximiza el promedio de ambas (exactitud balanceada).
 
@@ -94,7 +101,9 @@ def calibrar_umbral(
     if candidatos is None:
         candidatos = np.round(np.arange(0.05, 0.91, 0.01), 2)
     respondidas_bien = np.array([np.mean((confianza_dentro >= t) & acierto_dentro) for t in candidatos])
-    rechazadas_fuera = np.array([np.mean(confianza_fuera < t) for t in candidatos])
+    if fuera_rechazada_por_clase is None:
+        fuera_rechazada_por_clase = np.zeros(len(confianza_fuera), dtype=bool)
+    rechazadas_fuera = np.array([np.mean((confianza_fuera < t) | fuera_rechazada_por_clase) for t in candidatos])
     puntaje = (respondidas_bien + rechazadas_fuera) / 2
     mejor = int(np.argmax(puntaje))
     curva = {

@@ -26,7 +26,7 @@ import joblib  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from sklearn.base import clone  # noqa: E402
-from sklearn.metrics import accuracy_score, f1_score  # noqa: E402
+from sklearn.metrics import accuracy_score, f1_score, make_scorer  # noqa: E402
 from sklearn.model_selection import (  # noqa: E402
     GridSearchCV,
     StratifiedKFold,
@@ -34,7 +34,7 @@ from sklearn.model_selection import (  # noqa: E402
     train_test_split,
 )
 
-from src.modelos import SEMILLA, calibrar_umbral, crear_pipeline, modelos_candidatos  # noqa: E402
+from src.modelos import CLASE_RECHAZO, SEMILLA, calibrar_umbral, crear_pipeline, modelos_candidatos  # noqa: E402
 from src.preprocesamiento import cargar_corpus, cargar_fuera_de_dominio  # noqa: E402
 
 DIR_MODELOS = RAIZ / "models"
@@ -48,16 +48,29 @@ def dividir(df: pd.DataFrame, proporcion_prueba: float = 0.2):
     )
 
 
+def intenciones_reales(etiquetas) -> list[str]:
+    """Las 21 intenciones de la UPQ, sin la clase de rechazo."""
+    return sorted(set(etiquetas) - {CLASE_RECHAZO})
+
+
 def comparar_modelos(X_train, y_train, X_test, y_test, verbose: bool = True):
     """Busca hiperparámetros con validación cruzada de 5 particiones y evalúa en prueba.
 
+    La métrica es el F1 macro de las **21 intenciones de la UPQ**. La clase de rechazo
+    se entrena junto con ellas, pero se evalúa aparte con ``data/fuera_de_dominio.csv``
+    al calibrar el umbral: sus ejemplos son muy variados a propósito y, si entraran al
+    promedio, el modelo se elegiría por qué tan bien reconoce lo que no es de la UPQ
+    en lugar de por qué tan bien responde lo que sí es.
+
     Devuelve la tabla de resultados y un diccionario con el GridSearchCV de cada modelo.
     """
+    etiquetas = intenciones_reales(y_train)
+    f1_intenciones = make_scorer(f1_score, average="macro", labels=etiquetas, zero_division=0)
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEMILLA)
     filas, busquedas = [], {}
     for nombre, (clasificador, rejilla) in modelos_candidatos().items():
         inicio = time.perf_counter()
-        busqueda = GridSearchCV(crear_pipeline(clasificador), rejilla, scoring="f1_macro", cv=cv, n_jobs=-1)
+        busqueda = GridSearchCV(crear_pipeline(clasificador), rejilla, scoring=f1_intenciones, cv=cv, n_jobs=-1)
         busqueda.fit(X_train, y_train)
         prediccion = busqueda.predict(X_test)
         filas.append(
@@ -66,7 +79,7 @@ def comparar_modelos(X_train, y_train, X_test, y_test, verbose: bool = True):
                 "mejores_parametros": {k.replace("clf__", ""): v for k, v in busqueda.best_params_.items()},
                 "f1_macro_cv": busqueda.best_score_,
                 "f1_macro_cv_std": busqueda.cv_results_["std_test_score"][busqueda.best_index_],
-                "f1_macro_prueba": f1_score(y_test, prediccion, average="macro"),
+                "f1_macro_prueba": f1_score(y_test, prediccion, average="macro", labels=etiquetas, zero_division=0),
                 "exactitud_prueba": accuracy_score(y_test, prediccion),
                 "segundos": time.perf_counter() - inicio,
             }
@@ -83,18 +96,24 @@ def umbral_para(pipeline, textos, etiquetas, fuera_dominio):
     """Calibra el umbral con probabilidades fuera de muestra (sin hacer trampa).
 
     - Preguntas de la UPQ: probabilidades de validación cruzada, cada pregunta la
-      predice un modelo que no la vio.
-    - Preguntas ajenas: nunca están en el entrenamiento, así que se usa el modelo
-      entrenado con todo el corpus.
+      predice un modelo que no la vio. Se excluyen los ejemplos de la clase de rechazo.
+    - Preguntas ajenas: las de ``data/fuera_de_dominio.csv``, que nunca están en el
+      entrenamiento, así que se usa el modelo entrenado con todo el corpus. Cuentan
+      como rechazadas si el modelo las manda a la clase de rechazo o si su confianza
+      queda bajo el umbral.
     """
+    etiquetas = np.asarray(etiquetas)
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEMILLA)
     proba = cross_val_predict(clone(pipeline), textos, etiquetas, cv=cv, method="predict_proba")
     clases = np.unique(etiquetas)
-    confianza_dentro = proba.max(axis=1)
-    acierto_dentro = clases[proba.argmax(axis=1)] == np.asarray(etiquetas)
-    confianza_fuera = pipeline.predict_proba(fuera_dominio).max(axis=1)
-    umbral, curva = calibrar_umbral(confianza_dentro, acierto_dentro, confianza_fuera)
-    return umbral, curva, confianza_dentro, acierto_dentro, confianza_fuera
+    dentro = etiquetas != CLASE_RECHAZO
+    confianza_dentro = proba[dentro].max(axis=1)
+    acierto_dentro = clases[proba[dentro].argmax(axis=1)] == etiquetas[dentro]
+    proba_fuera = pipeline.predict_proba(fuera_dominio)
+    confianza_fuera = proba_fuera.max(axis=1)
+    fuera_por_clase = pipeline.classes_[proba_fuera.argmax(axis=1)] == CLASE_RECHAZO
+    umbral, curva = calibrar_umbral(confianza_dentro, acierto_dentro, confianza_fuera, fuera_por_clase)
+    return umbral, curva, confianza_dentro, acierto_dentro, confianza_fuera, fuera_por_clase
 
 
 def guardar(pipeline, metadatos: dict) -> None:
@@ -109,7 +128,11 @@ def guardar(pipeline, metadatos: dict) -> None:
 def main() -> None:
     df = cargar_corpus()
     fuera = cargar_fuera_de_dominio()
-    print(f"Corpus: {len(df)} preguntas, {df['intencion'].nunique()} intenciones. Fuera de dominio: {len(fuera)}.")
+    n_rechazo = (df["intencion"] == CLASE_RECHAZO).sum()
+    print(
+        f"Corpus: {len(df)} preguntas, {df['intencion'].nunique() - 1} intenciones + clase de rechazo "
+        f"({n_rechazo} ejemplos). Calibración fuera de dominio: {len(fuera)}."
+    )
 
     X_train, X_test, y_train, y_test = dividir(df)
     print(f"Entrenamiento: {len(X_train)} | Prueba: {len(X_test)}\n\nComparación de modelos:")
@@ -142,7 +165,8 @@ def main() -> None:
             "f1_macro_prueba": ganador["f1_macro_prueba"],
             "exactitud_prueba": ganador["exactitud_prueba"],
             "umbral": umbral,
-            "intenciones": sorted(df["intencion"].unique()),
+            "intenciones": sorted(set(df["intencion"]) - {CLASE_RECHAZO}),
+            "clase_rechazo": CLASE_RECHAZO,
             "ejemplos": len(df),
         },
     )
