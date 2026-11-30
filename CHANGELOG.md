@@ -5,6 +5,22 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Sin publicar]
 
+### 2026-11-30: Clase de rechazo
+
+#### Agregado
+- `data/corpus/fuera_de_dominio.csv`: clase de rechazo `fuera_de_dominio` con 150 ejemplos, incluidos negativos difíciles que usan palabras del dominio en otro contexto ("carreras de caballos", "biblioteca de Python", "seguro de mi carro").
+- `data/fuera_de_dominio.csv`: 20 negativos difíciles más para evaluar el rechazo (80 en total, no se usan para entrenar).
+- Ejemplos contrastivos en el corpus ("carrera de mecatrónica", "biblioteca de la UPQ", "seguro de estudiante UPQ") y preguntas sobre cafeterías en `mapa_instalaciones`.
+- Notebook, sección 9.1: comparación del sistema con y sin clase de rechazo.
+
+#### Cambiado
+- `src/entrenar.py`: los modelos se eligen por el F1 macro de las 21 intenciones; el rechazo se evalúa aparte. El umbral se calibra contando como rechazadas las preguntas que van a la clase de rechazo.
+- `app.py`: la clase de rechazo lleva al fallback y se muestra como "Fuera de tema".
+- Modelo, métricas, gráficas, `README.md` y `docs/defensa.md` actualizados: regresión logística (C = 100), umbral 0.30, 87 % de preguntas de la UPQ respondidas bien y 83 % de preguntas ajenas rechazadas.
+
+#### Corregido
+- "carreras de caballos" se respondía como oferta educativa con 97 % de confianza.
+
 ### 2026-11-30: Ubicaciones y mejoras de la app
 
 #### Agregado
