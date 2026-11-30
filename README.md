@@ -76,7 +76,7 @@ streamlit run app.py
 ```
 Se abre en el navegador en `http://localhost:8501`.
 
-En la barra lateral se ven las métricas del modelo, la confianza de las tres intenciones más probables para la última pregunta y un control para mover el umbral de fallback.
+Si el bot no está seguro, ofrece botones con los dos temas más probables. En la barra lateral se ven las métricas del modelo, la confianza de las tres intenciones más probables para la última pregunta y un control para mover el umbral de fallback.
 
 ### Volver a entrenar (opcional)
 Si se modifica el corpus, desde la raíz del repositorio:
@@ -98,9 +98,12 @@ pregunta del usuario
    -> normalizar()        minúsculas, sin acentos ni signos, abreviaturas expandidas ("q" -> "que")
    -> vectorizador.pkl    TF-IDF de palabras (1-2 gramas) + TF-IDF de caracteres (2-5 gramas)
    -> modelo.pkl          probabilidad de cada una de las 21 intenciones
-   -> umbral              si la probabilidad máxima < 0.37: fallback
+   -> umbral              si la probabilidad máxima < 0.37: fallback con los 2 temas más probables
+   -> ubicaciones         si es de mapa o una pregunta de "dónde": reglas que identifican el lugar
    -> respuesta oficial   desde data/corpus_upq.csv
 ```
+
+- **Ubicaciones:** el modelo sabe que la pregunta es de `mapa_instalaciones`, pero no qué lugar busca. `src/ubicaciones.py` lo extrae con reglas: claves de salón ("A201" es Edificio A, segundo piso), edificios, biblioteca, OXXO, estacionamientos y paradas. Si preguntan por un lugar que no está en las fuentes (cafetería, enfermería, Servicios Escolares), lo dice en lugar de inventar.
 
 - **Corpus:** 798 preguntas, 38 por intención, escritas en distintos registros (formales, informales, sin acentos y con abreviaturas). Cada integrante trabajó en su propio archivo de `data/corpus/` y `src/unir_corpus.py` los une y valida.
 - **Respuestas:** redactadas a partir de documentos públicos de la UPQ (convocatorias, catálogo de cuotas, calendario escolar, manual del Sistema Integral). Las fuentes están en [`docs/investigacion_upq.md`](docs/investigacion_upq.md) y [`docs/fuentes/`](docs/fuentes/).
@@ -138,6 +141,7 @@ src/
   preprocesamiento.py        normalización del texto y carga de datos
   modelos.py                 vectorizador, modelos candidatos y calibración del umbral
   entrenar.py                entrenamiento y exportación por línea de comandos
+  ubicaciones.py             respuestas específicas por lugar del campus
   unir_corpus.py             unión y validación del corpus
 ```
 

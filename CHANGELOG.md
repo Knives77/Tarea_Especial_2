@@ -5,6 +5,16 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Sin publicar]
 
+### 2026-11-30: Ubicaciones y mejoras de la app
+
+#### Agregado
+- `src/ubicaciones.py`: respuestas específicas por lugar del campus (claves de salón, edificios, biblioteca, OXXO, estacionamientos, paradas). Avisa cuando un lugar no está en las fuentes oficiales.
+- `app.py`: si el bot no está seguro, ofrece botones con los dos temas más probables.
+
+#### Corregido
+- `app.py`: los precios con `$` se mostraban sin el signo porque Streamlit los interpretaba como fórmulas.
+- `app.py`: "¿dónde queda la biblioteca?" o "¿dónde está el Centro de Idiomas?" ahora responden la ubicación y no el horario o los cursos.
+
 ### 2026-11-30: Modelo, app y documentación
 
 #### Agregado

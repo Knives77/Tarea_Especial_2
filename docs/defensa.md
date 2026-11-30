@@ -7,10 +7,12 @@ Resumen de lo que hay que saber explicar el 1 y 2 de diciembre. Cada quien domin
 1. `streamlit run app.py`
 2. Escribir "hola": responde el saludo.
 3. "cuando es la reinscripcion" (sin acentos): responde reinscripción con confianza alta.
-4. "donde esta el edificio A": responde el mapa y muestra la imagen del campus.
-5. "receta de pozole": cae en el fallback. Señalar en la barra lateral que la confianza es baja (menos de 0.37).
-6. Mover el umbral a 0.95 y preguntar algo ambiguo ("hay apoyos?") para mostrar que el bot se vuelve más estricto. Regresarlo al valor calibrado.
-7. Abrir `notebooks/modelo_upq.ipynb` en la sección de comparación de modelos y en la de matrices de confusión.
+4. "donde esta el salon A201": responde "Edificio A, segundo piso" y muestra el mapa del campus.
+5. "donde queda la biblioteca": responde la ubicación (Edificio D), no el horario. "horario de la biblioteca" sí responde el horario.
+6. "receta de pozole": cae en el fallback. Señalar en la barra lateral que la confianza es baja (menos de 0.37).
+7. "cuantas cafeterias hay": el bot no inventa; dice que en el mapa solo está el OXXO junto al Edificio B.
+8. Mover el umbral a 0.95 y preguntar algo ambiguo ("hay apoyos?") para mostrar que el bot se vuelve más estricto. Regresarlo al valor calibrado.
+9. Abrir `notebooks/modelo_upq.ipynb` en la sección de comparación de modelos y en la de matrices de confusión.
 
 ## 2. Quién explica qué
 
@@ -20,7 +22,7 @@ Resumen de lo que hay que saber explicar el 1 y 2 de diciembre. Cada quien domin
 | Corpus y unión | Vany, Moni, José Luis | `data/corpus/*.csv`, `src/unir_corpus.py` |
 | Preprocesamiento | José Luis | `src/preprocesamiento.py` |
 | Modelos, métricas y umbral | Moni | `src/modelos.py`, `src/entrenar.py`, notebook |
-| App | Vany | `app.py` |
+| App y ubicaciones | Vany | `app.py`, `src/ubicaciones.py` |
 
 ## 3. Preguntas probables
 
@@ -50,6 +52,12 @@ Filas: intención real. Columnas: intención predicha. La diagonal son aciertos;
 
 **¿Cómo funciona el fallback y cómo eligieron el umbral?**
 Si la probabilidad de la intención ganadora es menor que 0.37, el bot pide reformular. El umbral se eligió maximizando el promedio de dos cosas: preguntas de la UPQ respondidas correctamente (con probabilidades de validación cruzada) y preguntas ajenas rechazadas (60 preguntas de `data/fuera_de_dominio.csv` que nunca se usan para entrenar).
+
+**¿Cómo responde dónde está un salón si solo hay una intención de mapa?**
+El clasificador decide la intención (`mapa_instalaciones`) y después `src/ubicaciones.py` extrae el lugar con reglas: expresiones regulares para claves de salón (letra = edificio, primer número = piso) y palabras clave para edificios y servicios. Es una extracción de entidades sencilla encima del modelo. Si el lugar no está en nuestras fuentes, el bot lo dice en lugar de inventarlo.
+
+**¿Qué pasa si el bot no está seguro?**
+Responde el fallback y ofrece botones con los dos temas más probables (si tienen al menos 15 % de confianza). Así el usuario puede llegar a la respuesta sin reescribir la pregunta.
 
 **¿Qué errores comete?**
 Unos 20 de 160 en prueba. Son preguntas que mencionan otro tema ("pestaña LE del sistema integral" es del CAAL), cortesías mezcladas ("gracias y adiós") o preguntas sin palabras clave ("hay apoyos si mi familia no tiene recursos"). La mitad tiene confianza baja y en la app recibiría el fallback.
