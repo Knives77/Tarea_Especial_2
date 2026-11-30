@@ -9,7 +9,8 @@ no sabe *qué* lugar busca el usuario. Este módulo extrae el lugar con reglas
 - Lugares que no están documentados (cafetería, enfermería, Servicios Escolares...):
   se dice que no hay dato confirmado en lugar de inventarlo.
 
-Fuente: ``docs/investigacion_upq.md``, sección 10, y ``docs/fuentes/mapa_campus_upq.png``.
+Fuente: ``docs/investigacion_upq.md``, sección 10, y ``docs/fuentes/mapa_campus_upq.png``;
+las cafeterías las confirmó el equipo en el campus.
 """
 
 from __future__ import annotations
@@ -52,10 +53,16 @@ LUGARES = (
         "La Biblioteca está en el Edificio D. En el segundo piso de ese edificio están los salones D (D201, D202...).",
     ),
     Lugar(
-        "OXXO y alimentos",
-        (r"\boxxo", r"cafeteri", r"\bcomida", r"\bcomer\b", r"\btienda", r"\bsnack", r"\bcafe\b", r"\bdesayun"),
-        "En el mapa del campus el único punto de alimentos es el OXXO UPQ, junto al Edificio B. "
-        "No tenemos registrada otra cafetería en la información oficial.",
+        "OXXO",
+        (r"\boxxo", r"\btienda"),
+        "El OXXO UPQ está entre el Edificio B y la Biblioteca (Edificio D). "
+        "También hay otra cafetería entre el Edificio A y LT1.",
+    ),
+    Lugar(
+        "Cafeterías",
+        (r"[ck]afeteri", r"\bcomida", r"\bcomer\b", r"\bsnack", r"\b[ck]afes?\b", r"\bdesayun", r"\balmorz"),
+        "En el campus hay dos cafeterías: el OXXO UPQ, entre el Edificio B y la Biblioteca (Edificio D), "
+        "y otra entre el Edificio A y LT1, el edificio circular al suroeste.",
     ),
     Lugar(
         "LT2 - CIDEA",
@@ -142,7 +149,7 @@ def responder_ubicacion(pregunta: str) -> tuple[str, str] | None:
     >>> responder_ubicacion("¿Dónde está el salón A201?")[0]
     'Salón'
     >>> responder_ubicacion("cuantas cafeterias hay en la universidad")[0]
-    'OXXO y alimentos'
+    'Cafeterías'
     >>> responder_ubicacion("donde esta servicios escolares")[0]
     'Sin dato'
     >>> responder_ubicacion("cuando es la reinscripcion") is None
