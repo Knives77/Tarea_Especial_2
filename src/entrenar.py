@@ -49,14 +49,14 @@ def dividir(df: pd.DataFrame, proporcion_prueba: float = 0.2):
 
 
 def intenciones_reales(etiquetas) -> list[str]:
-    """Las 21 intenciones de la UPQ, sin la clase de rechazo."""
+    """Las 22 intenciones de la UPQ, sin la clase de rechazo."""
     return sorted(set(etiquetas) - {CLASE_RECHAZO})
 
 
 def comparar_modelos(X_train, y_train, X_test, y_test, verbose: bool = True):
     """Busca hiperparámetros con validación cruzada de 5 particiones y evalúa en prueba.
 
-    La métrica es el F1 macro de las **21 intenciones de la UPQ**. La clase de rechazo
+    La métrica es el F1 macro de las **22 intenciones de la UPQ**. La clase de rechazo
     se entrena junto con ellas, pero se evalúa aparte con ``data/fuera_de_dominio.csv``
     al calibrar el umbral: sus ejemplos son muy variados a propósito y, si entraran al
     promedio, el modelo se elegiría por qué tan bien reconoce lo que no es de la UPQ
