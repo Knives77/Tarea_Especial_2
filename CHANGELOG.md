@@ -5,6 +5,17 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Sin publicar]
 
+### 2026-11-30: Corpus completo
+
+#### Agregado
+- `data/corpus/*.csv`: 35 preguntas nuevas por intención (38 en total), con variantes formales e informales, sin acentos y con abreviaturas. El corpus queda en 798 preguntas y 21 intenciones.
+
+#### Cambiado
+- `docs/pendientes.md`: el corpus pasa a `[listo]` y se indica el siguiente paso.
+
+#### Corregido
+- `src/unir_corpus.py`: ya no falla cuando `--salida` apunta fuera del repositorio.
+
 ### 2026-11-29: Plantillas del corpus
 
 #### Agregado
