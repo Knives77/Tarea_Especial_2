@@ -97,17 +97,16 @@ def responder(pregunta: str, umbral: float) -> dict:
     # src/ubicaciones.py identifican el lugar para dar una respuesta concreta. Se usa si:
     # - el modelo eligió mapa_instalaciones,
     # - la pregunta es de "dónde" aunque el tema sea otro ("¿dónde queda la biblioteca?"), o
-    # - el modelo dudó pero mapa_instalaciones estaba entre sus 3 opciones.
-    candidatas = [i for i, _ in ranking[:3]]
-    if (
-        intencion == "mapa_instalaciones"
+    # - el modelo dudó, pero la pregunta nombra un lugar concreto del campus
+    #   ("¿cuántas cafeterías hay?"). En ese caso no se usan los lugares sin dato.
+    encontrado = responder_ubicacion(pregunta)
+    if encontrado and (
+        (entendida and intencion == "mapa_instalaciones")
         or es_pregunta_de_lugar(pregunta)
-        or (not entendida and "mapa_instalaciones" in candidatas)
+        or (not entendida and encontrado[0] != "Sin dato")
     ):
-        encontrado = responder_ubicacion(pregunta)
-        if encontrado:
-            lugar, texto = encontrado
-            intencion, entendida = "mapa_instalaciones", True
+        lugar, texto = encontrado
+        intencion, entendida = "mapa_instalaciones", True
     # Si no hay seguridad, se ofrecen los temas más probables en lugar de adivinar.
     cercanas = [] if entendida else [
         i for i, p in ranking[:3] if p >= CONFIANZA_MINIMA_SUGERENCIA and i not in CONVERSACIONALES
