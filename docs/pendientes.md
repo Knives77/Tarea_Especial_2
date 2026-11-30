@@ -16,7 +16,16 @@ Ya tenemos: oferta educativa, admisión, posgrado, costos de documentos, Sistema
 2. **Nivel de inglés para egresar y qué es el CAAL** (página pública). → José Luis
 3. **Horas de servicio social** y **catálogo de cuotas 2026**. → Moni
 
-**Lo que sigue ahora:** que **cada quien escriba su parte del corpus** (tabla de abajo). La investigación ya alcanza para las 18 intenciones.
+**Lo que sigue ahora:** que **cada quien complete su archivo del corpus** (tabla de abajo). Son **21 intenciones**: 18 de temas de la UPQ y 3 conversacionales (saludo, despedida y agradecimiento).
+
+**Cómo completar tu archivo** (`data/corpus/<nombre>.csv`, ya existe en tu rama):
+1. Ya trae, por cada intención, la **respuesta oficial redactada** y 3 preguntas de ejemplo. Revisa que la respuesta sea correcta.
+2. Agrega filas hasta tener **25–30 preguntas por intención** (el mínimo es 20). Copia la respuesta **exactamente igual** en todas las filas de esa intención.
+3. Revisa que todo cuadre con:
+   ```bash
+   python src/unir_corpus.py
+   ```
+   Avisa si falta alguna variante, si hay respuestas distintas en la misma intención o si una pregunta quedó repetida en dos intenciones.
 
 **Reglas:**
 - No suban capturas con datos personales (nombre, matrícula, NSS, foto, calificaciones, becas o nombres de docentes). Los PDFs institucionales sí.
@@ -26,14 +35,16 @@ Ya tenemos: oferta educativa, admisión, posgrado, costos de documentos, Sistema
 
 ---
 
-## REPARTO DEL CORPUS (6 intenciones por persona)
+## REPARTO DEL CORPUS (7 intenciones por persona: 6 de tema y 1 conversacional)
 
 Cada quien escribe **su propio archivo** `data/corpus/<nombre>.csv`, en **su rama** (`vany/corpus`, `moni/corpus`, `joseluis/corpus`).
 
 **Formato:** columnas `texto,intencion,respuesta`.
-- **Mínimo 20 preguntas distintas por intención** (más es mejor; 25–30 ideal).
+- **Mínimo 20 preguntas distintas por intención**; la meta es 25–30.
 - Varíen las preguntas: formales e informales, con y sin acentos, cortas y largas, con faltas de ortografía típicas ("q", "xq", "becaa"), en primera persona y en tercera.
 - La **respuesta oficial** es la misma para todas las filas de una intención: 2 a 4 oraciones, con el dato clave y un contacto o enlace.
+- Las preguntas de una intención no deben parecerse a las de otra. Por ejemplo, "¿cuánto cuesta la reinscripción?" va en `reinscripcion` y no también en `costos_cuotas`.
+- Preguntas fuera de tema (para probar el fallback): `data/fuera_de_dominio.csv`. Se pueden agregar más.
 
 ### Vany: trámites del Sistema Integral, becas y calendario
 | Intención | De qué trata | Dónde está la información |
@@ -44,10 +55,11 @@ Cada quien escribe **su propio archivo** `data/corpus/<nombre>.csv`, en **su ram
 | `documentos_constancias` | Constancia ($97), kárdex, historial y boleta ($129): cómo pedirlos | §4.1 |
 | `calendario_escolar` | Inicio y fin de cuatrimestres, vacaciones, parciales, días no laborables | §11 |
 | `reinscripcion` | Fechas de reinscripción ordinaria y extemporánea, alta y baja de materias, cómo pagar | §11, §4.2, §5.1 |
+| `saludo` | "hola", "buenas tardes", "qué onda" | — |
 
 **Pendientes de investigación de Vany:**
 - [ ] Ver en la app de Instagram (@soyupq) las historias destacadas **"Inscripción"** y **"Reinscripción"** y copiar el texto (pasos, costos, fechas).
-- [ ] **Confirmar las fechas del calendario** (§11) contra el PDF `fuentes/calendario_escolar_sep2026-ago2027.pdf`. La tabla es una lectura visual de colores y puede tener algún error.
+- [ ] **Confirmar las fechas del calendario** (§11) contra el PDF `fuentes/calendario_escolar_sep2026-ago2027.pdf`. La tabla es una lectura visual de colores y puede tener algún error. Si cambias algo, corrige también las respuestas de `calendario_escolar` y `reinscripcion`.
 
 ### Moni: servicio social, estadías y trámites de egreso
 | Intención | De qué trata | Dónde está la información |
@@ -58,9 +70,10 @@ Cada quien escribe **su propio archivo** `data/corpus/<nombre>.csv`, en **su ram
 | `titulacion` | Requisitos para titularse, opciones y costo del título | §4.2 (costo) + **pendiente** |
 | `costos_cuotas` | Inscripción y reinscripción, pagos en parcialidades, recursamiento, título | §4.2 |
 | `evaluacion_calificaciones` | Calificación mínima 7.0, NP y NC, parciales, 5+ materias no acreditadas | §5.2, §5.1 |
+| `despedida` | "adiós", "bye", "nos vemos" | — |
 
 **Pendientes de investigación de Moni:**
-- [ ] **Titulación:** requisitos (¿estadía, servicio social, inglés?), opciones, costo y tiempo. Preguntar en Servicios Escolares o buscar en el SII.
+- [ ] **Titulación:** requisitos (¿estadía, servicio social, inglés?), opciones, costo y tiempo. Preguntar en Servicios Escolares o buscar en el SII. La respuesta de `titulacion` en tu plantilla es provisional: si no se confirma, cambiamos esa intención por `carrera_ti`.
 - [ ] **Horas de servicio social:** ¿480? (está en el SII o en Vinculación).
 - [ ] **Catálogo de cuotas 2026** (PDF del SII → Información importante). Con eso se confirma la tabla §4.2.
 - [ ] **Catálogo de tipos de evaluación** (SII → Desempeño escolar → final de la boleta): ordinario, extraordinario, etc.
@@ -74,6 +87,7 @@ Cada quien escribe **su propio archivo** `data/corpus/<nombre>.csv`, en **su ram
 | `idiomas_ingles` | Inglés I–VIII, CAAL (reservas y sanciones), Centro de Idiomas | §7, §7.1 |
 | `biblioteca` | Horario, préstamos, multas y recursos digitales | §14 |
 | `mapa_instalaciones` | Edificios, cómo leer los salones y dónde está cada cosa | §10, §1 |
+| `agradecimiento` | "gracias", "muchas gracias", "te lo agradezco" | — |
 
 **Pendientes de investigación de José Luis:**
 - [ ] upq.mx → Formación Integral → **Lengua Extranjera** (en navegador): copiar "Niveles de Inglés" y "¿Qué es el CAAL?".

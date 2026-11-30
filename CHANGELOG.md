@@ -5,6 +5,16 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Sin publicar]
 
+### 2026-11-29: Plantillas del corpus
+
+#### Agregado
+- `data/corpus/vany.csv`, `data/corpus/moni.csv` y `data/corpus/joseluis.csv`: plantillas de cada integrante con la respuesta oficial de sus 7 intenciones y preguntas de ejemplo.
+- `src/unir_corpus.py`: une los corpus parciales en `data/corpus_upq.csv` y valida el formato, los duplicados, las respuestas por intención y el mínimo de variantes.
+- `data/fuera_de_dominio.csv`: preguntas ajenas a la UPQ para calibrar el umbral del fallback.
+
+#### Cambiado
+- `docs/pendientes.md`: 21 intenciones (18 de temas y 3 conversacionales) e instrucciones para completar el corpus.
+
 ### 2026-11-29: Reparto del corpus
 
 #### Cambiado
