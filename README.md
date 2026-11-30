@@ -1,7 +1,7 @@
 # Chatbot UPQ: clasificación de intenciones con aprendizaje supervisado
 
 Asistente de preguntas frecuentes con información oficial de la **Universidad Politécnica de Querétaro**.
-Clasifica la pregunta del usuario en una de **21 intenciones** con TF-IDF y un modelo supervisado de scikit-learn, y responde con la respuesta oficial de esa intención. Para no inventar, tiene una **clase de rechazo** entrenada con preguntas ajenas a la UPQ y un **umbral de confianza**: en ambos casos responde con un mensaje de *fallback*.
+Clasifica la pregunta del usuario en una de **22 intenciones** con TF-IDF y un modelo supervisado de scikit-learn, y responde con la respuesta oficial de esa intención. Para no inventar, tiene una **clase de rechazo** entrenada con preguntas ajenas a la UPQ y un **umbral de confianza**: en ambos casos responde con un mensaje de *fallback*.
 
 Todo corre localmente, sin APIs externas.
 
@@ -17,24 +17,24 @@ Tarea Especial 2, Fundamentos de Inteligencia Artificial (FIA 215), UPQ.
 
 ## Resultados
 
-Se compararon cuatro modelos con validación cruzada estratificada de 5 particiones (`GridSearchCV`) y un conjunto de prueba separado (20 %). La métrica es el **F1 macro de las 21 intenciones de la UPQ**; el rechazo de preguntas ajenas se mide aparte.
+Se compararon cuatro modelos con validación cruzada estratificada de 5 particiones (`GridSearchCV`) y un conjunto de prueba separado (20 %). La métrica es el **F1 macro de las 22 intenciones de la UPQ**; el rechazo de preguntas ajenas se mide aparte.
 
 | Modelo | F1 macro (validación cruzada) | F1 macro (prueba) |
 |---|---|---|
-| **Regresión logística** (C = 100) | **0.841** | **0.894** |
-| SVM lineal calibrada | 0.824 | 0.891 |
-| Naive Bayes complementario | 0.788 | 0.863 |
-| K vecinos más cercanos | 0.748 | 0.839 |
+| **SVM lineal calibrada** (C = 1) | **0.843** | **0.831** |
+| Regresión logística | 0.836 | 0.824 |
+| Naive Bayes complementario | 0.805 | 0.819 |
+| K vecinos más cercanos | 0.758 | 0.730 |
 
-- **Modelo elegido:** regresión logística, por su F1 macro en validación cruzada.
-- **Rechazo de preguntas ajenas:** clase `fuera_de_dominio` (150 ejemplos, incluidos *negativos difíciles* como "carreras de caballos" o "biblioteca de Python") más un umbral de confianza de 0.30. Se evaluó con 80 preguntas ajenas que nunca se usan para entrenar.
+- **Modelo elegido:** SVM lineal calibrada, por su F1 macro en validación cruzada. La regresión logística queda prácticamente empatada (la diferencia es menor que la desviación entre particiones).
+- **Rechazo de preguntas ajenas:** clase `fuera_de_dominio` (150 ejemplos, incluidos *negativos difíciles* como "carreras de caballos" o "biblioteca de Python") más un umbral de confianza de 0.23. Se evaluó con 80 preguntas ajenas que nunca se usan para entrenar.
 
 | Sistema completo (mismo modelo) | Sin clase de rechazo | **Con clase de rechazo** |
 |---|---|---|
-| F1 macro de las 21 intenciones | 0.911 | 0.903 |
-| Preguntas de la UPQ respondidas bien | 73 % | **87 %** |
-| Preguntas ajenas rechazadas | 78 % | **83 %** |
-| Negativos difíciles rechazados | 30 % | **55 %** |
+| F1 macro de las 22 intenciones | 0.889 | 0.888 |
+| Preguntas de la UPQ respondidas bien | 72 % | **86 %** |
+| Preguntas ajenas rechazadas | 73 % | **76 %** |
+| Negativos difíciles rechazados | 25 % | **40 %** |
 
 | Comparación de modelos | Umbral de fallback |
 |---|---|
@@ -104,15 +104,15 @@ El notebook ya incluye sus resultados. Para reproducirlos, ejecuta todas las cel
 pregunta del usuario
    -> normalizar()        minúsculas, sin acentos ni signos, abreviaturas expandidas ("q" -> "que")
    -> vectorizador.pkl    TF-IDF de palabras (1-2 gramas) + TF-IDF de caracteres (2-5 gramas)
-   -> modelo.pkl          probabilidad de las 21 intenciones y de la clase fuera_de_dominio
-   -> rechazo             si gana fuera_de_dominio o la probabilidad máxima < 0.30: fallback
+   -> modelo.pkl          probabilidad de las 22 intenciones y de la clase fuera_de_dominio
+   -> rechazo             si gana fuera_de_dominio o la probabilidad máxima < 0.23: fallback
    -> ubicaciones         si es de mapa o una pregunta de "dónde": reglas que identifican el lugar
    -> respuesta oficial   desde data/corpus_upq.csv
 ```
 
 - **Ubicaciones:** el modelo sabe que la pregunta es de `mapa_instalaciones`, pero no qué lugar busca. `src/ubicaciones.py` lo extrae con reglas: claves de salón ("A201" es Edificio A, segundo piso), edificios, biblioteca, OXXO, estacionamientos y paradas. Si preguntan por un lugar que no está en las fuentes (cafetería, enfermería, Servicios Escolares), lo dice en lugar de inventar.
 
-- **Corpus:** 980 preguntas: 830 de las 21 intenciones (38 a 50 por intención) y 150 de la clase de rechazo. Están escritas en distintos registros (formales, informales, sin acentos y con abreviaturas). Cada integrante trabajó en su propio archivo de `data/corpus/` y `src/unir_corpus.py` los une y valida.
+- **Corpus:** 1,017 preguntas: 867 de las 22 intenciones (38 a 48 por intención) y 150 de la clase de rechazo. Están escritas en distintos registros (formales, informales, sin acentos y con abreviaturas). Cada integrante trabajó en su propio archivo de `data/corpus/` y `src/unir_corpus.py` los une y valida.
 - **Clase de rechazo:** un clasificador siempre elige alguna clase, así que "carreras de caballos" se respondía como oferta educativa con 97 % de confianza. La clase `fuera_de_dominio` aprende esos casos con negativos difíciles, y los ejemplos contrastivos ("carrera de mecatrónica", "biblioteca de la UPQ") evitan que rechace preguntas válidas.
 - **Respuestas:** redactadas a partir de documentos públicos de la UPQ (convocatorias, catálogo de cuotas, calendario escolar, manual del Sistema Integral). Las fuentes están en [`docs/investigacion_upq.md`](docs/investigacion_upq.md) y [`docs/fuentes/`](docs/fuentes/).
 
@@ -123,7 +123,7 @@ pregunta del usuario
 | Apoyos | `becas`, `movilidad_academica`, `seguro_facultativo` |
 | Egreso | `servicio_social`, `estadias_practicas`, `titulacion` |
 | Escolar | `evaluacion_calificaciones`, `costos_cuotas` |
-| Ingreso y oferta | `oferta_educativa`, `admision`, `posgrado` |
+| Ingreso y oferta | `informacion_general`, `oferta_educativa`, `admision`, `posgrado` |
 | Servicios | `idiomas_ingles`, `biblioteca`, `mapa_instalaciones` |
 | Conversación | `saludo`, `despedida`, `agradecimiento` |
 
