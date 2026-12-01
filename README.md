@@ -21,20 +21,22 @@ Se compararon cuatro modelos con validación cruzada estratificada de 5 particio
 
 | Modelo | F1 macro (validación cruzada) | F1 macro (prueba) |
 |---|---|---|
-| **SVM lineal calibrada** (C = 1) | **0.843** | **0.831** |
-| Regresión logística | 0.836 | 0.824 |
-| Naive Bayes complementario | 0.805 | 0.819 |
-| K vecinos más cercanos | 0.758 | 0.730 |
+| **Regresión logística** (C = 100) | **0.842** | **0.827** |
+| SVM lineal calibrada | 0.822 | 0.850 |
+| Naive Bayes complementario | 0.807 | 0.816 |
+| K vecinos más cercanos | 0.735 | 0.766 |
 
-- **Modelo elegido:** SVM lineal calibrada, por su F1 macro en validación cruzada. La regresión logística queda prácticamente empatada (la diferencia es menor que la desviación entre particiones).
-- **Rechazo de preguntas ajenas:** clase `fuera_de_dominio` (150 ejemplos, incluidos *negativos difíciles* como "carreras de caballos" o "biblioteca de Python") más un umbral de confianza de 0.23. Se evaluó con 80 preguntas ajenas que nunca se usan para entrenar.
+- **Modelo elegido:** regresión logística, por su F1 macro en validación cruzada (el criterio fijado de antemano). La SVM queda segunda y saca un poco más en el conjunto de prueba, pero esa partición es una sola y más ruidosa.
+- **Rechazo de preguntas ajenas:** clase `fuera_de_dominio` (168 ejemplos, incluidos *negativos difíciles* como "carreras de caballos" o "biblioteca de Python") más un umbral de confianza de 0.44. Se evaluó con 80 preguntas ajenas que nunca se usan para entrenar.
 
 | Sistema completo (mismo modelo) | Sin clase de rechazo | **Con clase de rechazo** |
 |---|---|---|
-| F1 macro de las 22 intenciones | 0.889 | 0.888 |
-| Preguntas de la UPQ respondidas bien | 72 % | **86 %** |
-| Preguntas ajenas rechazadas | 73 % | **76 %** |
-| Negativos difíciles rechazados | 25 % | **40 %** |
+| F1 macro de las 22 intenciones | 0.905 | 0.892 |
+| Preguntas de la UPQ respondidas bien | 67 % | **84 %** |
+| Preguntas ajenas rechazadas | 81 % | **83 %** |
+| Negativos difíciles rechazados | 30 % | **55 %** |
+
+**Prueba de intenciones parecidas:** `python src/probar_intenciones.py` evalúa el sistema completo (modelo, rechazo y ubicaciones) con 260 preguntas nuevas de `data/prueba_intenciones.csv`, escritas a propósito con palabras compartidas entre intenciones ("cuánto cuesta la constancia" frente a "cuánto cuesta el cuatrimestre") y con negativos difíciles. Acierta **96.2 %** (250 de 260); antes de agregar ejemplos contrastivos al corpus acertaba 91.9 %. Como los contrastivos se escribieron después de ver qué fallaba, esta prueba sirve de diagnóstico y no sustituye a la validación cruzada.
 
 | Comparación de modelos | Umbral de fallback |
 |---|---|
@@ -105,14 +107,14 @@ pregunta del usuario
    -> normalizar()        minúsculas, sin acentos ni signos, abreviaturas expandidas ("q" -> "que")
    -> vectorizador.pkl    TF-IDF de palabras (1-2 gramas) + TF-IDF de caracteres (2-5 gramas)
    -> modelo.pkl          probabilidad de las 22 intenciones y de la clase fuera_de_dominio
-   -> rechazo             si gana fuera_de_dominio o la probabilidad máxima < 0.23: fallback
+   -> rechazo             si gana fuera_de_dominio o la probabilidad máxima < 0.44: fallback
    -> ubicaciones         si es de mapa o una pregunta de "dónde": reglas que identifican el lugar
    -> respuesta oficial   desde data/corpus_upq.csv
 ```
 
-- **Ubicaciones:** el modelo sabe que la pregunta es de `mapa_instalaciones`, pero no qué lugar busca. `src/ubicaciones.py` lo extrae con reglas: claves de salón ("A201" es Edificio A, segundo piso), edificios, biblioteca, OXXO, estacionamientos y paradas. Si preguntan por un lugar que no está en las fuentes (cafetería, enfermería, Servicios Escolares), lo dice en lugar de inventar.
+- **Ubicaciones:** el modelo sabe que la pregunta es de `mapa_instalaciones`, pero no qué lugar busca. `src/ubicaciones.py` lo extrae con reglas: claves de salón ("A201" es Edificio A, segundo piso), edificios, biblioteca, cafeterías, canchas, talleres, estacionamientos y paradas, según el mapa oficial. Si preguntan por un lugar que no está en las fuentes (enfermería, Servicios Escolares), lo dice en lugar de inventar.
 
-- **Corpus:** 1,017 preguntas: 867 de las 22 intenciones (38 a 48 por intención) y 150 de la clase de rechazo. Están escritas en distintos registros (formales, informales, sin acentos y con abreviaturas). Cada integrante trabajó en su propio archivo de `data/corpus/` y `src/unir_corpus.py` los une y valida.
+- **Corpus:** 1,094 preguntas: 926 de las 22 intenciones (38 a 59 por intención) y 168 de la clase de rechazo. Están escritas en distintos registros (formales, informales, sin acentos y con abreviaturas). Cada integrante trabajó en su propio archivo de `data/corpus/` y `src/unir_corpus.py` los une y valida.
 - **Clase de rechazo:** un clasificador siempre elige alguna clase, así que "carreras de caballos" se respondía como oferta educativa con 97 % de confianza. La clase `fuera_de_dominio` aprende esos casos con negativos difíciles, y los ejemplos contrastivos ("carrera de mecatrónica", "biblioteca de la UPQ") evitan que rechace preguntas válidas.
 - **Respuestas:** redactadas a partir de documentos públicos de la UPQ (convocatorias, catálogo de cuotas, calendario escolar, manual del Sistema Integral). Las fuentes están en [`docs/investigacion_upq.md`](docs/investigacion_upq.md) y [`docs/fuentes/`](docs/fuentes/).
 
@@ -133,6 +135,7 @@ app.py                       interfaz de chat (Streamlit)
 data/
   corpus/                    corpus parcial de cada integrante y negativos de la clase de rechazo
   corpus_upq.csv             corpus final: texto, intencion, respuesta
+  prueba_intenciones.csv     preguntas nuevas para probar confusiones entre intenciones
   fuera_de_dominio.csv       preguntas ajenas para evaluar el rechazo y calibrar el umbral (no se entrena con ellas)
 docs/
   investigacion_upq.md       información oficial recopilada, con fuentes
@@ -150,6 +153,8 @@ src/
   modelos.py                 vectorizador, modelos candidatos y calibración del umbral
   entrenar.py                entrenamiento y exportación por línea de comandos
   ubicaciones.py             respuestas específicas por lugar del campus
+  chatbot.py                 lógica del chat: clasificación, rechazo y ubicaciones (la usa app.py)
+  probar_intenciones.py      prueba del sistema con preguntas de intenciones parecidas
   unir_corpus.py             unión y validación del corpus
 ```
 
