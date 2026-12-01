@@ -1,0 +1,261 @@
+texto,esperada,obtenida,confianza,acierto
+cuando abre la convocatoria para nuevo ingreso,admision,admision,0.954,True
+que examen hacen para entrar a la upq,admision,admision,0.994,True
+requisitos para ser aspirante en la politecnica,admision,admision,0.716,True
+cuanto cuesta el proceso de admision a licenciatura,admision,admision,0.977,True
+como hago mi pre registro para entrar,admision,admision,0.995,True
+mi hermano quiere entrar a la upq que hace,admision,admision,0.806,True
+fechas del examen para aspirantes,admision,admision,0.987,True
+Solicito información del proceso de selección de nuevo ingreso,admision,admision,0.95,True
+q documentos llevo para la inscripcion de primer ingreso,admision,admision,0.968,True
+el curso introductorio es obligatorio para entrar,admision,admision,0.991,True
+"muchas gracias, eres muy util",agradecimiento,agradecimiento,0.997,True
+gracias por la ayuda!!,agradecimiento,agradecimiento,0.987,True
+te agradezco un monton,agradecimiento,agradecimiento,0.963,True
+mil gracias bro,agradecimiento,agradecimiento,0.994,True
+grax por todo,agradecimiento,agradecimiento,0.828,True
+"ok, muy amable de tu parte",agradecimiento,agradecimiento,0.756,True
+excelente informacion gracias,agradecimiento,agradecimiento,0.981,True
+Agradezco mucho su apoyo,agradecimiento,agradecimiento,0.938,True
+gracias me salvaste,agradecimiento,agradecimiento,1.0,True
+"va, gracias por responder rapido",agradecimiento,agradecimiento,0.96,True
+como solicito la beca de excelencia,becas,becas,0.994,True
+requisitos de la exencion por vulnerabilidad,becas,becas,0.768,True
+cuanto dinero da la beca por proyecto al mes,becas,becas,0.991,True
+hasta cuando es la convocatoria de becas de enero,becas,becas,0.981,True
+con 9.5 de promedio me dan beca,becas,becas,0.984,True
+la beca cubre la reinscripcion?,becas,becas,0.696,True
+donde veo si me dieron la beca,becas,becas,0.765,True
+Quisiera aplicar a un apoyo económico de la universidad,becas,becas,0.947,True
+q beca me conviene si trabajo,becas,becas,0.984,True
+cuantas becas puedo tener,becas,becas,0.988,True
+a que hora cierra la biblioteca entre semana,biblioteca,biblioteca,0.969,True
+la biblioteca abre los sabados?,biblioteca,biblioteca,0.982,True
+cuantos libros me prestan a la vez,biblioteca,biblioteca,0.994,True
+por cuantos dias me llevo un libro,biblioteca,biblioteca,0.987,True
+puedo renovar un libro prestado,biblioteca,biblioteca,0.995,True
+cuanto es de multa por libro atrasado,biblioteca,biblioteca,0.987,True
+necesito mi credencial para sacar libros?,biblioteca,biblioteca,0.852,True
+Cuál es el horario de servicio de la biblioteca,biblioteca,biblioteca,0.793,True
+se me paso devolver un libro q hago,biblioteca,biblioteca,0.915,True
+prestan libros a domicilio en la upq,biblioteca,biblioteca,0.988,True
+cuando empieza el cuatrimestre de enero,calendario_escolar,calendario_escolar,0.997,True
+que dia terminan las clases en diciembre,calendario_escolar,calendario_escolar,0.921,True
+cuando son las vacaciones de semana santa,calendario_escolar,calendario_escolar,0.994,True
+fecha de inicio de clases de mayo,calendario_escolar,calendario_escolar,0.987,True
+cuando acaba el cuatri de septiembre,calendario_escolar,calendario_escolar,0.994,True
+hay clases el 16 de septiembre?,calendario_escolar,calendario_escolar,0.95,True
+calendario del ciclo 2026 2027,calendario_escolar,calendario_escolar,0.954,True
+Cuáles son los periodos vacacionales del año escolar,calendario_escolar,calendario_escolar,0.967,True
+cuando regreso a clases despues de navidad,calendario_escolar,calendario_escolar,0.874,True
+q dias no hay escuela este cuatrimestre,calendario_escolar,calendario_escolar,0.899,True
+cuanto cuesta el cuatrimestre en la upq,costos_cuotas,costos_cuotas,0.993,True
+cuanto pago por recursar una materia,costos_cuotas,costos_cuotas,0.973,True
+precio de la colegiatura por cuatrimestre,costos_cuotas,costos_cuotas,0.996,True
+cuanto vale la uma este año,costos_cuotas,costos_cuotas,0.992,True
+cuanto sale estudiar un año en la upq,costos_cuotas,costos_cuotas,0.964,True
+cuanto cuesta un recursamiento,costos_cuotas,costos_cuotas,0.991,True
+lista de cuotas de la universidad,costos_cuotas,costos_cuotas,0.984,True
+Cuál es el costo de los estudios por periodo,costos_cuotas,fuera_de_dominio,0.347,False
+es caro estudiar en la politecnica,costos_cuotas,fuera_de_dominio,0.42,False
+cuanto cuesta la emision del titulo en uma,costos_cuotas,titulacion,0.891,False
+"bueno, me despido",despedida,despedida,0.477,True
+hasta luego bot,despedida,despedida,0.998,True
+nos vemos mañana,despedida,despedida,0.987,True
+adios y cuidate,despedida,despedida,1.0,True
+ya me tengo que ir,despedida,despedida,0.625,True
+"eso seria todo, bye",despedida,despedida,0.999,True
+chao chao,despedida,despedida,0.978,True
+"Me retiro, que tenga buena tarde",despedida,despedida,0.608,True
+luego te escribo,despedida,despedida,0.702,True
+ahi la vemos,despedida,despedida,0.97,True
+cuanto cuesta la constancia de estudios,documentos_constancias,documentos_constancias,0.999,True
+como pido mi kardex en el sistema,documentos_constancias,documentos_constancias,0.894,True
+donde saco una constancia para mi trabajo,documentos_constancias,fuera_de_dominio,0.807,False
+cuanto cuesta reponer la credencial,documentos_constancias,documentos_constancias,0.948,True
+necesito mi historial academico oficial,documentos_constancias,documentos_constancias,0.996,True
+cuanto tarda en salir una constancia,documentos_constancias,documentos_constancias,0.976,True
+como tramito una boleta oficial,documentos_constancias,documentos_constancias,0.908,True
+Requiero un comprobante oficial de inscripción,documentos_constancias,documentos_constancias,0.907,True
+q documento me dan para comprobar que soy alumno,documentos_constancias,documentos_constancias,0.98,True
+cuanto sale el kardex,documentos_constancias,documentos_constancias,0.717,True
+en que cuatrimestre hago la estadia de ti,estadias_practicas,estadias_practicas,0.993,True
+como registro mi proyecto de estadia,estadias_practicas,estadias_practicas,0.996,True
+para que sirve el formato f028,estadias_practicas,estadias_practicas,0.933,True
+quien firma el f029,estadias_practicas,estadias_practicas,0.722,True
+como consigo empresa para mi estancia,estadias_practicas,estadias_practicas,0.984,True
+cuanto dura la estadia de ingenieria,estadias_practicas,estadias_practicas,0.909,True
+requisitos para la estancia 2,estadias_practicas,estadias_practicas,0.979,True
+Cuál es el procedimiento para realizar mis prácticas profesionales,estadias_practicas,estadias_practicas,0.807,True
+q pasa si no tengo empresa para la estadia,estadias_practicas,estadias_practicas,0.981,True
+donde subo el reporte de la estancia,estadias_practicas,estadias_practicas,0.622,True
+con cuanto se aprueba en la upq,evaluacion_calificaciones,evaluacion_calificaciones,0.636,True
+que significa nc en mi boleta,evaluacion_calificaciones,evaluacion_calificaciones,0.953,True
+cuantos parciales tiene cada materia,evaluacion_calificaciones,evaluacion_calificaciones,0.963,True
+si saco 6.9 repruebo?,evaluacion_calificaciones,evaluacion_calificaciones,0.986,True
+que pasa si repruebo cinco materias,evaluacion_calificaciones,evaluacion_calificaciones,0.989,True
+que es np en calificaciones,evaluacion_calificaciones,evaluacion_calificaciones,0.992,True
+como se calcula la calificacion final,evaluacion_calificaciones,evaluacion_calificaciones,0.961,True
+Cuál es la calificación mínima aprobatoria,evaluacion_calificaciones,evaluacion_calificaciones,0.986,True
+me pusieron no competente que significa,evaluacion_calificaciones,evaluacion_calificaciones,0.994,True
+cuantas materias puedo reprobar sin baja,evaluacion_calificaciones,evaluacion_calificaciones,0.994,True
+como reservo una sesion en el caal,idiomas_ingles,idiomas_ingles,0.949,True
+que pasa si falto 3 veces al caal,idiomas_ingles,idiomas_ingles,0.877,True
+cuantos niveles de ingles llevo en la carrera,idiomas_ingles,idiomas_ingles,0.969,True
+cuanto cuesta el curso sabatino de ingles,idiomas_ingles,idiomas_ingles,0.98,True
+donde reservo en la pestaña le,idiomas_ingles,idiomas_ingles,0.778,True
+el centro de idiomas es para externos?,idiomas_ingles,idiomas_ingles,0.992,True
+horario del curso de ingles de los sabados,idiomas_ingles,idiomas_ingles,0.944,True
+Deseo información sobre la sanción del CAAL,idiomas_ingles,idiomas_ingles,0.9,True
+como cancelo mi reservacion del caal,idiomas_ingles,idiomas_ingles,0.954,True
+q es el caal,idiomas_ingles,idiomas_ingles,0.993,True
+que es la politecnica de queretaro,informacion_general,informacion_general,0.866,True
+la upq es de paga o publica,informacion_general,informacion_general,0.917,True
+numero de telefono de la universidad,informacion_general,informacion_general,0.946,True
+correo de comunicacion de la upq,informacion_general,informacion_general,0.917,True
+como se llama la mascota de la uni,informacion_general,informacion_general,0.62,True
+la upq tiene facebook?,informacion_general,informacion_general,0.982,True
+por que el cardenal,informacion_general,informacion_general,0.972,True
+Me podría dar información general de la institución,informacion_general,informacion_general,0.665,True
+q tipo de escuela es la upq,informacion_general,informacion_general,0.93,True
+la upq es semestral?,informacion_general,informacion_general,0.986,True
+donde esta el salon c105,mapa_instalaciones,mapa_instalaciones,0.997,True
+en cual edificio queda el centro de idiomas,mapa_instalaciones,mapa_instalaciones,0.733,True
+donde esta la biblioteca,mapa_instalaciones,mapa_instalaciones,0.832,True
+como llego al edificio b,mapa_instalaciones,mapa_instalaciones,0.975,True
+donde estan los salones f,mapa_instalaciones,mapa_instalaciones,0.999,True
+donde se encuentra el cidea,mapa_instalaciones,mapa_instalaciones,0.993,True
+hay estacionamiento en la upq,mapa_instalaciones,mapa_instalaciones,0.91,True
+Dónde se ubica la cafetería,mapa_instalaciones,mapa_instalaciones,0.999,True
+en q piso esta el a210,mapa_instalaciones,mapa_instalaciones,0.816,True
+donde queda lt1,mapa_instalaciones,mapa_instalaciones,0.968,True
+como me voy de intercambio a otra politecnica,movilidad_academica,movilidad_academica,0.996,True
+requisitos para la movilidad nacional,movilidad_academica,movilidad_academica,0.987,True
+que promedio piden para irme de intercambio,movilidad_academica,movilidad_academica,0.963,True
+cuando sale la convocatoria de movilidad 2027,movilidad_academica,movilidad_academica,0.975,True
+puedo estudiar un cuatri en otro estado,movilidad_academica,movilidad_academica,0.973,True
+a quien le escribo para la movilidad,movilidad_academica,movilidad_academica,0.802,True
+se puede hacer intercambio con materias reprobadas,movilidad_academica,movilidad_academica,0.713,True
+Deseo participar en el programa de movilidad estudiantil,movilidad_academica,movilidad_academica,0.983,True
+q universidades aceptan movilidad,movilidad_academica,movilidad_academica,0.993,True
+cuanto dura el intercambio,movilidad_academica,movilidad_academica,0.951,True
+que ingenierias ofrece la upq,oferta_educativa,oferta_educativa,0.832,True
+tienen ingenieria en datos e inteligencia artificial,oferta_educativa,oferta_educativa,0.992,True
+hay licenciatura en comercio internacional,oferta_educativa,oferta_educativa,0.943,True
+cuales son las carreras de la upq,oferta_educativa,oferta_educativa,0.98,True
+que es el tsu en desarrollo de software,oferta_educativa,oferta_educativa,0.871,True
+la carrera de mecatronica es presencial,oferta_educativa,oferta_educativa,0.989,True
+hay modalidad mixta en administracion,oferta_educativa,oferta_educativa,0.644,True
+Qué programas de licenciatura imparte la universidad,oferta_educativa,oferta_educativa,0.839,True
+q carrera de sistemas tienen,oferta_educativa,oferta_educativa,1.0,True
+cuantas carreras tiene la politecnica,oferta_educativa,oferta_educativa,0.985,True
+que maestrias tiene la upq,posgrado,posgrado,0.948,True
+cuanto cuesta entrar a la maestria,posgrado,posgrado,0.874,True
+requisitos de la maestria en ingenieria administrativa,posgrado,posgrado,0.978,True
+cuando empieza la maestria de enero,posgrado,posgrado,0.872,True
+hay maestria en tecnologia avanzada,posgrado,posgrado,0.999,True
+correo para dudas de maestria,posgrado,posgrado,0.974,True
+cuanto dura una maestria en la upq,posgrado,posgrado,0.984,True
+Me interesa un programa de posgrado en la universidad,posgrado,posgrado,0.676,True
+q necesito para entrar a la maestria,posgrado,posgrado,0.956,True
+dan maestrias en linea?,posgrado,posgrado,0.967,True
+cuando es la reinscripcion de enero,reinscripcion,reinscripcion,0.992,True
+como me reinscribo al siguiente cuatrimestre,reinscripcion,reinscripcion,0.962,True
+que pasa si me reinscribo tarde,reinscripcion,reinscripcion,0.98,True
+puedo pagar la reinscripcion en partes,reinscripcion,reinscripcion,0.986,True
+cuanto cuesta la reinscripcion extemporanea,reinscripcion,reinscripcion,0.97,True
+fechas de reinscripcion ordinaria,reinscripcion,reinscripcion,0.988,True
+donde hago mi reinscripcion,reinscripcion,reinscripcion,0.991,True
+Cuál es el periodo de reinscripción para mayo,reinscripcion,reinscripcion,0.967,True
+se me olvido reinscribirme q hago,reinscripcion,reinscripcion,0.979,True
+hasta cuando hay para reinscribirse,reinscripcion,reinscripcion,0.794,True
+hola buenas,saludo,saludo,1.0,True
+buenos dias asistente,saludo,saludo,0.964,True
+"que tal, como estas",saludo,saludo,0.711,True
+hey que onda,saludo,saludo,0.999,True
+holi bot,saludo,saludo,0.968,True
+"buenas tardes, una consulta",saludo,saludo,0.928,True
+"holaaa, buenas",saludo,saludo,1.0,True
+"Buen día, quisiera hacer una consulta",saludo,saludo,0.662,True
+q tal,saludo,saludo,0.97,True
+saludos bot,saludo,saludo,0.968,True
+como saco mi constancia de vigencia del imss,seguro_facultativo,seguro_facultativo,0.998,True
+tengo derecho al seguro facultativo,seguro_facultativo,seguro_facultativo,0.999,True
+como me doy de alta en mi clinica del imss,seguro_facultativo,seguro_facultativo,0.994,True
+donde veo mi numero de seguro social,seguro_facultativo,seguro_facultativo,0.819,True
+el seguro facultativo cuesta?,seguro_facultativo,seguro_facultativo,0.985,True
+mis papas me tienen en el issste puedo tener el facultativo,seguro_facultativo,seguro_facultativo,0.805,True
+como activo el imss como estudiante,seguro_facultativo,seguro_facultativo,0.992,True
+Deseo información sobre el servicio médico para alumnos,seguro_facultativo,seguro_facultativo,0.715,True
+q hago para tener seguro medico de estudiante,seguro_facultativo,seguro_facultativo,0.996,True
+correo del seguro facultativo,seguro_facultativo,seguro_facultativo,0.989,True
+con cuantos creditos empiezo el servicio social,servicio_social,servicio_social,0.998,True
+que necesito para liberar el servicio social,servicio_social,servicio_social,0.991,True
+donde puedo hacer el servicio social,servicio_social,servicio_social,0.999,True
+cada cuanto entrego reporte del servicio,servicio_social,servicio_social,0.909,True
+que es el f040,servicio_social,servicio_social,0.931,True
+sirve hacer el servicio en una empresa particular,servicio_social,servicio_social,0.643,True
+por que no tengo habilitado el servicio social en el sistema,servicio_social,servicio_social,0.954,True
+Cuál es el procedimiento para iniciar el servicio social,servicio_social,servicio_social,0.968,True
+q pasa si no entrego un reporte bimestral,servicio_social,fuera_de_dominio,0.366,False
+cuantos reportes del servicio son,servicio_social,servicio_social,0.995,True
+no puedo entrar al sistema integral,sistema_integral,sistema_integral,0.993,True
+perdi mi contrasena del sistema integral,sistema_integral,sistema_integral,0.99,True
+donde veo mis calificaciones en el portal,sistema_integral,sistema_integral,0.996,True
+como doy de baja una materia en linea,sistema_integral,sistema_integral,0.951,True
+me pasas el link del portal de alumnos,sistema_integral,sistema_integral,0.936,True
+como descargo mi horario,sistema_integral,sistema_integral,0.923,True
+con que usuario entro al sii,sistema_integral,sistema_integral,0.997,True
+Tengo problemas para acceder al portal de alumnos,sistema_integral,sistema_integral,0.812,True
+q es el sistema integral,sistema_integral,sistema_integral,0.99,True
+donde veo mis pagos en el sistema,sistema_integral,sistema_integral,0.999,True
+que me piden para el titulo,titulacion,titulacion,0.991,True
+cuanto cuesta el titulo profesional,titulacion,titulacion,0.994,True
+como saco mi cedula al terminar,titulacion,titulacion,0.942,True
+me puedo titular sin liberar el servicio social,titulacion,titulacion,0.881,True
+cuando me entregan el titulo,titulacion,titulacion,0.976,True
+requisitos de titulacion de ingenieria,titulacion,titulacion,0.987,True
+titulo de tsu como lo tramito,titulacion,titulacion,0.979,True
+Cuál es el proceso de titulación,titulacion,titulacion,0.98,True
+q pasa si debo materias me titulo?,titulacion,titulacion,0.916,True
+pasos para tener mi titulo,titulacion,titulacion,0.971,True
+carrera de galgos en el hipodromo,fuera_de_dominio,oferta_educativa,0.747,False
+biblioteca de c sharp,fuera_de_dominio,biblioteca,0.707,False
+beca de un club de natacion,fuera_de_dominio,fuera_de_dominio,0.923,True
+mapa de la ciudad de guadalajara,fuera_de_dominio,fuera_de_dominio,0.991,True
+seguro de mi celular nuevo,fuera_de_dominio,fuera_de_dominio,0.98,True
+titulo de la serie de netflix,fuera_de_dominio,titulacion,0.594,False
+servicio de mantenimiento de mi carro,fuera_de_dominio,fuera_de_dominio,0.975,True
+calendario de la nfl,fuera_de_dominio,fuera_de_dominio,0.803,True
+horario de la tienda soriana,fuera_de_dominio,fuera_de_dominio,0.955,True
+constancia de no adeudo del banco,fuera_de_dominio,fuera_de_dominio,0.981,True
+inscripcion al gimnasio de mi colonia,fuera_de_dominio,fuera_de_dominio,0.997,True
+cuanto cuesta una laptop gamer,fuera_de_dominio,fuera_de_dominio,0.467,True
+examen de la licencia de manejo,fuera_de_dominio,fuera_de_dominio,0.992,True
+intercambio de regalos en la oficina,fuera_de_dominio,fuera_de_dominio,0.903,True
+estancia en un hotel de cancun,fuera_de_dominio,fuera_de_dominio,0.997,True
+maestria en la universidad de harvard,fuera_de_dominio,posgrado,0.794,False
+como saco el pasaporte,fuera_de_dominio,fuera_de_dominio,0.405,True
+donde queda el estadio corregidora,fuera_de_dominio,fuera_de_dominio,0.813,True
+receta de chiles en nogada,fuera_de_dominio,fuera_de_dominio,0.956,True
+quien gano el mundial pasado,fuera_de_dominio,fuera_de_dominio,0.992,True
+cuentame un chiste malo,fuera_de_dominio,fuera_de_dominio,0.585,True
+que hora es en madrid,fuera_de_dominio,fuera_de_dominio,0.721,True
+como hago un pastel,fuera_de_dominio,fuera_de_dominio,0.653,True
+dime una frase motivacional,fuera_de_dominio,fuera_de_dominio,0.959,True
+cual es el planeta mas grande,fuera_de_dominio,fuera_de_dominio,0.944,True
+recomiendame un libro de terror,fuera_de_dominio,fuera_de_dominio,0.839,True
+como se juega el uno,fuera_de_dominio,fuera_de_dominio,0.835,True
+que significa la palabra resiliencia,fuera_de_dominio,fuera_de_dominio,0.923,True
+quien es el presidente de francia,fuera_de_dominio,fuera_de_dominio,0.965,True
+como arreglo mi impresora,fuera_de_dominio,fuera_de_dominio,0.807,True
+sistema de riego por goteo,fuera_de_dominio,fuera_de_dominio,0.904,True
+credencial del ine,fuera_de_dominio,fuera_de_dominio,0.927,True
+calificacion de la pelicula de batman,fuera_de_dominio,fuera_de_dominio,0.966,True
+practicas de futbol del equipo infantil,fuera_de_dominio,fuera_de_dominio,0.994,True
+cafe de olla receta,fuera_de_dominio,fuera_de_dominio,0.945,True
+ingles para negocios en linea gratis,fuera_de_dominio,idiomas_ingles,0.605,False
+multa por exceso de velocidad,fuera_de_dominio,fuera_de_dominio,0.445,True
+transporte publico en monterrey,fuera_de_dominio,fuera_de_dominio,0.629,True
+cuantos goles metio messi,fuera_de_dominio,fuera_de_dominio,0.198,True
+asdf qwer,fuera_de_dominio,fuera_de_dominio,0.277,True

@@ -1,12 +1,12 @@
 {
-  "modelo": "SVM lineal (calibrada)",
+  "modelo": "Regresión logística",
   "parametros": {
-    "estimator__C": 1
+    "C": 100
   },
-  "f1_macro_cv": 0.8428807318646891,
-  "f1_macro_prueba": 0.8314453692162672,
-  "exactitud_prueba": 0.7843137254901961,
-  "umbral": 0.23,
+  "f1_macro_cv": 0.8417332011436504,
+  "f1_macro_prueba": 0.8265794061459695,
+  "exactitud_prueba": 0.7808219178082192,
+  "umbral": 0.44,
   "intenciones": [
     "admision",
     "agradecimiento",
@@ -32,5 +32,5 @@
     "titulacion"
   ],
   "clase_rechazo": "fuera_de_dominio",
-  "ejemplos": 1017
+  "ejemplos": 1094
 }
