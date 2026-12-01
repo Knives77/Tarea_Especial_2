@@ -5,6 +5,23 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Sin publicar]
 
+### 2026-12-01: Historia, mapa oficial y prueba de intenciones
+
+#### Agregado
+- `docs/investigacion_upq.md`, sección 1.1: historia de la UPQ con fuentes (creada en octubre de 2005 como organismo público descentralizado del Gobierno del Estado). La respuesta de `informacion_general` la incluye y suma 8 preguntas.
+- Mapa oficial del campus en `docs/fuentes/mapa_campus_upq.png`; el satelital pasa a `docs/fuentes/mapa_campus_satelital.png`.
+- `src/ubicaciones.py`: Cafetería KFE, canchas de fútbol, canchas de usos múltiples y talleres co-curriculares; posiciones según el mapa oficial.
+- `data/prueba_intenciones.csv` y `src/probar_intenciones.py`: 260 preguntas nuevas para probar confusiones entre intenciones parecidas. Resultado: 96.2 % (antes de los contrastivos, 91.9 %).
+- 61 ejemplos contrastivos en el corpus para los pares que se confundían.
+- `src/chatbot.py`: la lógica del chat sale de `app.py`; la interfaz solo dibuja.
+
+#### Cambiado
+- Respuesta de `mapa_instalaciones` con el mapa oficial.
+- Modelo reentrenado: regresión logística (C = 100), F1 macro 0.842 en validación cruzada, umbral 0.44, 84 % de preguntas de la UPQ respondidas bien y 83 % de preguntas ajenas rechazadas.
+
+#### Corregido
+- Una pregunta de horario ("¿a qué hora abre la biblioteca?") ya no se responde con la ubicación cuando el modelo duda.
+
 ### 2026-11-30: Diseño de la app y dependencias
 
 #### Cambiado
