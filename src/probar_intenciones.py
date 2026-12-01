@@ -24,6 +24,7 @@ import argparse
 import sys
 from pathlib import Path
 
+# Permite correrlo como "python src/probar_intenciones.py" desde la raíz del repositorio.
 RAIZ = Path(__file__).resolve().parent.parent
 if str(RAIZ) not in sys.path:
     sys.path.insert(0, str(RAIZ))
@@ -31,9 +32,10 @@ if str(RAIZ) not in sys.path:
 import pandas as pd  # noqa: E402
 
 from src.chatbot import CLASE_RECHAZO, cargar_modelo, responder  # noqa: E402
+from src.config import DIR_REPORTES  # noqa: E402
+from src.datos import cargar_prueba  # noqa: E402
 
-RUTA_PRUEBA = RAIZ / "data" / "prueba_intenciones.csv"
-SALIDA = RAIZ / "reports" / "prueba_intenciones.csv"
+SALIDA = DIR_REPORTES / "prueba_intenciones.csv"
 
 
 def evaluar(prueba: pd.DataFrame, umbral: float) -> pd.DataFrame:
@@ -59,7 +61,7 @@ def main() -> int:
     args = parser.parse_args()
 
     _, _, metadatos = cargar_modelo()
-    prueba = pd.read_csv(RUTA_PRUEBA, dtype=str, keep_default_na=False)
+    prueba = cargar_prueba()
     res = evaluar(prueba, float(metadatos["umbral"]))
 
     print(f"Modelo: {metadatos['modelo']} | umbral {metadatos['umbral']:.2f} | {len(res)} preguntas de prueba")
