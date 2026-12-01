@@ -16,7 +16,7 @@ Ya tenemos: oferta educativa, admisión, posgrado, costos de documentos, Sistema
 2. **Nivel de inglés para egresar y qué es el CAAL** (página pública). → José Luis
 3. **Horas de servicio social** y **catálogo de cuotas 2026**. → Moni
 
-**Corpus: [listo]** 22 intenciones (19 de temas de la UPQ y 3 conversacionales) con 38 a 48 preguntas cada una, más la clase de rechazo `fuera_de_dominio` (150). **1,017 en total**. `python src/unir_corpus.py --minimo 25` pasa sin errores.
+**Corpus: [listo]** 18 intenciones (16 de temas de la UPQ y 2 conversacionales) con 38 a 94 preguntas cada una, más la clase de rechazo `fuera_de_dominio` (168). **1,123 en total**. `python src/unir_corpus.py --minimo 25` pasa sin errores.
 
 **Modelo, notebook y app: [listo].** Lo que queda: preparar la defensa con `docs/defensa.md`. Si alguien confirma un dato pendiente (titulación, horas de servicio social, calendario), corrige la respuesta en su CSV y vuelve a correr `python src/unir_corpus.py` y `python src/entrenar.py`.
 
@@ -38,6 +38,8 @@ Ya tenemos: oferta educativa, admisión, posgrado, costos de documentos, Sistema
 ---
 
 ## REPARTO DEL CORPUS (7 intenciones por persona: 6 de tema y 1 conversacional)
+
+> **Actualización 1-dic:** se fusionaron intenciones que se confundían. `reinscripcion` y `costos_cuotas` ahora son `pagos_reinscripcion` (Vany); `servicio_social` y `titulacion` son `egreso` (Moni); `despedida` y `agradecimiento` son `despedida` (Moni); `oferta_educativa` y `posgrado` son `oferta_educativa` (José Luis), y José Luis también tiene `informacion_general`. Las tablas de abajo son el reparto original.
 
 Cada quien escribe **su propio archivo** `data/corpus/<nombre>.csv`, en **su rama** (`vany/corpus`, `moni/corpus`, `joseluis/corpus`).
 

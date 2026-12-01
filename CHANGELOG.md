@@ -5,6 +5,17 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Sin publicar]
 
+### 2026-12-01: Intenciones fusionadas y saludos
+
+#### Cambiado
+- De 22 a 18 intenciones: `pagos_reinscripcion` (reinscripción y costos), `oferta_educativa` (carreras y posgrado), `egreso` (servicio social y titulación) y `despedida` (despedida y agradecimiento). Eran las que el modelo confundía y cuyas respuestas se repetían.
+- Saludos más amigables y con frases coloquiales ("qué onda wey", "q pex", "quiubo"); mensaje de fallback más amable.
+- `src/entrenar.py`: regla de desempate. Si dos modelos quedan a menos de una desviación estándar en F1, gana el que mejor equilibra el sistema completo al calibrar el umbral, sin usar el conjunto de prueba.
+- Modelo reentrenado: regresión logística (C = 10), F1 macro 0.828 en validación cruzada, umbral 0.31, 84 % de preguntas de la UPQ respondidas bien, 84 % de preguntas ajenas rechazadas y 96.5 % en la prueba de intenciones.
+
+#### Eliminado
+- `docs/fuentes/mapa_campus_satelital.png`: ya no se usa; la nomenclatura de salones la confirmó el equipo en el campus.
+
 ### 2026-12-01: Historia, mapa oficial y prueba de intenciones
 
 #### Agregado
