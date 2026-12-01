@@ -5,6 +5,16 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Sin publicar]
 
+### 2026-11-30: Diseño de la app y dependencias
+
+#### Cambiado
+- `app.py`: diseño más limpio. Preguntas sugeridas en la bienvenida, la intención y la confianza como etiqueta en cada respuesta, el detalle de la clasificación en un desplegable, el mapa del campus plegado y la barra lateral reorganizada ("Sobre el modelo" y "Modo demostración").
+- `app.py`: si el modelo duda (confianza menor a 50 %) y la pregunta nombra un lugar del campus, responde la ubicación. Ya no sugiere temas cuando la pregunta es fuera de tema.
+- `.streamlit/config.toml`: tema cálido en modo claro y oscuro (fondo crema, acento terracota, títulos con serifa) y barra de herramientas mínima.
+- `app.py`: la pregunta del usuario va en una burbuja y la respuesta en letra serif, sin burbuja.
+- `requirements.txt`: fija scikit-learn 1.9, la versión con la que se guardaron los modelos, y pide Streamlit 1.46 o superior.
+- `README.md`: Python 3.11 o superior.
+
 ### 2026-11-30: Información general de la UPQ
 
 #### Agregado

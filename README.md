@@ -46,7 +46,7 @@ El análisis completo (exploración, preprocesamiento, matrices de confusión de
 
 ## Instalación
 
-Requisitos: **Python 3.10 o superior** y git.
+Requisitos: **Python 3.11 o superior** y git. Los modelos se guardaron con scikit-learn 1.9, por eso `requirements.txt` fija esa versión: con otra, `joblib` podría no cargar los `.pkl`.
 
 ### 1. Clonar el repositorio
 ```bash
@@ -83,7 +83,7 @@ streamlit run app.py
 ```
 Se abre en el navegador en `http://localhost:8501`.
 
-Si el bot no está seguro, ofrece botones con los dos temas más probables. En la barra lateral se ven las métricas del modelo, la confianza de las tres intenciones más probables para la última pregunta y un control para mover el umbral de fallback.
+Cada respuesta muestra la intención detectada y su confianza; en "¿Cómo lo clasificó el modelo?" se ven las tres intenciones más probables. Si el bot no está seguro, ofrece botones con los dos temas más probables. En la barra lateral, "Sobre el modelo" muestra las métricas y "Modo demostración" permite mover el umbral de fallback.
 
 ### Volver a entrenar (opcional)
 Si se modifica el corpus, desde la raíz del repositorio:
