@@ -5,6 +5,25 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Sin publicar]
 
+### 2026-12-01: Código en módulos, instalación con Anaconda y documentación
+
+#### Agregado
+- `environment.yml`: entorno para Anaconda o Miniconda con las mismas versiones de `requirements.txt`.
+- README: instalación paso a paso para Windows, Linux y macOS (con `venv` o con Anaconda), sección de pruebas y sección de arquitectura con diagrama y tabla de módulos.
+- `docs/pendientes.md`: checklist de entrega con el estado real.
+
+#### Cambiado
+- `src/` separado en módulos con una sola responsabilidad cada uno:
+  - `config.py`: rutas, semilla y clase de rechazo (antes repetidas en varios archivos).
+  - `datos.py`: carga de los CSV (antes en `preprocesamiento.py`).
+  - `evaluacion.py`, `umbral.py` y `persistencia.py`: comparación de modelos, calibración del umbral y guardado (antes todo en `entrenar.py` y `modelos.py`). `entrenar.py` queda solo como script que orquesta los pasos.
+  - `intenciones.py` y `respuestas.py`: catálogo de intenciones, respuestas oficiales y fallback (antes en `chatbot.py`).
+- `src/chatbot.py` conserva las mismas funciones y el mismo contrato de `responder()`, así que `app.py` no cambia.
+- El modelo no se reentrenó: las métricas, el umbral y la prueba de intenciones (96.5 %) son los mismos.
+
+#### Eliminado
+- Los `.gitkeep` de `data/`, `models/`, `notebooks/`, `reports/` y `src/`, que sobraban porque esas carpetas ya tienen archivos.
+
 ### 2026-12-01: Intenciones fusionadas y saludos
 
 #### Cambiado

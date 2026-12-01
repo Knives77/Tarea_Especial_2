@@ -3,7 +3,37 @@
 > Lo que **ya encontramos** está en [`investigacion_upq.md`](investigacion_upq.md). Aquí va **lo que falta** y **quién lo hace**.
 > Cuando consigan algo: pongan `[x]`, pasen el dato a `investigacion_upq.md` con su fuente y suban el PDF o la foto a [`fuentes/`](fuentes/).
 
-Última actualización: 30-nov-2026 (tarde).
+Última actualización: 1-dic-2026 (mañana).
+
+## CHECKLIST DE ENTREGA
+
+**Requisitos de la tarea**
+- [x] Repositorio público en GitHub
+- [x] `requirements.txt` (y `environment.yml` para Anaconda)
+- [x] README con instalación paso a paso, ejecución, arquitectura y resultados
+- [x] Notebook `.ipynb` con el ciclo de vida del modelo
+- [x] `models/modelo.pkl` y `models/vectorizador.pkl`
+- [x] `app.py` en Streamlit con fallback
+- [x] CSV con columnas `texto`, `intencion`, `respuesta` (`data/corpus_upq.csv`)
+- [x] TF-IDF, al menos 2 modelos comparados con F1 y matriz de confusión (son 4)
+
+**Estado del proyecto**
+- [x] Corpus: 18 intenciones más la clase de rechazo, 1,123 preguntas
+- [x] Modelo: regresión logística, F1 macro 0.828 (CV) y 0.833 (prueba), umbral 0.31
+- [x] Prueba de intenciones parecidas: 96.5 % (251 de 260)
+- [x] Código separado en módulos (`src/config.py`, `datos.py`, `evaluacion.py`, `umbral.py`, `persistencia.py`, `intenciones.py`, `respuestas.py`)
+- [x] Guía de defensa (`docs/defensa.md`)
+- [x] Push de `main` a GitHub
+- [ ] [falta] Subir los cambios de estructura y documentación del 1-dic
+- [ ] [falta] Rediseño de la interfaz (`app.py`, `.streamlit/config.toml`)
+- [ ] [falta] QA: probar la app con preguntas reales de compañeros y corregir lo que falle
+- [ ] [falta] Prueba de instalación desde un clon limpio (venv y Anaconda)
+- [ ] [falta] Ensayar la demostración de `docs/defensa.md` (cada quien su parte)
+
+**Datos por confirmar (no bloquean la entrega)**
+- [ ] [verificar] Requisitos y opciones de titulación
+- [ ] [verificar] Horas de servicio social
+- [ ] [verificar] Ubicación de Servicios Escolares, caja y enfermería (hoy el bot dice que no la tiene confirmada)
 
 ## RESUMEN (léanlo primero)
 

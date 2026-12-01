@@ -20,9 +20,10 @@ Resumen de lo que hay que saber explicar el 1 y 2 de diciembre. Cada quien domin
 |---|---|---|
 | Investigación y fuentes | Juan | `docs/investigacion_upq.md`, `docs/fuentes/` |
 | Corpus y unión | Vany, Moni, José Luis | `data/corpus/*.csv`, `src/unir_corpus.py` |
-| Preprocesamiento | José Luis | `src/preprocesamiento.py` |
-| Modelos, métricas y umbral | Moni | `src/modelos.py`, `src/entrenar.py`, notebook |
-| App y ubicaciones | Vany | `app.py`, `src/ubicaciones.py` |
+| Preprocesamiento y datos | José Luis | `src/preprocesamiento.py`, `src/datos.py` |
+| Modelos, métricas y umbral | Moni | `src/modelos.py`, `src/evaluacion.py`, `src/umbral.py`, `src/entrenar.py`, notebook |
+| App, chat y ubicaciones | Vany | `app.py`, `src/chatbot.py`, `src/respuestas.py`, `src/intenciones.py`, `src/ubicaciones.py` |
+| Configuración y guardado del modelo | Juan | `src/config.py`, `src/persistencia.py` |
 
 ## 3. Preguntas probables
 
@@ -77,8 +78,11 @@ Con `python src/probar_intenciones.py`: 260 preguntas nuevas (`data/prueba_inten
 **¿De dónde sale la información de las respuestas?**
 De documentos públicos de la UPQ: convocatorias de admisión, becas, movilidad y posgrado; catálogo de cuotas; calendario escolar; manual del Sistema Integral; infografías de servicio social y seguro facultativo; lineamientos de biblioteca. Todo está citado en `docs/investigacion_upq.md`.
 
+**¿Cómo está organizado el código?**
+En capas. `app.py` solo dibuja la interfaz y llama a `responder()` de `src/chatbot.py`. `chatbot.py` une las piezas: carga el modelo (`persistencia.py`), clasifica, aplica el rechazo, consulta `ubicaciones.py` y toma la respuesta de `respuestas.py`. Para entrenar, el script `src/entrenar.py` y el notebook usan los mismos módulos (`modelos.py`, `evaluacion.py`, `umbral.py`), así que el análisis del notebook y el modelo que usa la app salen exactamente del mismo código. Las rutas y constantes están en un solo lugar: `src/config.py`.
+
 **¿Qué guardan en los .pkl?**
-`vectorizador.pkl` es el TF-IDF ya ajustado (vocabulario e IDF). `modelo.pkl` es la regresión logística ya entrenada. Se guardan por separado y la app los carga con `joblib`. El umbral y las métricas van en `models/metadatos.json`.
+`vectorizador.pkl` es el TF-IDF ya ajustado (vocabulario e IDF). `modelo.pkl` es la regresión logística ya entrenada. Se guardan por separado y la app los carga con `joblib` (`src/persistencia.py`). El vectorizador guarda una referencia a `normalizar()` de `src/preprocesamiento.py`, por eso ese archivo no se mueve ni se renombra. El umbral y las métricas van en `models/metadatos.json`.
 
 **¿Qué mejorarían?**
 Más ejemplos en los pares que se confunden, guardar las preguntas que caen en el fallback para ampliar el corpus, y actualizar cada cuatrimestre las respuestas con fechas.

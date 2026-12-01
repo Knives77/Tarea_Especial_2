@@ -48,7 +48,7 @@ El análisis completo (exploración, preprocesamiento, matrices de confusión de
 
 ## Instalación
 
-Requisitos: **Python 3.11 o superior** y git. Los modelos se guardaron con scikit-learn 1.9, por eso `requirements.txt` fija esa versión: con otra, `joblib` podría no cargar los `.pkl`.
+Requisitos: **Python 3.11 o superior** (o Anaconda/Miniconda) y git. Los modelos se guardaron con scikit-learn 1.9, por eso `requirements.txt` fija esa versión: con otra, `joblib` podría no cargar los `.pkl`.
 
 ### 1. Clonar el repositorio
 ```bash
@@ -56,42 +56,58 @@ git clone https://github.com/Knives77/Tarea_Especial_2.git
 cd Tarea_Especial_2
 ```
 
-### 2. Crear un entorno e instalar dependencias
+### 2. Crear el entorno e instalar dependencias
 
-Con `venv`:
-```bash
+Elige **una** de las dos opciones.
+
+#### Opción A: Python con `venv` (sin Anaconda)
+
+Revisa la versión con `python --version` (en algunos Linux y Mac el comando es `python3`).
+
+Windows (PowerShell):
+```powershell
 python -m venv venv
-# Linux o macOS
-source venv/bin/activate
-# Windows (PowerShell)
 venv\Scripts\Activate.ps1
-
 pip install -r requirements.txt
 ```
+Si PowerShell no deja activar el entorno, ejecuta una vez `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. En `cmd` se activa con `venv\Scripts\activate.bat`.
 
-Con Anaconda:
+Linux o macOS:
 ```bash
-conda create -n chatbot-upq python=3.12
-conda activate chatbot-upq
+python3 -m venv venv
+source venv/bin/activate
 pip install -r requirements.txt
 ```
+
+#### Opción B: Anaconda o Miniconda
+
+Desde Anaconda Prompt (Windows) o la terminal (Linux y macOS):
+```bash
+conda env create -f environment.yml
+conda activate chatbot-upq
+```
+`environment.yml` crea el entorno con Python 3.12 e instala las mismas versiones de `requirements.txt`. Para actualizarlo después de un cambio en las dependencias: `conda env update -f environment.yml --prune`.
+
+Cada vez que abras una terminal nueva, activa el entorno (`source venv/bin/activate`, `venv\Scripts\Activate.ps1` o `conda activate chatbot-upq`) antes de correr los comandos de abajo.
 
 ## Ejecución
+
+Todos los comandos se corren **desde la raíz del repositorio**.
 
 ### Abrir el chatbot
 Los modelos ya entrenados están en `models/`, así que basta con:
 ```bash
 streamlit run app.py
 ```
-Se abre en el navegador en `http://localhost:8501`.
+Se abre en el navegador en `http://localhost:8501`. La primera vez Streamlit puede pedir un correo en la terminal: se deja vacío y se presiona Enter.
 
 Cada respuesta muestra la intención detectada y su confianza; en "¿Cómo lo clasificó el modelo?" se ven las tres intenciones más probables. Si el bot no está seguro, ofrece botones con los dos temas más probables. En la barra lateral, "Sobre el modelo" muestra las métricas y "Modo demostración" permite mover el umbral de fallback.
 
 ### Volver a entrenar (opcional)
-Si se modifica el corpus, desde la raíz del repositorio:
+Si se modifica el corpus:
 ```bash
-python src/unir_corpus.py    # une data/corpus/*.csv en data/corpus_upq.csv y lo valida
-python src/entrenar.py       # compara los modelos y guarda models/*.pkl
+python src/unir_corpus.py --minimo 25   # une data/corpus/*.csv en data/corpus_upq.csv y lo valida
+python src/entrenar.py                  # compara los modelos, calibra el umbral y guarda models/
 ```
 
 ### Abrir el notebook
@@ -100,8 +116,32 @@ jupyter notebook notebooks/modelo_upq.ipynb
 ```
 El notebook ya incluye sus resultados. Para reproducirlos, ejecuta todas las celdas (*Kernel > Restart & Run All*); también regenera `models/` y las gráficas de `reports/`.
 
-## Cómo funciona
+### Pruebas
+```bash
+python -m src.preprocesamiento    # ejemplos de normalización (doctests)
+python -m src.ubicaciones         # ejemplos de salones y lugares (doctests)
+python src/probar_intenciones.py  # sistema completo con 260 preguntas nuevas; guarda reports/prueba_intenciones.csv
+```
+Prueba de humo de la interfaz, sin abrir el navegador:
+```bash
+python -c "from streamlit.testing.v1 import AppTest; at = AppTest.from_file('app.py').run(); assert not at.exception; print('ok')"
+```
 
+## Arquitectura
+
+```mermaid
+flowchart LR
+    P[Pregunta] --> N["normalizar()<br/>preprocesamiento.py"]
+    N --> V["TF-IDF palabras + caracteres<br/>vectorizador.pkl"]
+    V --> C["Regresión logística<br/>modelo.pkl"]
+    C --> R{"¿fuera_de_dominio<br/>o confianza < umbral?"}
+    R -- sí --> F[Fallback y temas sugeridos]
+    R -- no --> U{"¿Pregunta de lugar?<br/>ubicaciones.py"}
+    U -- sí --> L[Respuesta por ubicación]
+    U -- no --> O["Respuesta oficial<br/>corpus_upq.csv"]
+```
+
+La misma idea en texto:
 ```
 pregunta del usuario
    -> normalizar()        minúsculas, sin acentos ni signos, abreviaturas expandidas ("q" -> "que")
@@ -112,8 +152,29 @@ pregunta del usuario
    -> respuesta oficial   desde data/corpus_upq.csv
 ```
 
-- **Ubicaciones:** el modelo sabe que la pregunta es de `mapa_instalaciones`, pero no qué lugar busca. `src/ubicaciones.py` lo extrae con reglas: claves de salón ("A201" es Edificio A, segundo piso), edificios, biblioteca, cafeterías, canchas, talleres, estacionamientos y paradas, según el mapa oficial. Si preguntan por un lugar que no está en las fuentes (enfermería, Servicios Escolares), lo dice en lugar de inventar.
+El código está separado en capas. La interfaz (`app.py`) solo dibuja y llama a `src/chatbot.py`. Para entrenar, `src/entrenar.py` y el notebook usan los mismos módulos, así que el análisis y el modelo final hacen exactamente lo mismo.
 
+| Módulo | Qué hace | Lo usa |
+|---|---|---|
+| `src/config.py` | Rutas del proyecto, semilla y nombre de la clase de rechazo | Todos |
+| `src/preprocesamiento.py` | `normalizar()` y `tokenizar()`; el vectorizador guardado apunta a estas funciones | Vectorizador, ubicaciones |
+| `src/datos.py` | Carga de los CSV (corpus, fuera de dominio, prueba) | Entrenamiento, notebook, pruebas |
+| `src/modelos.py` | Vectorizador TF-IDF y los 4 modelos candidatos con su rejilla | Entrenamiento, notebook |
+| `src/umbral.py` | Calibración del umbral de fallback | Entrenamiento, notebook |
+| `src/evaluacion.py` | División, comparación con `GridSearchCV` y regla para elegir el modelo | Entrenamiento, notebook |
+| `src/persistencia.py` | Guardar y cargar `models/` | Entrenamiento, chatbot |
+| `src/intenciones.py` | Nombre visible de cada intención | Chatbot, app |
+| `src/respuestas.py` | Respuesta oficial de cada intención y mensaje de fallback | Chatbot |
+| `src/ubicaciones.py` | Reglas para salones y lugares del campus | Chatbot |
+| `src/chatbot.py` | `responder()`: une clasificación, rechazo, ubicaciones y sugerencias | App, pruebas |
+| `src/unir_corpus.py` | Script: une y valida los CSV de cada integrante | Línea de comandos |
+| `src/entrenar.py` | Script: entrena, compara, calibra y guarda | Línea de comandos |
+| `src/probar_intenciones.py` | Script: prueba el sistema completo con preguntas nuevas | Línea de comandos |
+| `app.py` | Interfaz de chat en Streamlit | `streamlit run` |
+
+## Cómo funciona
+
+- **Ubicaciones:** el modelo sabe que la pregunta es de `mapa_instalaciones`, pero no qué lugar busca. `src/ubicaciones.py` lo extrae con reglas: claves de salón ("A201" es Edificio A, segundo piso), edificios, biblioteca, cafeterías, canchas, talleres, estacionamientos y paradas, según el mapa oficial. Si preguntan por un lugar que no está en las fuentes (enfermería, Servicios Escolares), lo dice en lugar de inventar.
 - **Corpus:** 1,123 preguntas: 955 de las 18 intenciones (38 a 94 por intención) y 168 de la clase de rechazo. Están escritas en distintos registros (formales, informales, sin acentos y con abreviaturas). Cada integrante trabajó en su propio archivo de `data/corpus/` y `src/unir_corpus.py` los une y valida.
 - **Clase de rechazo:** un clasificador siempre elige alguna clase, así que "carreras de caballos" se respondía como oferta educativa con 97 % de confianza. La clase `fuera_de_dominio` aprende esos casos con negativos difíciles, y los ejemplos contrastivos ("carrera de mecatrónica", "biblioteca de la UPQ") evitan que rechace preguntas válidas.
 - **Respuestas:** redactadas a partir de documentos públicos de la UPQ (convocatorias, catálogo de cuotas, calendario escolar, manual del Sistema Integral). Las fuentes están en [`docs/investigacion_upq.md`](docs/investigacion_upq.md) y [`docs/fuentes/`](docs/fuentes/).
@@ -134,30 +195,40 @@ Empezamos con 22 intenciones y juntamos las que el modelo confundía y cuyas res
 ## Estructura
 ```
 app.py                       interfaz de chat (Streamlit)
+requirements.txt             dependencias para pip
+environment.yml              entorno para Anaconda o Miniconda
 data/
   corpus/                    corpus parcial de cada integrante y negativos de la clase de rechazo
   corpus_upq.csv             corpus final: texto, intencion, respuesta
   prueba_intenciones.csv     preguntas nuevas para probar confusiones entre intenciones
-  fuera_de_dominio.csv       preguntas ajenas para evaluar el rechazo y calibrar el umbral (no se entrena con ellas)
+  fuera_de_dominio.csv       preguntas ajenas para calibrar el umbral (no se entrena con ellas)
 docs/
   investigacion_upq.md       información oficial recopilada, con fuentes
   defensa.md                 guía para la revisión presencial
-  fuentes/                   documentos públicos de la UPQ
+  pendientes.md              checklist de entrega y reparto de trabajo
+  fuentes/                   documentos públicos de la UPQ y mapa oficial del campus
 models/
   vectorizador.pkl           TF-IDF ajustado
   modelo.pkl                 clasificador elegido
   metadatos.json             modelo, hiperparámetros, métricas y umbral
 notebooks/
   modelo_upq.ipynb           ciclo de vida completo del modelo
-reports/                     gráficas y tabla de comparación
+reports/                     gráficas, tabla de comparación y resultado de la prueba de intenciones
 src/
-  preprocesamiento.py        normalización del texto y carga de datos
-  modelos.py                 vectorizador, modelos candidatos y calibración del umbral
-  entrenar.py                entrenamiento y exportación por línea de comandos
+  config.py                  rutas y constantes
+  preprocesamiento.py        normalización del texto
+  datos.py                   carga de los CSV
+  modelos.py                 vectorizador y modelos candidatos
+  umbral.py                  calibración del umbral de fallback
+  evaluacion.py              comparación de modelos y regla de elección
+  persistencia.py            guardar y cargar models/
+  intenciones.py             nombres visibles de las intenciones
+  respuestas.py              respuestas oficiales y fallback
   ubicaciones.py             respuestas específicas por lugar del campus
-  chatbot.py                 lógica del chat: clasificación, rechazo y ubicaciones (la usa app.py)
-  probar_intenciones.py      prueba del sistema con preguntas de intenciones parecidas
-  unir_corpus.py             unión y validación del corpus
+  chatbot.py                 lógica del chat (la usa app.py)
+  unir_corpus.py             script: unión y validación del corpus
+  entrenar.py                script: entrenamiento y exportación
+  probar_intenciones.py      script: prueba con intenciones parecidas
 ```
 
 ## Limitaciones

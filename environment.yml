@@ -1,0 +1,13 @@
+# Entorno para Anaconda o Miniconda:
+#   conda env create -f environment.yml
+#   conda activate chatbot-upq
+# Las librerías se instalan con pip desde requirements.txt para que las versiones
+# sean las mismas que con venv (scikit-learn 1.9, con la que se guardaron los .pkl).
+name: chatbot-upq
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - -r requirements.txt
