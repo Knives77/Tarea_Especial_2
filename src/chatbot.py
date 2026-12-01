@@ -4,6 +4,13 @@
 la interfaz se puede rediseñar sin tocar la clasificación, el rechazo de
 preguntas ajenas ni las respuestas por ubicación.
 
+Flujo de :func:`responder`:
+
+1. ``clasificar``: TF-IDF + clasificador -> probabilidad de cada intención.
+2. Rechazo: si gana ``fuera_de_dominio`` o la confianza queda bajo el umbral, fallback.
+3. Ubicaciones: si la pregunta es de lugar, ``src/ubicaciones.py`` da la respuesta concreta.
+4. Sugerencias: si no hubo respuesta, se ofrecen los temas más probables.
+
 Contrato de :func:`responder` (lo que la interfaz puede usar):
 
 - ``rol``: siempre ``"assistant"``.
@@ -19,77 +26,29 @@ Contrato de :func:`responder` (lo que la interfaz puede usar):
 
 from __future__ import annotations
 
-import json
 import re
-from functools import lru_cache
-from pathlib import Path
 
-import joblib
-import pandas as pd
-
-# El vectorizador guardado usa src.preprocesamiento.normalizar; importarlo
-# garantiza que joblib lo encuentre al cargar el .pkl.
-import src.preprocesamiento  # noqa: F401
+from src.config import CLASE_RECHAZO, RUTA_MAPA  # noqa: F401  (parte del contrato con app.py)
+from src.intenciones import CONVERSACIONALES, NOMBRES  # noqa: F401
+from src.persistencia import cargar_modelo
 from src.preprocesamiento import normalizar
+from src.respuestas import FALLBACK, cargar_respuestas
 from src.ubicaciones import es_pregunta_de_lugar, responder_ubicacion
 
-RAIZ = Path(__file__).resolve().parent.parent
-DIR_MODELOS = RAIZ / "models"
-RUTA_CORPUS = RAIZ / "data" / "corpus_upq.csv"
-RUTA_MAPA = RAIZ / "docs" / "fuentes" / "mapa_campus_upq.png"
+__all__ = [
+    "CLASE_RECHAZO", "NOMBRES", "RUTA_MAPA", "FALLBACK",
+    "cargar_modelo", "cargar_respuestas", "clasificar", "responder", "responder_tema",
+]
 
-FALLBACK = (
-    "Mmm, no te entendí bien o no es un tema de la UPQ. ¿Me lo escribes de otra forma? "
-    "Puedo ayudarte con becas, reinscripción y pagos, calendario, servicio social, estadías, "
-    "carreras, inglés, biblioteca, trámites del Sistema Integral y dónde queda cada edificio."
-)
-
-NOMBRES = {
-    "admision": "Admisión",
-    "becas": "Becas",
-    "biblioteca": "Biblioteca",
-    "calendario_escolar": "Calendario escolar",
-    "despedida": "Despedida y agradecimiento",
-    "documentos_constancias": "Documentos y constancias",
-    "egreso": "Servicio social y titulación",
-    "estadias_practicas": "Estancias y estadías",
-    "evaluacion_calificaciones": "Evaluación y calificaciones",
-    "idiomas_ingles": "Inglés y CAAL",
-    "informacion_general": "Información general",
-    "mapa_instalaciones": "Mapa e instalaciones",
-    "movilidad_academica": "Movilidad académica",
-    "oferta_educativa": "Carreras y posgrado",
-    "pagos_reinscripcion": "Reinscripción y pagos",
-    "saludo": "Saludo",
-    "seguro_facultativo": "Seguro facultativo",
-    "sistema_integral": "Sistema Integral",
-    "fuera_de_dominio": "Fuera de tema",
-}
-
-CONVERSACIONALES = {"saludo", "despedida"}
-CLASE_RECHAZO = "fuera_de_dominio"
+# Debajo de esta probabilidad una intención no se ofrece como sugerencia.
 CONFIANZA_MINIMA_SUGERENCIA = 0.15
+# Debajo de esta confianza el modelo "duda", y si la pregunta nombra un lugar del
+# campus se prefiere la respuesta por ubicación ("¿cuántas cafeterías hay?").
 CONFIANZA_DUDOSA = 0.5
 
 # Preguntas de horario ("¿a qué hora abre la biblioteca?"): aunque nombren un lugar,
 # no son de ubicación, así que no activan la capa de lugares cuando el modelo duda.
 _PREGUNTA_DE_HORARIO = re.compile(r"\b(horario|hora|abre|cierra|abren|cierran)\b")
-
-
-@lru_cache(maxsize=1)
-def cargar_modelo():
-    """Carga el vectorizador, el clasificador y sus metadatos (una sola vez por proceso)."""
-    vectorizador = joblib.load(DIR_MODELOS / "vectorizador.pkl")
-    modelo = joblib.load(DIR_MODELOS / "modelo.pkl")
-    metadatos = json.loads((DIR_MODELOS / "metadatos.json").read_text(encoding="utf-8"))
-    return vectorizador, modelo, metadatos
-
-
-@lru_cache(maxsize=1)
-def cargar_respuestas() -> dict[str, str]:
-    """Respuesta oficial de cada intención, tomada del corpus."""
-    df = pd.read_csv(RUTA_CORPUS, dtype=str, keep_default_na=False)
-    return df.drop_duplicates("intencion").set_index("intencion")["respuesta"].to_dict()
 
 
 def clasificar(pregunta: str) -> list[tuple[str, float]]:
