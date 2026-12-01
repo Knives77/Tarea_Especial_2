@@ -10,8 +10,8 @@ no sabe *qué* lugar busca el usuario. Este módulo extrae el lugar con reglas
   se dice que no hay dato confirmado en lugar de inventarlo.
 
 Fuente: mapa oficial "Cardenal, conoce tu nueva universidad" (``docs/fuentes/mapa_campus_upq.png``)
-y ``docs/investigacion_upq.md``, sección 10. La nomenclatura de salones sale del mapa satelital
-anotado (``docs/fuentes/mapa_campus_satelital.png``).
+y ``docs/investigacion_upq.md``, sección 10. La nomenclatura de salones la confirmó
+el equipo en el campus.
 """
 
 from __future__ import annotations

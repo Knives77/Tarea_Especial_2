@@ -39,38 +39,34 @@ RUTA_CORPUS = RAIZ / "data" / "corpus_upq.csv"
 RUTA_MAPA = RAIZ / "docs" / "fuentes" / "mapa_campus_upq.png"
 
 FALLBACK = (
-    "No estoy seguro de haber entendido tu pregunta, o no es un tema de la UPQ. ¿Puedes escribirla de otra forma? "
-    "Puedo ayudarte con becas, reinscripción, calendario, servicio social, estadías, "
-    "admisión, carreras, inglés, biblioteca, trámites del Sistema Integral y más."
+    "Mmm, no te entendí bien o no es un tema de la UPQ. ¿Me lo escribes de otra forma? "
+    "Puedo ayudarte con becas, reinscripción y pagos, calendario, servicio social, estadías, "
+    "carreras, inglés, biblioteca, trámites del Sistema Integral y dónde queda cada edificio."
 )
 
 NOMBRES = {
     "admision": "Admisión",
-    "agradecimiento": "Agradecimiento",
     "becas": "Becas",
     "biblioteca": "Biblioteca",
     "calendario_escolar": "Calendario escolar",
-    "costos_cuotas": "Costos y cuotas",
-    "despedida": "Despedida",
+    "despedida": "Despedida y agradecimiento",
     "documentos_constancias": "Documentos y constancias",
+    "egreso": "Servicio social y titulación",
     "estadias_practicas": "Estancias y estadías",
     "evaluacion_calificaciones": "Evaluación y calificaciones",
     "idiomas_ingles": "Inglés y CAAL",
     "informacion_general": "Información general",
     "mapa_instalaciones": "Mapa e instalaciones",
     "movilidad_academica": "Movilidad académica",
-    "oferta_educativa": "Oferta educativa",
-    "posgrado": "Posgrado",
-    "reinscripcion": "Reinscripción",
+    "oferta_educativa": "Carreras y posgrado",
+    "pagos_reinscripcion": "Reinscripción y pagos",
     "saludo": "Saludo",
     "seguro_facultativo": "Seguro facultativo",
-    "servicio_social": "Servicio social",
     "sistema_integral": "Sistema Integral",
-    "titulacion": "Titulación",
     "fuera_de_dominio": "Fuera de tema",
 }
 
-CONVERSACIONALES = {"saludo", "despedida", "agradecimiento"}
+CONVERSACIONALES = {"saludo", "despedida"}
 CLASE_RECHAZO = "fuera_de_dominio"
 CONFIANZA_MINIMA_SUGERENCIA = 0.15
 CONFIANZA_DUDOSA = 0.5
