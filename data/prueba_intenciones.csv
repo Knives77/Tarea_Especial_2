@@ -1,0 +1,261 @@
+texto,intencion_esperada
+cuando abre la convocatoria para nuevo ingreso,admision
+que examen hacen para entrar a la upq,admision
+requisitos para ser aspirante en la politecnica,admision
+cuanto cuesta el proceso de admision a licenciatura,admision
+como hago mi pre registro para entrar,admision
+mi hermano quiere entrar a la upq que hace,admision
+fechas del examen para aspirantes,admision
+Solicito información del proceso de selección de nuevo ingreso,admision
+q documentos llevo para la inscripcion de primer ingreso,admision
+el curso introductorio es obligatorio para entrar,admision
+"muchas gracias, eres muy util",agradecimiento
+gracias por la ayuda!!,agradecimiento
+te agradezco un monton,agradecimiento
+mil gracias bro,agradecimiento
+grax por todo,agradecimiento
+"ok, muy amable de tu parte",agradecimiento
+excelente informacion gracias,agradecimiento
+Agradezco mucho su apoyo,agradecimiento
+gracias me salvaste,agradecimiento
+"va, gracias por responder rapido",agradecimiento
+como solicito la beca de excelencia,becas
+requisitos de la exencion por vulnerabilidad,becas
+cuanto dinero da la beca por proyecto al mes,becas
+hasta cuando es la convocatoria de becas de enero,becas
+con 9.5 de promedio me dan beca,becas
+la beca cubre la reinscripcion?,becas
+donde veo si me dieron la beca,becas
+Quisiera aplicar a un apoyo económico de la universidad,becas
+q beca me conviene si trabajo,becas
+cuantas becas puedo tener,becas
+a que hora cierra la biblioteca entre semana,biblioteca
+la biblioteca abre los sabados?,biblioteca
+cuantos libros me prestan a la vez,biblioteca
+por cuantos dias me llevo un libro,biblioteca
+puedo renovar un libro prestado,biblioteca
+cuanto es de multa por libro atrasado,biblioteca
+necesito mi credencial para sacar libros?,biblioteca
+Cuál es el horario de servicio de la biblioteca,biblioteca
+se me paso devolver un libro q hago,biblioteca
+prestan libros a domicilio en la upq,biblioteca
+cuando empieza el cuatrimestre de enero,calendario_escolar
+que dia terminan las clases en diciembre,calendario_escolar
+cuando son las vacaciones de semana santa,calendario_escolar
+fecha de inicio de clases de mayo,calendario_escolar
+cuando acaba el cuatri de septiembre,calendario_escolar
+hay clases el 16 de septiembre?,calendario_escolar
+calendario del ciclo 2026 2027,calendario_escolar
+Cuáles son los periodos vacacionales del año escolar,calendario_escolar
+cuando regreso a clases despues de navidad,calendario_escolar
+q dias no hay escuela este cuatrimestre,calendario_escolar
+cuanto cuesta el cuatrimestre en la upq,costos_cuotas
+cuanto pago por recursar una materia,costos_cuotas
+precio de la colegiatura por cuatrimestre,costos_cuotas
+cuanto vale la uma este año,costos_cuotas
+cuanto sale estudiar un año en la upq,costos_cuotas
+cuanto cuesta un recursamiento,costos_cuotas
+lista de cuotas de la universidad,costos_cuotas
+Cuál es el costo de los estudios por periodo,costos_cuotas
+es caro estudiar en la politecnica,costos_cuotas
+cuanto cuesta la emision del titulo en uma,costos_cuotas
+"bueno, me despido",despedida
+hasta luego bot,despedida
+nos vemos mañana,despedida
+adios y cuidate,despedida
+ya me tengo que ir,despedida
+"eso seria todo, bye",despedida
+chao chao,despedida
+"Me retiro, que tenga buena tarde",despedida
+luego te escribo,despedida
+ahi la vemos,despedida
+cuanto cuesta la constancia de estudios,documentos_constancias
+como pido mi kardex en el sistema,documentos_constancias
+donde saco una constancia para mi trabajo,documentos_constancias
+cuanto cuesta reponer la credencial,documentos_constancias
+necesito mi historial academico oficial,documentos_constancias
+cuanto tarda en salir una constancia,documentos_constancias
+como tramito una boleta oficial,documentos_constancias
+Requiero un comprobante oficial de inscripción,documentos_constancias
+q documento me dan para comprobar que soy alumno,documentos_constancias
+cuanto sale el kardex,documentos_constancias
+en que cuatrimestre hago la estadia de ti,estadias_practicas
+como registro mi proyecto de estadia,estadias_practicas
+para que sirve el formato f028,estadias_practicas
+quien firma el f029,estadias_practicas
+como consigo empresa para mi estancia,estadias_practicas
+cuanto dura la estadia de ingenieria,estadias_practicas
+requisitos para la estancia 2,estadias_practicas
+Cuál es el procedimiento para realizar mis prácticas profesionales,estadias_practicas
+q pasa si no tengo empresa para la estadia,estadias_practicas
+donde subo el reporte de la estancia,estadias_practicas
+con cuanto se aprueba en la upq,evaluacion_calificaciones
+que significa nc en mi boleta,evaluacion_calificaciones
+cuantos parciales tiene cada materia,evaluacion_calificaciones
+si saco 6.9 repruebo?,evaluacion_calificaciones
+que pasa si repruebo cinco materias,evaluacion_calificaciones
+que es np en calificaciones,evaluacion_calificaciones
+como se calcula la calificacion final,evaluacion_calificaciones
+Cuál es la calificación mínima aprobatoria,evaluacion_calificaciones
+me pusieron no competente que significa,evaluacion_calificaciones
+cuantas materias puedo reprobar sin baja,evaluacion_calificaciones
+como reservo una sesion en el caal,idiomas_ingles
+que pasa si falto 3 veces al caal,idiomas_ingles
+cuantos niveles de ingles llevo en la carrera,idiomas_ingles
+cuanto cuesta el curso sabatino de ingles,idiomas_ingles
+donde reservo en la pestaña le,idiomas_ingles
+el centro de idiomas es para externos?,idiomas_ingles
+horario del curso de ingles de los sabados,idiomas_ingles
+Deseo información sobre la sanción del CAAL,idiomas_ingles
+como cancelo mi reservacion del caal,idiomas_ingles
+q es el caal,idiomas_ingles
+que es la politecnica de queretaro,informacion_general
+la upq es de paga o publica,informacion_general
+numero de telefono de la universidad,informacion_general
+correo de comunicacion de la upq,informacion_general
+como se llama la mascota de la uni,informacion_general
+la upq tiene facebook?,informacion_general
+por que el cardenal,informacion_general
+Me podría dar información general de la institución,informacion_general
+q tipo de escuela es la upq,informacion_general
+la upq es semestral?,informacion_general
+donde esta el salon c105,mapa_instalaciones
+en cual edificio queda el centro de idiomas,mapa_instalaciones
+donde esta la biblioteca,mapa_instalaciones
+como llego al edificio b,mapa_instalaciones
+donde estan los salones f,mapa_instalaciones
+donde se encuentra el cidea,mapa_instalaciones
+hay estacionamiento en la upq,mapa_instalaciones
+Dónde se ubica la cafetería,mapa_instalaciones
+en q piso esta el a210,mapa_instalaciones
+donde queda lt1,mapa_instalaciones
+como me voy de intercambio a otra politecnica,movilidad_academica
+requisitos para la movilidad nacional,movilidad_academica
+que promedio piden para irme de intercambio,movilidad_academica
+cuando sale la convocatoria de movilidad 2027,movilidad_academica
+puedo estudiar un cuatri en otro estado,movilidad_academica
+a quien le escribo para la movilidad,movilidad_academica
+se puede hacer intercambio con materias reprobadas,movilidad_academica
+Deseo participar en el programa de movilidad estudiantil,movilidad_academica
+q universidades aceptan movilidad,movilidad_academica
+cuanto dura el intercambio,movilidad_academica
+que ingenierias ofrece la upq,oferta_educativa
+tienen ingenieria en datos e inteligencia artificial,oferta_educativa
+hay licenciatura en comercio internacional,oferta_educativa
+cuales son las carreras de la upq,oferta_educativa
+que es el tsu en desarrollo de software,oferta_educativa
+la carrera de mecatronica es presencial,oferta_educativa
+hay modalidad mixta en administracion,oferta_educativa
+Qué programas de licenciatura imparte la universidad,oferta_educativa
+q carrera de sistemas tienen,oferta_educativa
+cuantas carreras tiene la politecnica,oferta_educativa
+que maestrias tiene la upq,posgrado
+cuanto cuesta entrar a la maestria,posgrado
+requisitos de la maestria en ingenieria administrativa,posgrado
+cuando empieza la maestria de enero,posgrado
+hay maestria en tecnologia avanzada,posgrado
+correo para dudas de maestria,posgrado
+cuanto dura una maestria en la upq,posgrado
+Me interesa un programa de posgrado en la universidad,posgrado
+q necesito para entrar a la maestria,posgrado
+dan maestrias en linea?,posgrado
+cuando es la reinscripcion de enero,reinscripcion
+como me reinscribo al siguiente cuatrimestre,reinscripcion
+que pasa si me reinscribo tarde,reinscripcion
+puedo pagar la reinscripcion en partes,reinscripcion
+cuanto cuesta la reinscripcion extemporanea,reinscripcion
+fechas de reinscripcion ordinaria,reinscripcion
+donde hago mi reinscripcion,reinscripcion
+Cuál es el periodo de reinscripción para mayo,reinscripcion
+se me olvido reinscribirme q hago,reinscripcion
+hasta cuando hay para reinscribirse,reinscripcion
+hola buenas,saludo
+buenos dias asistente,saludo
+"que tal, como estas",saludo
+hey que onda,saludo
+holi bot,saludo
+"buenas tardes, una consulta",saludo
+"holaaa, buenas",saludo
+"Buen día, quisiera hacer una consulta",saludo
+q tal,saludo
+saludos bot,saludo
+como saco mi constancia de vigencia del imss,seguro_facultativo
+tengo derecho al seguro facultativo,seguro_facultativo
+como me doy de alta en mi clinica del imss,seguro_facultativo
+donde veo mi numero de seguro social,seguro_facultativo
+el seguro facultativo cuesta?,seguro_facultativo
+mis papas me tienen en el issste puedo tener el facultativo,seguro_facultativo
+como activo el imss como estudiante,seguro_facultativo
+Deseo información sobre el servicio médico para alumnos,seguro_facultativo
+q hago para tener seguro medico de estudiante,seguro_facultativo
+correo del seguro facultativo,seguro_facultativo
+con cuantos creditos empiezo el servicio social,servicio_social
+que necesito para liberar el servicio social,servicio_social
+donde puedo hacer el servicio social,servicio_social
+cada cuanto entrego reporte del servicio,servicio_social
+que es el f040,servicio_social
+sirve hacer el servicio en una empresa particular,servicio_social
+por que no tengo habilitado el servicio social en el sistema,servicio_social
+Cuál es el procedimiento para iniciar el servicio social,servicio_social
+q pasa si no entrego un reporte bimestral,servicio_social
+cuantos reportes del servicio son,servicio_social
+no puedo entrar al sistema integral,sistema_integral
+perdi mi contrasena del sistema integral,sistema_integral
+donde veo mis calificaciones en el portal,sistema_integral
+como doy de baja una materia en linea,sistema_integral
+me pasas el link del portal de alumnos,sistema_integral
+como descargo mi horario,sistema_integral
+con que usuario entro al sii,sistema_integral
+Tengo problemas para acceder al portal de alumnos,sistema_integral
+q es el sistema integral,sistema_integral
+donde veo mis pagos en el sistema,sistema_integral
+que me piden para el titulo,titulacion
+cuanto cuesta el titulo profesional,titulacion
+como saco mi cedula al terminar,titulacion
+me puedo titular sin liberar el servicio social,titulacion
+cuando me entregan el titulo,titulacion
+requisitos de titulacion de ingenieria,titulacion
+titulo de tsu como lo tramito,titulacion
+Cuál es el proceso de titulación,titulacion
+q pasa si debo materias me titulo?,titulacion
+pasos para tener mi titulo,titulacion
+carrera de galgos en el hipodromo,fuera_de_dominio
+biblioteca de c sharp,fuera_de_dominio
+beca de un club de natacion,fuera_de_dominio
+mapa de la ciudad de guadalajara,fuera_de_dominio
+seguro de mi celular nuevo,fuera_de_dominio
+titulo de la serie de netflix,fuera_de_dominio
+servicio de mantenimiento de mi carro,fuera_de_dominio
+calendario de la nfl,fuera_de_dominio
+horario de la tienda soriana,fuera_de_dominio
+constancia de no adeudo del banco,fuera_de_dominio
+inscripcion al gimnasio de mi colonia,fuera_de_dominio
+cuanto cuesta una laptop gamer,fuera_de_dominio
+examen de la licencia de manejo,fuera_de_dominio
+intercambio de regalos en la oficina,fuera_de_dominio
+estancia en un hotel de cancun,fuera_de_dominio
+maestria en la universidad de harvard,fuera_de_dominio
+como saco el pasaporte,fuera_de_dominio
+donde queda el estadio corregidora,fuera_de_dominio
+receta de chiles en nogada,fuera_de_dominio
+quien gano el mundial pasado,fuera_de_dominio
+cuentame un chiste malo,fuera_de_dominio
+que hora es en madrid,fuera_de_dominio
+como hago un pastel,fuera_de_dominio
+dime una frase motivacional,fuera_de_dominio
+cual es el planeta mas grande,fuera_de_dominio
+recomiendame un libro de terror,fuera_de_dominio
+como se juega el uno,fuera_de_dominio
+que significa la palabra resiliencia,fuera_de_dominio
+quien es el presidente de francia,fuera_de_dominio
+como arreglo mi impresora,fuera_de_dominio
+sistema de riego por goteo,fuera_de_dominio
+credencial del ine,fuera_de_dominio
+calificacion de la pelicula de batman,fuera_de_dominio
+practicas de futbol del equipo infantil,fuera_de_dominio
+cafe de olla receta,fuera_de_dominio
+ingles para negocios en linea gratis,fuera_de_dominio
+multa por exceso de velocidad,fuera_de_dominio
+transporte publico en monterrey,fuera_de_dominio
+cuantos goles metio messi,fuera_de_dominio
+asdf qwer,fuera_de_dominio
