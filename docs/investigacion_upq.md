@@ -17,9 +17,9 @@
 |---|---|---|---|
 | 1 | Datos generales y contacto | [listo] | `ubicacion_contacto` |
 | 2 | Oferta educativa (licenciatura) | [listo] | `oferta_educativa` |
-| 2.1 | Posgrado | [listo] | `posgrado` |
+| 2.1 | Posgrado | [listo] | `oferta_educativa` |
 | 3 | Admisión licenciatura | [listo] (2026) | `admision` |
-| 4 | Costos y documentos | [listo] / [verificar] | `costos_cuotas`, `documentos_constancias` |
+| 4 | Costos y documentos | [listo] / [verificar] | `pagos_reinscripcion`, `documentos_constancias` |
 | 5 | Sistema Integral | [listo] | `sistema_integral` |
 | 5.2 | Evaluación y calificaciones | [listo] | `evaluacion_calificaciones` |
 | 5.3 | Becas | [listo] | `becas` |
@@ -28,8 +28,8 @@
 | 8 | Transporte | [falta] | `transporte` |
 | 9 | Vida universitaria y orientación educativa | [listo] / [verificar] | `orientacion_tutorias`, `cultura_deporte` |
 | 10 | Mapa del campus | [listo] | `mapa_instalaciones` |
-| 11 | Calendario escolar 2026–2027 | [listo] | `calendario_escolar`, `reinscripcion` |
-| 12 | Servicio social | [listo] (falta el número de horas) | `servicio_social` |
+| 11 | Calendario escolar 2026–2027 | [listo] | `calendario_escolar`, `pagos_reinscripcion` |
+| 12 | Servicio social | [listo] (falta el número de horas) | `egreso` |
 | 13 | Seguro facultativo | [listo] | `seguro_facultativo` |
 | 14 | Biblioteca | [listo] | `biblioteca` |
 | 15 | Movilidad académica | [listo] | `movilidad_academica` |
@@ -328,7 +328,7 @@ Fuente: convocatoria publicada en Instagram el 20-nov-2026 (`fuentes/convocatori
 
 ## 10. Mapa del campus [listo]
 Fuente principal: mapa oficial "Cardenal, conoce tu nueva universidad" (`fuentes/mapa_campus_upq.png`).
-Fuente secundaria: mapa anotado sobre una vista satelital de Google Maps (`fuentes/mapa_campus_satelital.png`), de donde sale la nomenclatura de salones.
+La nomenclatura de salones y las paradas de autobús las confirmó el equipo en el campus.
 
 ![Mapa oficial del campus UPQ](fuentes/mapa_campus_upq.png)
 
@@ -349,12 +349,12 @@ Fuente secundaria: mapa anotado sobre una vista satelital de Google Maps (`fuent
 | **Canchas de fútbol** | — | En el extremo noreste del campus. |
 | **Talleres co-curriculares** | — | Al noreste, junto a las canchas de fútbol. |
 
-[verificar] No sabemos qué significan "LT", "CIDEA" y "CAPTA" (¿Laboratorio-Taller?); está en `pendientes.md`. El mapa oficial solo usa los nombres CIDEA y CAPTA; "LT2" y "LT3" vienen del mapa satelital.
+[verificar] No sabemos qué significan "LT", "CIDEA" y "CAPTA" (¿Laboratorio-Taller?); está en `pendientes.md`. El mapa oficial solo usa los nombres CIDEA y CAPTA; "LT2" y "LT3" son como los conoce el equipo.
 
 **Otros puntos:**
 - **Cafeterías (2)** [listo]: la Cafetería KFE y la cafetería del suroeste (mapa oficial; también lo confirmó el equipo en el campus).
 - **Estacionamientos:** al norte, junto al Edificio C; al este, del lado de la Biblioteca; y al sur, donde están las entradas.
-- **Paradas de autobús:** en la carretera, frente a la entrada principal (mapa satelital).
+- **Paradas de autobús:** en la carretera, frente a la entrada principal (confirmado por el equipo).
 
 ## 11. Calendario escolar septiembre 2026 – agosto 2027 [listo]
 Fuente: `fuentes/calendario_escolar_sep2026-ago2027.pdf` (oficial; también está en el SII).
