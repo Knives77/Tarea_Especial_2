@@ -6,59 +6,9 @@ Ejecutar desde la raíz del repositorio:
 
 from __future__ import annotations
 
-import json
-from pathlib import Path
-
-import joblib
-import pandas as pd
 import streamlit as st
 
-# El vectorizador guardado usa src.preprocesamiento.normalizar; importarlo
-# garantiza que joblib lo encuentre al cargar el .pkl.
-import src.preprocesamiento  # noqa: F401
-from src.ubicaciones import es_pregunta_de_lugar, responder_ubicacion
-
-RAIZ = Path(__file__).resolve().parent
-DIR_MODELOS = RAIZ / "models"
-RUTA_CORPUS = RAIZ / "data" / "corpus_upq.csv"
-RUTA_MAPA = RAIZ / "docs" / "fuentes" / "mapa_campus_upq.png"
-
-FALLBACK = (
-    "No estoy seguro de haber entendido tu pregunta, o no es un tema de la UPQ. ¿Puedes escribirla de otra forma? "
-    "Puedo ayudarte con becas, reinscripción, calendario, servicio social, estadías, "
-    "admisión, carreras, inglés, biblioteca, trámites del Sistema Integral y más."
-)
-
-NOMBRES = {
-    "admision": "Admisión",
-    "agradecimiento": "Agradecimiento",
-    "becas": "Becas",
-    "biblioteca": "Biblioteca",
-    "calendario_escolar": "Calendario escolar",
-    "costos_cuotas": "Costos y cuotas",
-    "despedida": "Despedida",
-    "documentos_constancias": "Documentos y constancias",
-    "estadias_practicas": "Estancias y estadías",
-    "evaluacion_calificaciones": "Evaluación y calificaciones",
-    "idiomas_ingles": "Inglés y CAAL",
-    "informacion_general": "Información general",
-    "mapa_instalaciones": "Mapa e instalaciones",
-    "movilidad_academica": "Movilidad académica",
-    "oferta_educativa": "Oferta educativa",
-    "posgrado": "Posgrado",
-    "reinscripcion": "Reinscripción",
-    "saludo": "Saludo",
-    "seguro_facultativo": "Seguro facultativo",
-    "servicio_social": "Servicio social",
-    "sistema_integral": "Sistema Integral",
-    "titulacion": "Titulación",
-    "fuera_de_dominio": "Fuera de tema",
-}
-
-CONVERSACIONALES = {"saludo", "despedida", "agradecimiento"}
-CLASE_RECHAZO = "fuera_de_dominio"
-CONFIANZA_MINIMA_SUGERENCIA = 0.15
-CONFIANZA_DUDOSA = 0.5
+from src.chatbot import CLASE_RECHAZO, NOMBRES, RUTA_MAPA, cargar_modelo, responder, responder_tema
 
 SUGERENCIAS = [
     "¿Qué becas hay?",
@@ -70,79 +20,10 @@ SUGERENCIAS = [
 ]
 
 
-@st.cache_resource
-def cargar_modelo():
-    vectorizador = joblib.load(DIR_MODELOS / "vectorizador.pkl")
-    modelo = joblib.load(DIR_MODELOS / "modelo.pkl")
-    metadatos = json.loads((DIR_MODELOS / "metadatos.json").read_text(encoding="utf-8"))
-    return vectorizador, modelo, metadatos
-
-
-@st.cache_data
-def cargar_respuestas() -> dict[str, str]:
-    df = pd.read_csv(RUTA_CORPUS, dtype=str, keep_default_na=False)
-    return df.drop_duplicates("intencion").set_index("intencion")["respuesta"].to_dict()
-
-
-def clasificar(pregunta: str, vectorizador, modelo) -> list[tuple[str, float]]:
-    """Devuelve las intenciones ordenadas de mayor a menor probabilidad."""
-    proba = modelo.predict_proba(vectorizador.transform([pregunta]))[0]
-    orden = proba.argsort()[::-1]
-    return [(modelo.classes_[i], float(proba[i])) for i in orden]
-
-
-def responder(pregunta: str, umbral: float) -> dict:
-    vectorizador, modelo, _ = cargar_modelo()
-    ranking = clasificar(pregunta, vectorizador, modelo)
-    intencion, confianza = ranking[0]
-    # Fallback si el modelo la manda a la clase de rechazo o si no está seguro.
-    entendida = intencion != CLASE_RECHAZO and confianza >= umbral
-    texto = cargar_respuestas()[intencion] if entendida else FALLBACK
-    lugar = None
-
-    # Preguntas de ubicación: el modelo reconoce la intención y las reglas de
-    # src/ubicaciones.py identifican el lugar para dar una respuesta concreta. Se usa si:
-    # - el modelo eligió mapa_instalaciones,
-    # - la pregunta es de "dónde" aunque el tema sea otro ("¿dónde queda la biblioteca?"), o
-    # - el modelo dudó (confianza menor a CONFIANZA_DUDOSA), pero la pregunta nombra un
-    #   lugar concreto del campus ("¿cuántas cafeterías hay?"). Aquí no se usan los lugares sin dato.
-    encontrado = responder_ubicacion(pregunta)
-    lugar_concreto = encontrado is not None and encontrado[0] != "Sin dato"
-    if encontrado and (
-        (entendida and intencion == "mapa_instalaciones")
-        or es_pregunta_de_lugar(pregunta)
-        or (lugar_concreto and intencion != CLASE_RECHAZO and confianza < CONFIANZA_DUDOSA)
-    ):
-        lugar, texto = encontrado
-        intencion, entendida = "mapa_instalaciones", True
-    # Si no hay seguridad, se ofrecen los temas más probables en lugar de adivinar.
-    # Si el modelo la mandó a la clase de rechazo, no tiene sentido sugerir temas de la UPQ.
-    cercanas = [] if entendida or intencion == CLASE_RECHAZO else [
-        i for i, p in ranking[:3]
-        if p >= CONFIANZA_MINIMA_SUGERENCIA and i not in CONVERSACIONALES and i != CLASE_RECHAZO
-    ][:2]
-    return {
-        "rol": "assistant",
-        "texto": texto,
-        "intencion": intencion if entendida or intencion == CLASE_RECHAZO else None,
-        "lugar": lugar,
-        "confianza": confianza,
-        "ranking": ranking[:3],
-        "mapa": entendida and intencion == "mapa_instalaciones",
-        "cercanas": cercanas,
-    }
-
-
 def elegir_tema(intencion: str) -> None:
     """Responde con el tema que el usuario eligió desde las sugerencias del fallback."""
     st.session_state.historial[-1]["cercanas"] = []
-    st.session_state.historial.append({
-        "rol": "assistant",
-        "texto": cargar_respuestas()[intencion],
-        "intencion": intencion,
-        "confianza": None,
-        "mapa": intencion == "mapa_instalaciones",
-    })
+    st.session_state.historial.append(responder_tema(intencion))
 
 
 AVATARES = {"user": ":material/person:", "assistant": ":material/school:"}
@@ -167,7 +48,7 @@ def mostrar_mensaje(mensaje: dict, indice: int) -> None:
                 col.button(NOMBRES[intencion], key=f"tema-{indice}-{intencion}", icon=":material/arrow_forward:",
                            on_click=elegir_tema, args=(intencion,), use_container_width=True)
 
-        if "intencion" not in mensaje:
+        if not mensaje.get("intencion") and mensaje.get("confianza") is None:
             return
         etiqueta = NOMBRES.get(mensaje["intencion"], "Sin intención")
         if mensaje["confianza"] is None:

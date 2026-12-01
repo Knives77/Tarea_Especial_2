@@ -5,12 +5,13 @@ no sabe *qué* lugar busca el usuario. Este módulo extrae el lugar con reglas
 (extracción de entidades) y arma una respuesta concreta:
 
 - Salones por su clave: "A201" -> Edificio A, segundo piso.
-- Edificios y puntos del mapa: biblioteca, OXXO, estacionamientos, LT1, CIDEA, etc.
-- Lugares que no están documentados (cafetería, enfermería, Servicios Escolares...):
+- Edificios y puntos del mapa: biblioteca, cafeterías, canchas, talleres, estacionamientos, LT1, CIDEA, etc.
+- Lugares que no están documentados (enfermería, Servicios Escolares...):
   se dice que no hay dato confirmado en lugar de inventarlo.
 
-Fuente: ``docs/investigacion_upq.md``, sección 10, y ``docs/fuentes/mapa_campus_upq.png``;
-las cafeterías las confirmó el equipo en el campus.
+Fuente: mapa oficial "Cardenal, conoce tu nueva universidad" (``docs/fuentes/mapa_campus_upq.png``)
+y ``docs/investigacion_upq.md``, sección 10. La nomenclatura de salones sale del mapa satelital
+anotado (``docs/fuentes/mapa_campus_satelital.png``).
 """
 
 from __future__ import annotations
@@ -31,12 +32,12 @@ class Lugar:
 
 
 EDIFICIOS = {
-    "a": "el Edificio A, junto a la entrada principal",
-    "b": "el Edificio B, al centro y oriente del campus, junto al OXXO",
-    "c": "el Edificio C, al norte del campus, junto a un estacionamiento",
+    "a": "el Edificio A, al sur del Edificio B",
+    "b": "el Edificio B, al centro del campus",
+    "c": "el Edificio C, al norte del campus",
     "d": "el Edificio D, donde está la Biblioteca",
-    "e": "el edificio LT2 (CIDEA)",
-    "f": "el edificio LT3 (CAPTA)",
+    "e": "el edificio CIDEA (LT2), al oeste del Edificio B",
+    "f": "el edificio CAPTA (LT3), al oeste del Edificio B",
 }
 PISOS = {"1": "primer", "2": "segundo", "3": "tercer"}
 
@@ -50,39 +51,56 @@ LUGARES = (
     Lugar(
         "Biblioteca",
         (r"\bbiblioteca", r"edificio d\b"),
-        "La Biblioteca está en el Edificio D. En el segundo piso de ese edificio están los salones D (D201, D202...).",
+        "La Biblioteca está en el Edificio D, al este del campus, al sureste de la Cafetería KFE. "
+        "En el segundo piso de ese edificio están los salones D (D201, D202...).",
     ),
     Lugar(
-        "OXXO",
-        (r"\boxxo", r"\btienda"),
-        "El OXXO UPQ está entre el Edificio B y la Biblioteca (Edificio D). "
-        "También hay otra cafetería entre el Edificio A y LT1.",
+        "Cafetería KFE",
+        (r"\boxxo", r"\bkfe\b", r"\btienda"),
+        "La Cafetería KFE está al este del Edificio B, entre el Edificio B y la Biblioteca. "
+        "También hay otra cafetería al suroeste, junto a las canchas de usos múltiples, cerca del Edificio A y LT1.",
     ),
     Lugar(
         "Cafeterías",
         (r"[ck]afeteri", r"\bcomida", r"\bcomer\b", r"\bsnack", r"\b[ck]afes?\b", r"\bdesayun", r"\balmorz"),
-        "En el campus hay dos cafeterías: el OXXO UPQ, entre el Edificio B y la Biblioteca (Edificio D), "
-        "y otra entre el Edificio A y LT1, el edificio circular al suroeste.",
+        "En el campus hay dos cafeterías: la Cafetería KFE, al este del Edificio B, entre el Edificio B y la Biblioteca, "
+        "y otra al suroeste, junto a las canchas de usos múltiples, cerca del Edificio A y LT1.",
+    ),
+    Lugar(
+        "Canchas de fútbol",
+        (r"cancha(s)? de futbol", r"\bfutbol", r"\bfut\b", r"\bsoccer"),
+        "Las canchas de fútbol están en el extremo noreste del campus, junto a los talleres co-curriculares.",
+    ),
+    Lugar(
+        "Canchas de usos múltiples",
+        (r"usos multiples", r"\bcancha", r"\bbasquet", r"\bbasket", r"\bvoley", r"\bvolei", r"\bvoleibol", r"\bdeporte"),
+        "Las canchas de usos múltiples están al suroeste del campus, junto a la cafetería del suroeste, cerca del Edificio A y LT1. "
+        "Las canchas de fútbol están en el extremo noreste.",
+    ),
+    Lugar(
+        "Talleres co-curriculares",
+        (r"\btaller", r"co ?curricular", r"extra ?curricular"),
+        "Los talleres co-curriculares están al noreste del campus, junto a las canchas de fútbol.",
     ),
     Lugar(
         "LT2 - CIDEA",
         (r"\bcidea", r"\blt ?2\b", r"salon(es)? e\b"),
-        "LT2 es el edificio CIDEA. Ahí están los salones E, en el primer piso (E101, E102...).",
+        "El edificio CIDEA (LT2) está al oeste del Edificio B, al norte de CAPTA. Ahí están los salones E, en el primer piso (E101, E102...).",
     ),
     Lugar(
         "LT3 - CAPTA",
         (r"\bcapta", r"\blt ?3\b", r"salon(es)? f\b"),
-        "LT3 es el edificio CAPTA. Ahí están los salones F: F101 en el primer piso y F201 en el segundo.",
+        "El edificio CAPTA (LT3) está al oeste del Edificio B, justo al sur de CIDEA. Ahí están los salones F: F101 en el primer piso y F201 en el segundo.",
     ),
     Lugar(
         "LT1",
         (r"\blt ?1\b",),
-        "LT1 es el edificio circular al suroeste del campus, junto al estacionamiento suroeste.",
+        "LT1 es el edificio circular al oeste del campus, al oeste del Edificio A.",
     ),
     Lugar(
         "Estacionamientos",
         (r"estacionamiento", r"\bestacion(a|o|ar)\b"),
-        "Hay dos estacionamientos: uno al norte, junto al Edificio C, y otro al suroeste, junto a LT1.",
+        "Hay estacionamientos al norte, junto al Edificio C; al este, sobre el lado de la Biblioteca; y al sur, donde están las entradas.",
     ),
     Lugar(
         "Transporte",
@@ -92,18 +110,18 @@ LUGARES = (
     Lugar(
         "Edificio A",
         (r"edificio a\b",),
-        "El Edificio A está junto a la entrada principal. Tiene salones en el primer piso (A101...) y en el segundo (A201...); "
+        "El Edificio A está al sur del Edificio B, entre LT1 y el centro del campus. Tiene salones en el primer piso (A101...) y en el segundo (A201...); "
         "en la planta alta está el Centro de Idiomas.",
     ),
     Lugar(
         "Edificio B",
         (r"edificio b\b",),
-        "El Edificio B está al centro y oriente del campus, junto al OXXO. Tiene salones en el primer piso (B101...) y en el segundo (B201...).",
+        "El Edificio B está al centro del campus, con la Cafetería KFE al este y CIDEA y CAPTA al oeste. Tiene salones en el primer piso (B101...) y en el segundo (B201...).",
     ),
     Lugar(
         "Edificio C",
         (r"edificio c\b",),
-        "El Edificio C está al norte del campus, junto a un estacionamiento. Tiene salones en el primer piso (C101...) y en el segundo (C201...).",
+        "El Edificio C está al norte del campus, junto al estacionamiento norte. Tiene salones en el primer piso (C101...) y en el segundo (C201...).",
     ),
 )
 
@@ -112,7 +130,7 @@ SIN_DATO = {
     "Servicios Escolares": (r"servicios escolares", r"\bescolares\b", r"control escolar"),
     "la caja": (r"\bcaja\b",),
     "la enfermería o el servicio médico": (r"enfermeri", r"\bmedico\b", r"\bdoctor"),
-    "el gimnasio o las canchas": (r"gimnasio", r"\bgym\b", r"cancha"),
+    "el gimnasio": (r"gimnasio", r"\bgym\b"),
     "el auditorio": (r"auditorio",),
     "los baños": (r"\bbanos?\b",),
     "la rectoría": (r"rectori",),
@@ -150,6 +168,18 @@ def responder_ubicacion(pregunta: str) -> tuple[str, str] | None:
     'Salón'
     >>> responder_ubicacion("cuantas cafeterias hay en la universidad")[0]
     'Cafeterías'
+    >>> responder_ubicacion("donde esta la cafeteria kfe")[0]
+    'Cafetería KFE'
+    >>> responder_ubicacion("donde esta el oxxo")[0]
+    'Cafetería KFE'
+    >>> responder_ubicacion("donde juego futbol")[0]
+    'Canchas de fútbol'
+    >>> responder_ubicacion("hay canchas de basquet")[0]
+    'Canchas de usos múltiples'
+    >>> responder_ubicacion("donde estan los talleres co-curriculares")[0]
+    'Talleres co-curriculares'
+    >>> responder_ubicacion("donde esta el gimnasio")[0]
+    'Sin dato'
     >>> responder_ubicacion("donde esta servicios escolares")[0]
     'Sin dato'
     >>> responder_ubicacion("cuando es la reinscripcion") is None
@@ -169,7 +199,8 @@ def responder_ubicacion(pregunta: str) -> tuple[str, str] | None:
             return "Sin dato", (
                 f"No tengo confirmada la ubicación de {nombre} en la información oficial del campus. "
                 "Te recomiendo preguntar en la entrada principal o en Servicios Escolares. "
-                "Los edificios que sí tengo ubicados son A, B, C, la Biblioteca (D), LT1, LT2-CIDEA y LT3-CAPTA."
+                "Los lugares que sí tengo ubicados son los edificios A, B y C, la Biblioteca (D), LT1, CIDEA, CAPTA, "
+                "las dos cafeterías, las canchas y los talleres co-curriculares."
             )
     return None
 
