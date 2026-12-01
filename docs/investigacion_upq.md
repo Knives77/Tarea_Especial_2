@@ -46,6 +46,16 @@
 - **Identidad:** "Cardenal" (hay "Tour Cardenal" y "Beca Cardenal Azul"). Las mascotas institucionales son **Polo y Poli** (Instagram @soyupq).
 - **Nota técnica:** `www.upq.mx` carga su contenido con JavaScript, así que muchas secciones solo se pueden leer abriéndolas en el navegador.
 
+### 1.1 Historia [listo] / [verificar] donde se indica
+- [listo] **Creación:** el 25 de octubre de 2005 el Poder Ejecutivo del Estado de Querétaro autorizó la constitución de la "Universidad Politécnica de Querétaro" como **organismo público descentralizado, con personalidad jurídica y patrimonio propio**, mediante decreto publicado en el Periódico Oficial "La Sombra de Arteaga". Fuente: notas a los estados financieros de la UPQ, Cuenta Pública 2024 del Gobierno del Estado (https://cuentapublica2024.queretaro.gob.mx/sites/default/files/CUENTA_PUBLICA/TOMO%20VII/PARAESTATALES-NE-NF/UPQ/notas_a_los_estados_financierosUPQ.pdf).
+- [listo] **Financiamiento:** recibe presupuesto estatal, federal y recursos propios (misma fuente, ejercicio 2024).
+- [listo] **Objeto (resumen del decreto, según la misma fuente):** impartir educación superior de licenciatura, especialización tecnológica y posgrado; investigación aplicada y desarrollo tecnológico; difusión del conocimiento y la cultura; y servicios tecnológicos y de asesoría a empresas. Sus planes de estudio se diseñan **por competencias profesionales** y los aprueba su **Junta Directiva**; promueve servicio social y **estadías** como vinculación con empresas.
+- [listo] **Estructura:** la Junta Directiva autorizó la estructura orgánica vigente el 16 de julio de 2021 (misma fuente).
+- [verificar] **Trayectoria:** en febrero de 2022 la prensa reportó que la UPQ cumplía 16 años formando profesionales, sobre todo para la industria automotriz, con alrededor de 4,705 egresados hasta entonces. Fuente no oficial: México Industry, 17-feb-2022 (https://mexicoindustry.com/noticia/upq-la-universidad-automotriz-cumple-16-anos).
+- [verificar] **Matrícula:** 4,272 estudiantes en 2022, según el perfil de la UPQ en DataMéxico de la Secretaría de Economía (https://www.economia.gob.mx/datamexico/es/profile/institution/universidad-politecnica-de-queretaro). No se pudo abrir la página para confirmarlo.
+- [verificar] **Identidad:** la UPQ organiza el "Cardenal Fest" (tecnología, deporte y cultura), lo que confirma al Cardenal como su identidad (Líder Empresarial, https://www.liderempresarial.com/asi-se-llevo-a-cabo-la-inauguracion-del-cardenal-fest-por-la-upq/). No se encontró fuente sobre el origen del nombre ni de las mascotas Polo y Poli.
+- [falta] No se encontraron en fuentes públicas verificables: número del decreto, fecha de la primera generación, lema, misión y visión oficiales. No se incluyen en las respuestas del chatbot.
+
 ## 2. Oferta educativa [listo]
 Fuente: convocatoria de admisión del 20-ene-2026 (`fuentes/convocatoria_admision_licenciatura_2026.pdf`).
 
@@ -317,30 +327,34 @@ Fuente: convocatoria publicada en Instagram el 20-nov-2026 (`fuentes/convocatori
 - **Eventos recientes** (Instagram, nov-2026): participación en el NASA Space Apps Challenge 2026, Coloquio de Posgrado UPQ 2026 y visitas de bachilleratos a laboratorios de cómputo y de manufactura.
 
 ## 10. Mapa del campus [listo]
-Fuente: mapa anotado sobre una vista satelital de Google Maps (`fuentes/mapa_campus_upq.png`).
+Fuente principal: mapa oficial "Cardenal, conoce tu nueva universidad" (`fuentes/mapa_campus_upq.png`).
+Fuente secundaria: mapa anotado sobre una vista satelital de Google Maps (`fuentes/mapa_campus_satelital.png`), de donde sale la nomenclatura de salones.
 
-![Mapa del campus UPQ](fuentes/mapa_campus_upq.png)
+![Mapa oficial del campus UPQ](fuentes/mapa_campus_upq.png)
 
 **Nomenclatura de salones:** letra del edificio + piso + número. Por ejemplo, **A101** es Edificio A, primer piso, y **A201** es Edificio A, segundo piso.
 
-| Edificio | Salones | Qué hay / notas |
+| Instalación | Salones | Ubicación en el mapa oficial / notas |
 |---|---|---|
-| **Edificio A** | A101… (1er piso), A201… (2do piso) | Junto a la entrada principal. El **Centro de Idiomas** está en la planta alta. |
-| **Edificio B** | B101… (1er piso), B201… (2do piso) | Al centro y oriente del campus, junto al OXXO. |
-| **Edificio C** | C101… (1er piso), C201… (2do piso) | Al norte, junto a un estacionamiento. |
-| **Biblioteca (Edificio D)** | D201… (2do piso) | Los salones D están en el 2do piso. [verificar] Suponemos que la biblioteca está en el 1er piso (confirmar). |
-| **LT2 – CIDEA** | E101… (1er piso) | En el catálogo de cuotas, CIDEA aparece con cubículos de oficina. |
-| **LT3 – CAPTA** | F101… (1er piso), F201… (2do piso) | — |
-| **LT1 UPQ** | — | Edificio circular al suroeste. |
+| **Edificio A** | A101… (1er piso), A201… (2do piso) | Al sur del Edificio B, entre LT1 y el centro del campus. El **Centro de Idiomas** está en la planta alta. |
+| **Edificio B** | B101… (1er piso), B201… (2do piso) | Al centro del campus. La Cafetería KFE queda al este y CIDEA y CAPTA al oeste. |
+| **Edificio C** | C101… (1er piso), C201… (2do piso) | Al norte, junto al estacionamiento norte. |
+| **Biblioteca (Edificio D)** | D201… (2do piso) | Al este del campus, al sureste de la Cafetería KFE. [verificar] Suponemos que la biblioteca está en el 1er piso (confirmar). |
+| **CIDEA (LT2)** | E101… (1er piso) | Al oeste del Edificio B, al norte de CAPTA. En el catálogo de cuotas, CIDEA aparece con cubículos de oficina. |
+| **CAPTA (LT3)** | F101… (1er piso), F201… (2do piso) | Al oeste del Edificio B, justo al sur de CIDEA. |
+| **LT1** | — | Edificio circular al oeste del campus, al oeste del Edificio A. |
+| **Cafetería "KFE"** | — | Al este del Edificio B, entre el Edificio B y la Biblioteca. Es la que el equipo llamaba "OXXO UPQ". |
+| **Cafetería** | — | Al suroeste, junto a las canchas de usos múltiples, cerca del Edificio A y LT1. |
+| **Canchas de usos múltiples** | — | Al suroeste del campus. |
+| **Canchas de fútbol** | — | En el extremo noreste del campus. |
+| **Talleres co-curriculares** | — | Al noreste, junto a las canchas de fútbol. |
 
-[verificar] No sabemos qué significan "LT", "CIDEA" y "CAPTA" (¿Laboratorio-Taller?); está en `pendientes.md`.
+[verificar] No sabemos qué significan "LT", "CIDEA" y "CAPTA" (¿Laboratorio-Taller?); está en `pendientes.md`. El mapa oficial solo usa los nombres CIDEA y CAPTA; "LT2" y "LT3" vienen del mapa satelital.
 
 **Otros puntos:**
-- **Cafeterías (2)** [listo] (confirmado por el equipo en el campus):
-  - **OXXO UPQ** (tienda de alimentos), entre el Edificio B y la Biblioteca (Edificio D).
-  - Otra cafetería entre el Edificio A y LT1.
-- **Estacionamientos:** uno al norte, junto al Edificio C, y otro al suroeste, junto a LT1.
-- **Paradas de autobús:** en la carretera, frente a la entrada principal.
+- **Cafeterías (2)** [listo]: la Cafetería KFE y la cafetería del suroeste (mapa oficial; también lo confirmó el equipo en el campus).
+- **Estacionamientos:** al norte, junto al Edificio C; al este, del lado de la Biblioteca; y al sur, donde están las entradas.
+- **Paradas de autobús:** en la carretera, frente a la entrada principal (mapa satelital).
 
 ## 11. Calendario escolar septiembre 2026 – agosto 2027 [listo]
 Fuente: `fuentes/calendario_escolar_sep2026-ago2027.pdf` (oficial; también está en el SII).
