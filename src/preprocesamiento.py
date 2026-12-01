@@ -5,21 +5,15 @@ y alargando letras ("holaaa"). La función :func:`normalizar` lleva todas esas
 variantes a una misma forma para que el vectorizador las cuente como iguales.
 
 El vectorizador se guarda en ``models/vectorizador.pkl`` con una referencia a
-:func:`normalizar`, así que la app usa exactamente el mismo preprocesamiento que
-el entrenamiento.
+:func:`normalizar` y :func:`tokenizar`, así que la app usa exactamente el mismo
+preprocesamiento que el entrenamiento. Por eso este módulo y esas dos funciones
+no se deben mover ni renombrar: el ``.pkl`` dejaría de cargar hasta reentrenar.
 """
 
 from __future__ import annotations
 
 import re
 import unicodedata
-from pathlib import Path
-
-import pandas as pd
-
-RAIZ = Path(__file__).resolve().parent.parent
-RUTA_CORPUS = RAIZ / "data" / "corpus_upq.csv"
-RUTA_FUERA_DOMINIO = RAIZ / "data" / "fuera_de_dominio.csv"
 
 # Abreviaturas y modismos frecuentes en mensajes de alumnos.
 ABREVIATURAS = {
@@ -97,18 +91,6 @@ def normalizar(texto: str) -> str:
 def tokenizar(texto: str) -> list[str]:
     """Separa un texto ya normalizado en palabras, sin las palabras vacías."""
     return [p for p in texto.split() if p not in STOPWORDS]
-
-
-def cargar_corpus(ruta: Path = RUTA_CORPUS) -> pd.DataFrame:
-    """Lee el corpus unido (``texto``, ``intencion``, ``respuesta``)."""
-    if not ruta.exists():
-        raise FileNotFoundError(f"No existe {ruta}. Primero corre: python src/unir_corpus.py")
-    return pd.read_csv(ruta, dtype=str, keep_default_na=False)
-
-
-def cargar_fuera_de_dominio(ruta: Path = RUTA_FUERA_DOMINIO) -> list[str]:
-    """Lee las preguntas ajenas a la UPQ que sirven para calibrar el fallback."""
-    return pd.read_csv(ruta, dtype=str, keep_default_na=False)["texto"].tolist()
 
 
 if __name__ == "__main__":
