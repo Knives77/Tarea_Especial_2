@@ -9,16 +9,16 @@ fechas del examen para aspirantes,admision
 Solicito información del proceso de selección de nuevo ingreso,admision
 q documentos llevo para la inscripcion de primer ingreso,admision
 el curso introductorio es obligatorio para entrar,admision
-"muchas gracias, eres muy util",agradecimiento
-gracias por la ayuda!!,agradecimiento
-te agradezco un monton,agradecimiento
-mil gracias bro,agradecimiento
-grax por todo,agradecimiento
-"ok, muy amable de tu parte",agradecimiento
-excelente informacion gracias,agradecimiento
-Agradezco mucho su apoyo,agradecimiento
-gracias me salvaste,agradecimiento
-"va, gracias por responder rapido",agradecimiento
+"muchas gracias, eres muy util",despedida
+gracias por la ayuda!!,despedida
+te agradezco un monton,despedida
+mil gracias bro,despedida
+grax por todo,despedida
+"ok, muy amable de tu parte",despedida
+excelente informacion gracias,despedida
+Agradezco mucho su apoyo,despedida
+gracias me salvaste,despedida
+"va, gracias por responder rapido",despedida
 como solicito la beca de excelencia,becas
 requisitos de la exencion por vulnerabilidad,becas
 cuanto dinero da la beca por proyecto al mes,becas
@@ -49,16 +49,16 @@ calendario del ciclo 2026 2027,calendario_escolar
 Cuáles son los periodos vacacionales del año escolar,calendario_escolar
 cuando regreso a clases despues de navidad,calendario_escolar
 q dias no hay escuela este cuatrimestre,calendario_escolar
-cuanto cuesta el cuatrimestre en la upq,costos_cuotas
-cuanto pago por recursar una materia,costos_cuotas
-precio de la colegiatura por cuatrimestre,costos_cuotas
-cuanto vale la uma este año,costos_cuotas
-cuanto sale estudiar un año en la upq,costos_cuotas
-cuanto cuesta un recursamiento,costos_cuotas
-lista de cuotas de la universidad,costos_cuotas
-Cuál es el costo de los estudios por periodo,costos_cuotas
-es caro estudiar en la politecnica,costos_cuotas
-cuanto cuesta la emision del titulo en uma,costos_cuotas
+cuanto cuesta el cuatrimestre en la upq,pagos_reinscripcion
+cuanto pago por recursar una materia,pagos_reinscripcion
+precio de la colegiatura por cuatrimestre,pagos_reinscripcion
+cuanto vale la uma este año,pagos_reinscripcion
+cuanto sale estudiar un año en la upq,pagos_reinscripcion
+cuanto cuesta un recursamiento,pagos_reinscripcion
+lista de cuotas de la universidad,pagos_reinscripcion
+Cuál es el costo de los estudios por periodo,pagos_reinscripcion
+es caro estudiar en la politecnica,pagos_reinscripcion
+cuanto cuesta la emision del titulo en uma,pagos_reinscripcion
 "bueno, me despido",despedida
 hasta luego bot,despedida
 nos vemos mañana,despedida
@@ -149,26 +149,26 @@ hay modalidad mixta en administracion,oferta_educativa
 Qué programas de licenciatura imparte la universidad,oferta_educativa
 q carrera de sistemas tienen,oferta_educativa
 cuantas carreras tiene la politecnica,oferta_educativa
-que maestrias tiene la upq,posgrado
-cuanto cuesta entrar a la maestria,posgrado
-requisitos de la maestria en ingenieria administrativa,posgrado
-cuando empieza la maestria de enero,posgrado
-hay maestria en tecnologia avanzada,posgrado
-correo para dudas de maestria,posgrado
-cuanto dura una maestria en la upq,posgrado
-Me interesa un programa de posgrado en la universidad,posgrado
-q necesito para entrar a la maestria,posgrado
-dan maestrias en linea?,posgrado
-cuando es la reinscripcion de enero,reinscripcion
-como me reinscribo al siguiente cuatrimestre,reinscripcion
-que pasa si me reinscribo tarde,reinscripcion
-puedo pagar la reinscripcion en partes,reinscripcion
-cuanto cuesta la reinscripcion extemporanea,reinscripcion
-fechas de reinscripcion ordinaria,reinscripcion
-donde hago mi reinscripcion,reinscripcion
-Cuál es el periodo de reinscripción para mayo,reinscripcion
-se me olvido reinscribirme q hago,reinscripcion
-hasta cuando hay para reinscribirse,reinscripcion
+que maestrias tiene la upq,oferta_educativa
+cuanto cuesta entrar a la maestria,oferta_educativa
+requisitos de la maestria en ingenieria administrativa,oferta_educativa
+cuando empieza la maestria de enero,oferta_educativa
+hay maestria en tecnologia avanzada,oferta_educativa
+correo para dudas de maestria,oferta_educativa
+cuanto dura una maestria en la upq,oferta_educativa
+Me interesa un programa de posgrado en la universidad,oferta_educativa
+q necesito para entrar a la maestria,oferta_educativa
+dan maestrias en linea?,oferta_educativa
+cuando es la reinscripcion de enero,pagos_reinscripcion
+como me reinscribo al siguiente cuatrimestre,pagos_reinscripcion
+que pasa si me reinscribo tarde,pagos_reinscripcion
+puedo pagar la reinscripcion en partes,pagos_reinscripcion
+cuanto cuesta la reinscripcion extemporanea,pagos_reinscripcion
+fechas de reinscripcion ordinaria,pagos_reinscripcion
+donde hago mi reinscripcion,pagos_reinscripcion
+Cuál es el periodo de reinscripción para mayo,pagos_reinscripcion
+se me olvido reinscribirme q hago,pagos_reinscripcion
+hasta cuando hay para reinscribirse,pagos_reinscripcion
 hola buenas,saludo
 buenos dias asistente,saludo
 "que tal, como estas",saludo
@@ -189,16 +189,16 @@ como activo el imss como estudiante,seguro_facultativo
 Deseo información sobre el servicio médico para alumnos,seguro_facultativo
 q hago para tener seguro medico de estudiante,seguro_facultativo
 correo del seguro facultativo,seguro_facultativo
-con cuantos creditos empiezo el servicio social,servicio_social
-que necesito para liberar el servicio social,servicio_social
-donde puedo hacer el servicio social,servicio_social
-cada cuanto entrego reporte del servicio,servicio_social
-que es el f040,servicio_social
-sirve hacer el servicio en una empresa particular,servicio_social
-por que no tengo habilitado el servicio social en el sistema,servicio_social
-Cuál es el procedimiento para iniciar el servicio social,servicio_social
-q pasa si no entrego un reporte bimestral,servicio_social
-cuantos reportes del servicio son,servicio_social
+con cuantos creditos empiezo el servicio social,egreso
+que necesito para liberar el servicio social,egreso
+donde puedo hacer el servicio social,egreso
+cada cuanto entrego reporte del servicio,egreso
+que es el f040,egreso
+sirve hacer el servicio en una empresa particular,egreso
+por que no tengo habilitado el servicio social en el sistema,egreso
+Cuál es el procedimiento para iniciar el servicio social,egreso
+q pasa si no entrego un reporte bimestral,egreso
+cuantos reportes del servicio son,egreso
 no puedo entrar al sistema integral,sistema_integral
 perdi mi contrasena del sistema integral,sistema_integral
 donde veo mis calificaciones en el portal,sistema_integral
@@ -209,16 +209,16 @@ con que usuario entro al sii,sistema_integral
 Tengo problemas para acceder al portal de alumnos,sistema_integral
 q es el sistema integral,sistema_integral
 donde veo mis pagos en el sistema,sistema_integral
-que me piden para el titulo,titulacion
-cuanto cuesta el titulo profesional,titulacion
-como saco mi cedula al terminar,titulacion
-me puedo titular sin liberar el servicio social,titulacion
-cuando me entregan el titulo,titulacion
-requisitos de titulacion de ingenieria,titulacion
-titulo de tsu como lo tramito,titulacion
-Cuál es el proceso de titulación,titulacion
-q pasa si debo materias me titulo?,titulacion
-pasos para tener mi titulo,titulacion
+que me piden para el titulo,egreso
+cuanto cuesta el titulo profesional,egreso
+como saco mi cedula al terminar,egreso
+me puedo titular sin liberar el servicio social,egreso
+cuando me entregan el titulo,egreso
+requisitos de titulacion de ingenieria,egreso
+titulo de tsu como lo tramito,egreso
+Cuál es el proceso de titulación,egreso
+q pasa si debo materias me titulo?,egreso
+pasos para tener mi titulo,egreso
 carrera de galgos en el hipodromo,fuera_de_dominio
 biblioteca de c sharp,fuera_de_dominio
 beca de un club de natacion,fuera_de_dominio

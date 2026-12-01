@@ -116,6 +116,32 @@ def umbral_para(pipeline, textos, etiquetas, fuera_dominio):
     return umbral, curva, confianza_dentro, acierto_dentro, confianza_fuera, fuera_por_clase
 
 
+def elegir_modelo(tabla: pd.DataFrame, busquedas: dict, textos, etiquetas, fuera_dominio, verbose: bool = True) -> int:
+    """Elige el modelo final y devuelve su posición en ``tabla``.
+
+    Regla, fijada antes de ver resultados de prueba:
+    1. Gana el de mayor F1 macro en validación cruzada (``tabla`` ya viene ordenada).
+    2. Si otros quedan a menos de una desviación estándar del mejor, es un empate
+       estadístico. Se desempata con el sistema completo: el promedio de preguntas de
+       la UPQ respondidas bien y de preguntas ajenas rechazadas al calibrar el umbral
+       (validación cruzada más ``data/fuera_de_dominio.csv``). No se usa el conjunto
+       de prueba ni ``data/prueba_intenciones.csv``.
+    """
+    mejor = tabla.iloc[0]
+    limite = mejor["f1_macro_cv"] - mejor["f1_macro_cv_std"]
+    empatados = tabla[tabla["f1_macro_cv"] >= limite]
+    if len(empatados) == 1:
+        return 0
+    puntajes = {}
+    for posicion, fila in empatados.iterrows():
+        final = clone(busquedas[fila["modelo"]].best_estimator_).fit(textos, etiquetas)
+        _, curva, *_ = umbral_para(final, textos, etiquetas, fuera_dominio)
+        puntajes[posicion] = float(curva["puntaje"].max())
+        if verbose:
+            print(f"  Empate en F1: {fila['modelo']:<28} puntaje del sistema {puntajes[posicion]:.3f}")
+    return max(puntajes, key=puntajes.get)
+
+
 def guardar(pipeline, metadatos: dict) -> None:
     """Guarda el vectorizador y el clasificador por separado, más sus metadatos."""
     DIR_MODELOS.mkdir(exist_ok=True)
@@ -141,7 +167,7 @@ def main() -> None:
     DIR_REPORTES.mkdir(exist_ok=True)
     tabla.to_csv(DIR_REPORTES / "comparacion_modelos.csv", index=False)
 
-    ganador = tabla.iloc[0]
+    ganador = tabla.iloc[elegir_modelo(tabla, busquedas, df["texto"], df["intencion"], fuera)]
     print(f"\nModelo elegido: {ganador['modelo']} {ganador['mejores_parametros']}")
 
     # Modelo final: mismos hiperparámetros, entrenado con todo el corpus.
