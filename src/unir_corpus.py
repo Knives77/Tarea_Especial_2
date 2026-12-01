@@ -23,9 +23,14 @@ from pathlib import Path
 
 import pandas as pd
 
+# Permite correrlo como "python src/unir_corpus.py" desde la raíz del repositorio.
 RAIZ = Path(__file__).resolve().parent.parent
-DIR_PARCIALES = RAIZ / "data" / "corpus"
-SALIDA = RAIZ / "data" / "corpus_upq.csv"
+if str(RAIZ) not in sys.path:
+    sys.path.insert(0, str(RAIZ))
+
+from src.config import DIR_CORPUS_PARCIALES as DIR_PARCIALES  # noqa: E402
+from src.config import RUTA_CORPUS as SALIDA  # noqa: E402
+
 COLUMNAS = ["texto", "intencion", "respuesta"]
 
 
